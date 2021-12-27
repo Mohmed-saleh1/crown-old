@@ -1,0 +1,9 @@
+$ brew install gettext
+$ brew link --force gettext
+
+python manage.py createsuperuser
+
+python manage.py makemigrations
+python manage.py migrate
+
+$ django-admin compilemessages --ignore=env

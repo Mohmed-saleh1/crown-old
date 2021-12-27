@@ -1,0 +1,36 @@
+{% extends "crown/main_layout.html" %}
+
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+    <div id="fh5co-contact" class="fh5co-section-grey">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
+                    <h3>{% trans "Who we are" %}</h3>
+                </div>
+            </div>
+            <form action="#">
+                <div class="row animate-box">
+                    <div class="col-md-6">
+                        <div class="col-md-12"><img class="img-responsive"
+                                                    src="{% static 'images/office-3.png' %}"
+                                                    alt=""></div>
+                        <br><br>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="section-title">{% trans "Crown" %}</h3>
+                        <p>{% trans "aboutus_1" %}</p>
+                        <p>{% trans "aboutus_2" %}</p>
+                        <p>{% trans "aboutus_3" %}</p>
+                        <br>
+                        <h3 class="section-title">{% trans "aboutus_4" %}</h3>
+                        <p>{% trans "aboutus_5" %}</p>
+                        <br>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

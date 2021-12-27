@@ -1,0 +1,211 @@
+{% extends "crown/main_layout.html" %}
+
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+    <div class="fh5co-hero">
+        <div class="fh5co-overlay"></div>
+        <div class="fh5co-cover" data-stellar-background-ratio="0.5"
+             style="background-image: url({% static 'images/main.jpg' %});">
+            <div class="desc">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-5 col-md-5"></div>
+                        <div class="desc2 animate-box">
+                            <div class="col-sm-7 col-sm-push-1 col-md-7 col-md-push-1">
+                                <h2>{% trans "Exclusive offer for a limited time" %}</h2>
+                                <h3>{% trans "Travel to Amman" %}</h3>
+                                <span class="price">{% trans "$100" %}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fh5co-features">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 animate-box">
+
+                    <div class="feature-left">
+							<span class="icon">
+								<i class="icon-hotairballoon"></i>
+							</span>
+                        <div class="feature-copy">
+                            <h3>{% trans "Diverse trips" %}</h3>
+                            <p>{%  trans "dummy_text" %}</p>
+                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-4 animate-box">
+                    <div class="feature-left">
+                            <span class="icon">
+								<i class="icon-hotairballoon"></i>
+							</span>
+                        <div class="feature-copy">
+                            <h3>{% trans "Group trips" %}</h3>
+                           <p>{%  trans "dummy_text" %}</p>
+                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-box">
+                    <div class="feature-left">
+                            <span class="icon">
+								<i class="icon-hotairballoon"></i>
+							</span>
+                        <div class="feature-copy">
+                            <h3>{% trans "Honeymoon trips" %}</h3>
+                           <p>{%  trans "dummy_text" %}</p>
+                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 animate-box">
+
+                    <div class="feature-left">
+                            <span class="icon">
+								<i class="icon-hotairballoon"></i>
+							</span>
+                        <div class="feature-copy">
+                            <h3>{% trans "Turkey trips" %}</h3>
+                            <p>{%  trans "dummy_text" %}</p>
+                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-4 animate-box">
+                    <div class="feature-left">
+                            <span class="icon">
+								<i class="icon-hotairballoon"></i>
+							</span>
+                        <div class="feature-copy">
+                            <h3>{% trans "Maldives trips" %}</h3>
+                           <p>{%  trans "dummy_text" %}</p>
+                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fh5co-blog-section" class="fh5co-section-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
+                    <h3>{% trans "Blogs" %}</h3>
+                    <p>{%  trans "dummy_text" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row row-bottom-padded-md">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="fh5co-blog animate-box">
+                        <a href="#"><img class="img-responsive" src="{% static 'images/place-1.jpg' %}"
+                                         alt=""></a>
+                        <div class="blog-text">
+                            <div class="prod-title">
+                                <h3><a href="#">{% trans "Blog" %}</a></h3>
+                                <p>{%  trans "dummy_text" %}</p>
+                                <p><a href="#">{% trans "Learn more" %}</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="fh5co-blog animate-box">
+                        <a href="#"><img class="img-responsive" src="{% static 'images/place-2.jpg' %}"
+                                         alt=""></a>
+                        <div class="blog-text">
+                            <div class="prod-title">
+                                <h3><a href="#">{% trans "Blog" %}</a></h3>
+                                <p>{%  trans "dummy_text" %}</p>
+                                <p><a href="#">{% trans "Learn more" %}</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix visible-sm-block"></div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="fh5co-blog animate-box">
+                        <a href="#"><img class="img-responsive" src="{% static 'images/place-3.jpg' %}"
+                                         alt=""></a>
+                        <div class="blog-text">
+                            <div class="prod-title">
+                                <h3><a href="#">{% trans "Blog" %}</a></h3>
+                                <p>{%  trans "dummy_text" %}</p>
+                                <p><a href="#">{% trans "Learn more" %}</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clearfix visible-md-block"></div>
+            </div>
+
+            <div class="col-md-12 text-center animate-box">
+                <p><a class="btn btn-primary btn-outline btn-lg" href="#">{%  trans "All" %}<i
+                        class="icon-arrow-right22"></i></a></p>
+            </div>
+
+        </div>
+    </div>
+    <!-- fh5co-blog-section -->
+
+    <div id="fh5co-testimonial" style="background-image:url({% static 'images/petra.jpeg' %});">
+        <div class="container">
+            <div class="row animate-box">
+                <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+                    <h2>{%  trans "Reviews" %}</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="box-testimony animate-box" style="text-align: right">
+                        <blockquote>
+                            <p>
+                                تجربة رائعة في جزر المالديف تم تنظيمها من قبل شركة كروان . إحترافية في التعامل، دقة في
+                                المواعيد، شرح مفصل لمتطلبات الرحلة، وأسعار منافسة جداً. شكر خاص للمدير العام احمد
+                                الجعبري أيضاً على تعامله الراقي ومتابعته المستمرة معنا طوال فترة السفر.
+                                أمنياتي بالتوفيق الدائم لكم
+                            </p>
+                        </blockquote>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box-testimony animate-box" style="text-align: left">
+                        <blockquote>
+                            <p>
+                                A very respectable travel agency one of the best dealt with , very professional and
+                                skilled and
+                                committed all the best of success
+                            </p>
+                        </blockquote>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="box-testimony animate-box" style="text-align: right">
+                        <blockquote>
+                            <p>
+                                تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال الرحلة قبل الذهاب و عند رجوعنا من الرحلة
+                                صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم هذا ميزهم كثيرا عن المكاتب السياحية
+                                الاخرى
+                                شكرا كثيرا
+                            </p>
+                        </blockquote>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

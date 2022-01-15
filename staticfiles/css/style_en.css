@@ -2263,3 +2263,102 @@ div.cs-select span {
 #fh5co-features .animate-box {
     float: left;
 }
+
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: calc(1.5em + .75rem + 2px);
+    padding: .575rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 52px;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out
+}
+
+.newsletter-input-group{
+    align-items: center;
+    display: flex
+}
+
+.newsletter-container {
+    text-align: -webkit-center;
+}
+
+.card {
+    padding: 20px;
+    background-color: #eee;
+}
+
+.input-group .form-control{
+    height: 45px;
+}
+
+.input-group .btn{
+    height: 45px;
+}
+
+.form-control:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: #f9a826;
+    outline: 0;
+    box-shadow: none
+}
+
+.border-rad {
+    border-top-right-radius: 28px;
+    border-bottom-right-radius: 28px;
+    color: #fff;
+    background: #00AD7C;
+    border-color: #00AD7C;
+    margin-right: 5px;
+}
+
+.border-rad:hover {
+    background-color: #f9a826;
+}
+
+.input-group .form-control {
+    width: 65%;
+     margin-left: 6px;
+}
+
+.error{
+    color: red;
+    font-weight: 600;
+}
+
+.newsletter-label {
+    float: left;
+}
+
+.newsletter-btn{
+    float: right;
+}
+
+.input-group .form-control {
+    float: left;
+}
+
+.newsletter-btn{
+  margin-left: auto;
+    order: 3;
+}
+
+.newsletter-email {
+    margin-left: auto;
+    order: 2;
+}
+
+.newsletter-label{
+    margin-left: auto;
+    order: 1;
+}

@@ -129,6 +129,30 @@ msgstr "Our branches"
 msgid "aboutus_5"
 msgstr "Jordan, Malaysia, Turkey"
 
+msgid "subscribe_to_newsletter"
+msgstr "Subscribe to our newsletter"
+
+msgid "subscribe"
+msgstr "Subscribe"
+
+msgid "enter_email"
+msgstr "Enter email"
+
+msgid "invalid_email_address"
+msgstr "Invalid Email Address"
+
+msgid "email_address_exists"
+msgstr "Email Address already exists"
+
+msgid "email_address_required"
+msgstr "Email is required"
+
+msgid "subscribed_successfully"
+msgstr "Thanks. Subscribed Successfully"
+
+msgid "invalid_request"
+msgstr "Invalid request"
+
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"
 msgstr ""

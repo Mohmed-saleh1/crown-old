@@ -1,8 +1,16 @@
+import re
+from django.utils.translation import gettext as _
+
+from django.http import JsonResponse
 from django.shortcuts import render
+
+from apps.crown.models import SubscribedUsers
+from apps.crown.utils import FacebookUtils, EmailUtils
 
 
 def homepage(request):
-    return render(request, 'crown/index.html', context={})
+    facebook_ratings = FacebookUtils.get_facebook_ratings()
+    return render(request, 'crown/index.html', context={'facebook_ratings': facebook_ratings})
 
 
 def contactus(request):
@@ -15,3 +23,29 @@ def aboutus(request):
 
 def whyus(request):
     return render(request, 'crown/why_us.html', context={})
+
+
+def newsletter_subscribe(request):
+    res = JsonResponse({'status': 'failed', 'msg': _('invalid_request')})
+    if request.method == 'POST':
+        post_data = request.POST.copy()
+        email = post_data.get("email", None)
+        if email:
+            email = str.strip(email)
+
+        if not email:
+            res = JsonResponse({'status': 'failed', 'msg': _('email_address_required')})
+        elif SubscribedUsers.objects.filter(email=email).all():
+            res = JsonResponse({'status': 'failed', 'msg': _('email_address_exists')})
+        elif not re.match(r'([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+', email):
+            res = JsonResponse({'status': 'failed', 'msg': _("invalid_email_address")})
+        else:
+            subscribed_users = SubscribedUsers()
+            subscribed_users.email = email
+            subscribed_users.save()
+
+            # send a confirmation mail
+            EmailUtils.send_subscription_email(email)
+
+            res = JsonResponse({'status': 'success', 'msg': _('subscribed_successfully')})
+    return res

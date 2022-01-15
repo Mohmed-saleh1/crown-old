@@ -46,6 +46,7 @@
         <link rel="stylesheet" href="{% static 'css/cs-select.css' %}">
         <link rel="stylesheet" href="{% static 'css/cs-skin-border.css' %}">
 
+        <link rel="stylesheet" href="{% static "css/style.css" %}">
         {% get_current_language as CURRENT_LANGUAGE %}
         {% if 'ar' == CURRENT_LANGUAGE %}
             <link rel="stylesheet" href="{% static "css/style_ar.css" %}">
@@ -75,6 +76,7 @@
         <script src="{% static 'js/classie.js' %}"></script>
         <script src="{% static 'js/selectFx.js' %}"></script>
         <script src="{% static 'js/main.js' %}"></script>
+        <script src="{% static 'js/common.js' %}"></script>
     {% endblock %}
 </head>
 <body>
@@ -87,6 +89,11 @@
                         {% get_available_languages as AVAILABLE_LANGUAGES %}
                         {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
                         {% get_current_language as CURRENT_LANGUAGE %}
+                        {% if 'ar' == CURRENT_LANGUAGE %}
+                            <input id="lang" type="hidden" value="ar">
+                        {% else %}
+                            <input id="lang" type="hidden" value="en">
+                        {% endif %}
                         <div class="btn-group btn-toggle">
                             {% for language in languages %}
                                 <a href="/{{ language.code }}/"
@@ -127,13 +134,18 @@
                                             {% get_available_languages as AVAILABLE_LANGUAGES %}
                                             {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
                                             {% get_current_language as CURRENT_LANGUAGE %}
-                                             {% for language in languages %}
-                                                 {% if language.code == CURRENT_LANGUAGE %}
-                                                     <li><a href="/{{ language.code }}/contactus">{% trans "Contact us" %}</a></li>
-                                                    <li><a href="/{{ language.code }}/aboutus">{% trans "Who we are" %}</a></li>
-                                                    <li><a href="/{{ language.code }}/whyus">{% trans "Why Crown" %}</a></li>
-                                                 {%  endif %}
-                                             {% endfor %}
+                                            {% for language in languages %}
+                                                {% if language.code == CURRENT_LANGUAGE %}
+                                                    <li>
+                                                        <a href="/{{ language.code }}/contactus">{% trans "Contact us" %}</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="/{{ language.code }}/aboutus">{% trans "Who we are" %}</a>
+                                                    </li>
+                                                    <li><a href="/{{ language.code }}/whyus">{% trans "Why Crown" %}</a>
+                                                    </li>
+                                                {% endif %}
+                                            {% endfor %}
                                         </ul>
                                     </li>
                                 </ul>
@@ -148,6 +160,34 @@
 
             {% block footer %}
                 <footer>
+                    {% block newsletter %}
+                        <div class="row d-flex justify-content-center align-items-center">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="row newsletter-container">
+                                        <small class="error" style="color: red"></small>
+                                        <div class="input-group newsletter-input-group col-md-8">
+                                            {% csrf_token %}
+                                            <span class="newsletter-label">{% trans "subscribe_to_newsletter" %}</span>
+                                            <input type="text"
+                                                   name="email"
+                                                   id="newsletter-email"
+                                                   class="form-control newsletter-email"
+                                                   placeholder="{% trans "enter_email" %}"
+                                                   aria-label="Recipient's username"
+                                                   aria-describedby="button-addon2"
+                                            >
+                                            <button class="btn btn-success border-rad newsletter-btn" type="button"
+                                                    id="submit-newsletter">
+                                                {% trans "subscribe" %}
+                                            </button>
+                                        </div>
+                                        <small class="success" style="color: green"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endblock %}
                     <div id="footer">
                         <div class="container">
                             <div class="row row-bottom-padded-md">

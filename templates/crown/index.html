@@ -170,8 +170,9 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <div class="box-testimony animate-box" style="text-align: right">
-                        <blockquote>
+                    <div class="box-testimony animate-box">
+                        <blockquote style="text-align: right">
+                            <span class="quote"><span><i class="icon-profile-male"></i></span></span>
                             <p>
                                 تجربة رائعة في جزر المالديف تم تنظيمها من قبل شركة كروان . إحترافية في التعامل، دقة في
                                 المواعيد، شرح مفصل لمتطلبات الرحلة، وأسعار منافسة جداً. شكر خاص للمدير العام احمد
@@ -179,22 +180,26 @@
                                 أمنياتي بالتوفيق الدائم لكم
                             </p>
                         </blockquote>
+                        <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="box-testimony animate-box" style="text-align: left">
-                        <blockquote>
+                    <div class="box-testimony animate-box">
+                        <blockquote style="text-align: left">
+                            <span class="quote"><span><i class="icon-profile-male"></i></span></span>
                             <p>
                                 A very respectable travel agency one of the best dealt with , very professional and
                                 skilled and
                                 committed all the best of success
                             </p>
                         </blockquote>
+                        <p class="author" style="text-align: left">User, facebook</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="box-testimony animate-box" style="text-align: right">
-                        <blockquote>
+                    <div class="box-testimony animate-box">
+                        <blockquote style="text-align: right">
+                            <span class="quote"><span><i class="icon-profile-male"></i></span></span>
                             <p>
                                 تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال الرحلة قبل الذهاب و عند رجوعنا من الرحلة
                                 صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم هذا ميزهم كثيرا عن المكاتب السياحية
@@ -202,10 +207,28 @@
                                 شكرا كثيرا
                             </p>
                         </blockquote>
+                        <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
                     </div>
 
                 </div>
             </div>
+        {% if facebook_ratings %}
+            <div class="row">
+                {% for rating in facebook_ratings%}
+                    <div class="col-md-4">
+                    <div class="box-testimony animate-box">
+                        <blockquote style="text-align: left">
+                            <span class="quote"><span><i class="icon-profile-male"></i></span></span>
+                            <p>
+                               {{ rating.review_text }}
+                            </p>
+                        </blockquote>
+                        <p class="author" style="text-align: left">Reviewer, Facebook</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {%  endif %}
         </div>
     </div>
 {% endblock %}

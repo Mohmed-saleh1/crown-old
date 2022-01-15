@@ -6,4 +6,5 @@ urlpatterns = [
     path("contactus", views.contactus, name="contactus"),
     path("aboutus", views.aboutus, name="aboutus"),
     path("whyus", views.whyus, name="whyus"),
+    path("newsletter/subscribe/", views.newsletter_subscribe, name='newsletter-subscribe')
 ]

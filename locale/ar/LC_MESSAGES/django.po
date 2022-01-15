@@ -131,6 +131,30 @@ msgstr "فروعنا"
 msgid "aboutus_5"
 msgstr "الاردن ، مالزيا ، تركيا"
 
+msgid "subscribe_to_newsletter"
+msgstr "اشترك في نشرتنا الإخبارية"
+
+msgid "subscribe"
+msgstr "اشترك"
+
+msgid "enter_email"
+msgstr "أدخل البريد الإلكتروني"
+
+msgid "invalid_email_address"
+msgstr "عنوان البريد الإلكتروني غير صالح"
+
+msgid "email_address_exists"
+msgstr "عنوان البريد الإلكتروني موجود"
+
+msgid "email_address_required"
+msgstr "البريد الالكتروني مطلوب"
+
+msgid "subscribed_successfully"
+msgstr "شكرا. تم الاشتراك بنجاح"
+
+msgid "invalid_request"
+msgstr "طلب غير صالح"
+
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"
 msgstr ""

@@ -1,5 +1,7 @@
+{% load compress %}
 {% load static %}
 {% load i18n %}
+{% load tawkto_tags %}
 
 <!DOCTYPE html>
 <!--[if lt IE 7]>
@@ -12,12 +14,16 @@
 <html class="no-js"> <!--<![endif]-->
 <head>
     {% block title %}
-        <title>Crown - Home</title>
+        {% with request.resolver_match.url_name as url_name %}
+            <title>Crown - {{ url_name }}</title>
+        {% endwith %}
     {% endblock %}
 
     {% block head %}
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+        <meta name="referrer" content="no-referrer-when-downgrade">
 
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Crown"/>
@@ -34,49 +40,55 @@
         <meta name="twitter:url" content=""/>
         <meta name="twitter:card" content=""/>
 
-        <link rel="shortcut icon" href="favicon.ico">
         <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700,300' rel='stylesheet' type='text/css'>
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        {% compress css %}
+            <link rel="shortcut icon" href="favicon.ico">
 
-        <link rel="stylesheet" href="{% static 'css/animate.css' %}">
-        <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
-        <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-        <link rel="stylesheet" href="{% static 'css/superfish.css' %}">
-        <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
-        <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.min.css' %}">
-        <link rel="stylesheet" href="{% static 'css/cs-select.css' %}">
-        <link rel="stylesheet" href="{% static 'css/cs-skin-border.css' %}">
+            <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+            <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+            <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+            <link rel="stylesheet" href="{% static 'css/superfish.css' %}">
+            <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+            <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.min.css' %}">
+            <link rel="stylesheet" href="{% static 'css/cs-select.css' %}">
+            <link rel="stylesheet" href="{% static 'css/cs-skin-border.css' %}">
+        {% endcompress %}
 
-        <link rel="stylesheet" href="{% static "css/style.css" %}">
         {% get_current_language as CURRENT_LANGUAGE %}
         {% if 'ar' == CURRENT_LANGUAGE %}
-            <link rel="stylesheet" href="{% static "css/style_ar.css" %}">
+            {% compress css %}
+                <link rel="stylesheet" href="{% static "css/style_ar.css" %}">
+            {% endcompress %}
         {% else %}
-            <link rel="stylesheet" href="{% static "css/style_en.css" %}">
+            {% compress css %}
+                <link rel="stylesheet" href="{% static "css/style_en.css" %}">
+            {% endcompress %}
         {% endif %}
 
-        <script src="{% static 'js/modernizr-2.6.2.min.js' %}"></script>
-
-        <!-- FOR IE9 below -->
-        <!--[if lt IE 9]>
+        {% compress js %}
+            <script src="{% static 'js/modernizr-2.6.2.min.js' %}"></script>
+            <!-- FOR IE9 below -->
+            <!--[if lt IE 9]>
         <script src="{% static 'js/respond.min.js' %}"></script>
         <![endif]-->
-
-        <script src="{% static 'js/jquery.min.js' %}"></script>
-        <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
-        <script src="{% static 'js/bootstrap.min.js' %}"></script>
-        <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
-        <script src="{% static 'js/sticky.js' %}"></script>
-
-        <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
-        <script src="{% static 'js/hoverIntent.js' %}"></script>
-        <script src="{% static 'js/superfish.js' %}"></script>
-        <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
-        <script src="{% static 'js/magnific-popup-options.js' %}"></script>
-        <script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
-        <script src="{% static 'js/classie.js' %}"></script>
-        <script src="{% static 'js/selectFx.js' %}"></script>
-        <script src="{% static 'js/main.js' %}"></script>
-        <script src="{% static 'js/common.js' %}"></script>
+            <script src="{% static 'js/jquery.min.js' %}"></script>
+            <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+            <script src="{% static 'js/bootstrap.min.js' %}"></script>
+            <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+            <script src="{% static 'js/sticky.js' %}"></script>
+            <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+            <script src="{% static 'js/hoverIntent.js' %}"></script>
+            <script src="{% static 'js/superfish.js' %}"></script>
+            <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+            <script src="{% static 'js/magnific-popup-options.js' %}"></script>
+            <script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
+            <script src="{% static 'js/classie.js' %}"></script>
+            <script src="{% static 'js/selectFx.js' %}"></script>
+            <script src="{% static 'js/main.js' %}"></script>
+            <script src="{% static 'js/common.js' %}"></script>
+        {% endcompress %}
     {% endblock %}
 </head>
 <body>
@@ -107,48 +119,52 @@
                             <h1 id="fh5co-logo"><a href="/">{% trans "Crown" %}</a></h1>
                             <!-- START #fh5co-menu-wrap -->
                             <nav id="fh5co-menu-wrap" role="navigation">
-                                <ul class="sf-menu" id="fh5co-primary-menu">
-                                    <li class="active"><a href="/">{% trans "Home Page" %}</a></li>
-                                    <li>
-                                        <a href="#" class="fh5co-sub-ddown">{% trans "Tourist trips" %}</a>
-                                        <ul class="fh5co-sub-menu">
-                                            <li><a href="#">{% trans "Diverse trips" %}</a></li>
-                                            <li><a href="#">{% trans "Group trips" %}</a></li>
-                                            <li><a href="#">{% trans "Honeymoon trips" %}</a></li>
-                                            <li><a href="#">{% trans "Turkey trips" %}</a></li>
-                                            <li><a href="#">{% trans "Maldives trips" %}</a></li>
-                                        </ul>
-                                    </li>
-                                    <li>
-                                        <a href="#" class="fh5co-sub-ddown">{% trans "Destinations" %}</a>
-                                        <ul class="fh5co-sub-menu">
-                                            <li><a href="#">{% trans "Jordan" %}</a></li>
-                                            <li><a href="#">{% trans "Turkey" %}</a></li>
-                                            <li><a href="#">{% trans "Malaysia" %}</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="#">{% trans "Blogs" %}</a></li>
-                                    <li>
-                                        <a href="#" class="fh5co-sub-ddown">{% trans "Contact us" %}</a>
-                                        <ul class="fh5co-sub-menu">
-                                            {% get_available_languages as AVAILABLE_LANGUAGES %}
-                                            {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
-                                            {% get_current_language as CURRENT_LANGUAGE %}
-                                            {% for language in languages %}
-                                                {% if language.code == CURRENT_LANGUAGE %}
-                                                    <li>
-                                                        <a href="/{{ language.code }}/contactus">{% trans "Contact us" %}</a>
-                                                    </li>
-                                                    <li>
-                                                        <a href="/{{ language.code }}/aboutus">{% trans "Who we are" %}</a>
-                                                    </li>
-                                                    <li><a href="/{{ language.code }}/whyus">{% trans "Why Crown" %}</a>
-                                                    </li>
-                                                {% endif %}
-                                            {% endfor %}
-                                        </ul>
-                                    </li>
-                                </ul>
+                                {% with request.resolver_match.url_name as url_name %}
+                                    <ul class="sf-menu" id="fh5co-primary-menu">
+                                        <li class="{% if url_name == 'Home' %}active{% endif %}"><a
+                                                href="/">{% trans "Home Page" %}</a></li>
+                                        <li>
+                                            <a href="#" class="fh5co-sub-ddown">{% trans "Tourist trips" %}</a>
+                                            <ul class="fh5co-sub-menu">
+                                                <li><a href="#">{% trans "Diverse trips" %}</a></li>
+                                                <li><a href="#">{% trans "Group trips" %}</a></li>
+                                                <li><a href="#">{% trans "Honeymoon trips" %}</a></li>
+                                                <li><a href="#">{% trans "Turkey trips" %}</a></li>
+                                                <li><a href="#">{% trans "Maldives trips" %}</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="fh5co-sub-ddown">{% trans "Destinations" %}</a>
+                                            <ul class="fh5co-sub-menu">
+                                                <li><a href="#">{% trans "Jordan" %}</a></li>
+                                                <li><a href="#">{% trans "Turkey" %}</a></li>
+                                                <li><a href="#">{% trans "Malaysia" %}</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="#">{% trans "Blogs" %}</a></li>
+                                        <li class="{% if url_name == 'About-us' or url_name == 'Contact-us' or url_name == 'Why-us' %}active{% endif %}">
+                                            <a href="#" class="fh5co-sub-ddown">{% trans "Contact us" %}</a>
+                                            <ul class="fh5co-sub-menu">
+                                                {% get_available_languages as AVAILABLE_LANGUAGES %}
+                                                {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
+                                                {% get_current_language as CURRENT_LANGUAGE %}
+                                                {% for language in languages %}
+                                                    {% if language.code == CURRENT_LANGUAGE %}
+                                                        <li>
+                                                            <a href="/{{ language.code }}/contactus">{% trans "Contact us" %}</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="/{{ language.code }}/aboutus">{% trans "Who we are" %}</a>
+                                                        </li>
+                                                        <li>
+                                                            <a href="/{{ language.code }}/whyus">{% trans "Why Crown" %}</a>
+                                                        </li>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                {% endwith %}
                             </nav>
                         </div>
                     </div>
@@ -178,7 +194,8 @@
                                                    aria-describedby="button-addon2"
                                             >
                                             <button class="btn btn-success border-rad newsletter-btn" type="button"
-                                                    id="submit-newsletter">
+                                                    id="submit-newsletter"><i id="subscribe-loader"
+                                                                              class="fa fa-spinner fa-spin hidden"></i>
                                                 {% trans "subscribe" %}
                                             </button>
                                         </div>
@@ -218,5 +235,6 @@
     </div>
     <!-- END fh5co-wrapper -->
 {% endblock %}
+{% tawkto_script widget_id='1fpfu9luv' %}
 </body>
 </html>

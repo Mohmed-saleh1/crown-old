@@ -4,3 +4,6 @@ django-rosetta
 facebook-sdk
 django-sendgrid-v5
 django-environ
+django-tawkto
+django-settings-export
+django_compressor

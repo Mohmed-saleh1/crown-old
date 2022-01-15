@@ -1,4 +1,6 @@
 const subscribeUser = function(email) {
+    $('#subscribe-loader').removeClass('hidden');
+    $('#submit-newsletter').addClass('disabled');
     var lang = $('#lang').val();
     var formData = new FormData();
     formData.append('email', email);
@@ -17,6 +19,8 @@ const subscribeUser = function(email) {
         data: formData,
         error: function (xhr) {
             console.error(xhr.statusText);
+            $('#subscribe-loader').addClass('hidden');
+            $('#submit-newsletter').removeClass('disabled');
         },
         success: function (res) {
             if(res.status === 'failed'){
@@ -27,6 +31,8 @@ const subscribeUser = function(email) {
                 $('.error').text('');
                 $('#newsletter-email').val(' ');
             }
+            $('#subscribe-loader').addClass('hidden');
+            $('#submit-newsletter').removeClass('disabled');
         }
     });
 };

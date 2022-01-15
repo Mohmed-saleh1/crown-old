@@ -2356,3 +2356,46 @@ div.cs-select span {
 ::-webkit-input-placeholder { text-align:right; }
 /* mozilla solution */
 input:-moz-placeholder { text-align:right; }
+
+.map-frame {
+    pointer-events: none !important;
+}
+
+.fh5co-section-grey{
+    background-color: #eee;
+}
+
+#fh5co-trips h2{
+    color: #F78536
+}
+
+#fh5co-trips p {
+    margin-bottom: 0px;
+}
+
+#fh5co-trips {
+    padding: 25px;
+    border-bottom-color: white;
+    border-bottom-width: 10px;
+}
+
+.service-icon {
+  margin: auto;
+    color: #fff;
+    font-size: 60px;
+    width: 100px;
+    height: 100px;
+    background: #21c87a;
+    text-align: center;
+    border-radius: 50%;
+    padding-top: 5px;
+}
+
+.quote-green {
+    background: #21c87a !important;
+}
+
+.border-rad {
+    background: #21c87a !important;
+    border-color: #21c87a !important;
+}

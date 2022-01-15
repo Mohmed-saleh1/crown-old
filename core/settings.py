@@ -43,7 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'apps.crown',
     'apps.dashboard',
-    'rosetta'
+    'rosetta',
+    'tawkto',
+    'compressor'
 ]
 
 MIDDLEWARE = [
@@ -71,6 +73,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django_settings_export.settings_export'
             ],
         },
     },
@@ -120,7 +123,7 @@ USE_TZ = True
 USE_L10N = True
 
 LOCALE_PATHS = (
-   os.path.join(BASE_DIR, 'locale'),
+    os.path.join(BASE_DIR, 'locale'),
 )
 
 LANGUAGES = (
@@ -139,6 +142,13 @@ MULTILINGUAL_LANGUAGES = (
 STATIC_ROOT = ''
 STATIC_URL = '/static/'
 STATICFILES_DIRS = (os.path.join('staticfiles'),)
+STATICFILES_FINDERS = (
+    'django.contrib.staticfiles.finders.FileSystemFinder',
+    'django.contrib.staticfiles.finders.AppDirectoriesFinder',
+    'compressor.finders.CompressorFinder',
+)
+COMPRESS_ENABLED = True
+COMPRESS_OFFLINE = False
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
@@ -166,5 +176,10 @@ CACHE_BACKEND = 'file://system/cache'
 EMAIL_BACKEND = "sendgrid_backend.SendgridBackend"
 SENDGRID_API_KEY = env("SENDGRID_API_KEY")
 SENDGRID_FROM_EMAIL = env("SENDGRID_FROM_EMAIL")
-SENDGRID_SANDBOX_MODE_IN_DEBUG=False
-SENDGRID_ECHO_TO_STDOUT=True
+SENDGRID_SANDBOX_MODE_IN_DEBUG = False
+SENDGRID_ECHO_TO_STDOUT = True
+
+# tawk chatbox
+TAWKTO_ID_SITE = env("TAWKTO_ID_SITE")
+TAWKTO_API_KEY = env("TAWKTO_API_KEY")
+TAWKTO_WIDGET_ID = env("TAWKTO_API_KEY")

@@ -155,6 +155,48 @@ msgstr "شكرا. تم الاشتراك بنجاح"
 msgid "invalid_request"
 msgstr "طلب غير صالح"
 
+msgid "Our Branches"
+msgstr "فروعنا"
+
+msgid "Our Trips"
+msgstr "رحلاتنا"
+
+msgid "Experience"
+msgstr "خبرة"
+
+msgid "Dynamic Product Inventory"
+msgstr "جرد المنتج الديناميكي"
+
+msgid "Professional Team"
+msgstr "فريق فني"
+
+msgid "Flexible Payment Methods"
+msgstr "طرق سداد مرنة"
+
+msgid "experience_text"
+msgstr "نحن نقدم منتجات للعلامات التجارية الرائدة في العالم. علاقاتنا مبنية على الثقة والموثوقية. نحن نقدم قاعدة تشغيل قانونية منخفضة المخاطر في جميع أنحاء العالم."
+
+msgid "productivity_text"
+msgstr "لدينا منتجات مبتكرة تديرها فرقنا ذات الخبرة في الوجهة ، مما يوفر دعم العملاء المحليين."
+
+msgid "professional_text"
+msgstr "يتمتع فريقنا بمعرفة عالمية وخبرة محلية لتقديم أفضل المنتجات ذات المعايير الدولية."
+
+msgid "payment_text"
+msgstr "اعتمادًا على خصائص واحتياجات عملك ، نقدم طرقًا وخططًا مختلفة للدفع."
+
+msgid "HOTELS GLOBAL INVENTORY"
+msgstr "الجرد العالمي للفنادق"
+
+msgid "DISTRIBUTORS"
+msgstr "الموزعون"
+
+msgid "DESTINATIONS"
+msgstr "الأماكن"
+
+msgid "DIRECTLY CONTRACTED HOTELS"
+msgstr "الفنادق المتعاقد عليها مباشرة"
+
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"
 msgstr ""

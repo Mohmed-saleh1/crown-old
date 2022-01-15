@@ -4,14 +4,14 @@
 {% load i18n %}
 
 {% block content %}
-    <div id="fh5co-contact" class="fh5co-section-grey">
+    <div id="fh5co-contact">
         <div class="container">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
                     <h3>{% trans "Who we are" %}</h3>
                 </div>
             </div>
-            <form action="#">
+            <form class="row" action="#">
                 <div class="row animate-box">
                     <div class="col-md-6">
                         <div class="col-md-12"><img class="img-responsive"
@@ -24,13 +24,22 @@
                         <p>{% trans "aboutus_1" %}</p>
                         <p>{% trans "aboutus_2" %}</p>
                         <p>{% trans "aboutus_3" %}</p>
-                        <br>
-                        <h3 class="section-title">{% trans "aboutus_4" %}</h3>
-                        <p>{% trans "aboutus_5" %}</p>
-                        <br>
                     </div>
                 </div>
             </form>
+        </div>
+    </div>
+    <div id="fh5co-branches">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
+                <h3>{% trans "Our Branches" %}</h3>
+            </div>
+        </div>
+        <div class="map-frame row">
+            <div class="col-md-12 text-center heading-section animate-box">
+                <iframe src="https://www.google.com/maps/d/embed?mid=1BxfDdSJdsSSSyCH6XQ7w9T0bGYxYHSXh&ehbc=2E312F"
+                        width="100%" height="480"></iframe>
+            </div>
         </div>
     </div>
 {% endblock %}

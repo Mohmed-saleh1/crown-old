@@ -153,6 +153,48 @@ msgstr "Thanks. Subscribed Successfully"
 msgid "invalid_request"
 msgstr "Invalid request"
 
+msgid "Our Branches"
+msgstr "Our Branches"
+
+msgid "Our Trips"
+msgstr "Our Trips"
+
+msgid "Experience"
+msgstr "Experience"
+
+msgid "Dynamic Product Inventory"
+msgstr "Dynamic Product Inventory"
+
+msgid "Professional Team"
+msgstr "Professional Team"
+
+msgid "Flexible Payment Methods"
+msgstr "Flexible Payment Methods"
+
+msgid "experience_text"
+msgstr "We have been delivering products for the world’s leading brands. Our relationships are built on trust and reliability. We offer a low-risk, legal operating base worldwide."
+
+msgid "productivity_text"
+msgstr "We have innovative products operated by our experienced teams in-destination, providing local customer support."
+
+msgid "professional_text"
+msgstr "We have innovative products operated by our experienced teams in-destination, providing local customer support."
+
+msgid "payment_text"
+msgstr "Depending on the characteristics and needs of your business, we offer various payments methods and plans."
+
+msgid "HOTELS GLOBAL INVENTORY"
+msgstr "HOTELS GLOBAL INVENTORY"
+
+msgid "DISTRIBUTORS"
+msgstr "DISTRIBUTORS"
+
+msgid "DESTINATIONS"
+msgstr "DESTINATIONS"
+
+msgid "DIRECTLY CONTRACTED HOTELS"
+msgstr "DIRECTLY CONTRACTED HOTELS"
+
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"
 msgstr ""

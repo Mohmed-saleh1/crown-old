@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+
+{% load i18n %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} |
+    {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    <h1 id="site-name">{% trans 'Crown' %}</h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1727,6 +1727,37 @@ div.cs-select span {
     box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
 }
 
+.fh5co-blog .blog-text-sub {
+    margin-bottom: 30px;
+    position: relative;
+    background: #fff;
+    width: 100%;
+    padding: 30px;
+    float: right;
+    -webkit-box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    -moz-box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    height: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fh5co-blog .blog-text-sub p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 150px;
+}
+
+.blog-thumbnail {
+    height: 300px;
+    background: lightgrey;
+}
+
+.blog-thumbnail img {
+    height: 300px;
+    width: 100%;
+}
+
 .fh5co-blog .blog-text span {
     display: inline-block;
     margin-bottom: 20px;
@@ -2273,7 +2304,7 @@ div.cs-select span {
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out
 }
 
-.newsletter-input-group{
+.newsletter-input-group {
     align-items: center;
     display: flex
 }
@@ -2287,11 +2318,11 @@ div.cs-select span {
     background-color: #eee;
 }
 
-.input-group .form-control{
+.input-group .form-control {
     height: 45px;
 }
 
-.input-group .btn{
+.input-group .btn {
     height: 45px;
 }
 
@@ -2321,7 +2352,7 @@ div.cs-select span {
     margin-right: 6px;
 }
 
-.error{
+.error {
     color: red;
     font-weight: 600;
 }
@@ -2330,7 +2361,7 @@ div.cs-select span {
     float: right;
 }
 
-.newsletter-btn{
+.newsletter-btn {
     float: left;
 }
 
@@ -2338,7 +2369,7 @@ div.cs-select span {
     float: right;
 }
 
-.newsletter-btn{
+.newsletter-btn {
     order: 1;
 }
 
@@ -2347,25 +2378,30 @@ div.cs-select span {
     order: 2;
 }
 
-.newsletter-label{
+.newsletter-label {
     margin-right: auto;
     order: 3;
 }
 
 /* webkit solution */
-::-webkit-input-placeholder { text-align:right; }
+::-webkit-input-placeholder {
+    text-align: right;
+}
+
 /* mozilla solution */
-input:-moz-placeholder { text-align:right; }
+input:-moz-placeholder {
+    text-align: right;
+}
 
 .map-frame {
     pointer-events: none !important;
 }
 
-.fh5co-section-grey{
+.fh5co-section-grey {
     background-color: #eee;
 }
 
-#fh5co-trips h2{
+#fh5co-trips h2 {
     color: #F78536
 }
 
@@ -2380,7 +2416,7 @@ input:-moz-placeholder { text-align:right; }
 }
 
 .service-icon {
-  margin: auto;
+    margin: auto;
     color: #fff;
     font-size: 60px;
     width: 100px;
@@ -2398,4 +2434,16 @@ input:-moz-placeholder { text-align:right; }
 .border-rad {
     background: #21c87a !important;
     border-color: #21c87a !important;
+}
+
+.blog-card {
+    float: right;
+}
+
+.blog-thumbnail p {
+    margin-bottom: 0;
+}
+
+.icon {
+    padding: 10px;
 }

@@ -7,3 +7,5 @@ django-environ
 django-tawkto
 django-settings-export
 django_compressor
+django-ckeditor
+pillow

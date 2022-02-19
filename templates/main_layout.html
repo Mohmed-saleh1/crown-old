@@ -125,22 +125,43 @@
                                         <li class="{% if url_name == 'Home' %}active{% endif %}"><a
                                                 href="/{{ CURRENT_LANGUAGE }}">{% trans "Home Page" %}</a></li>
                                         <li>
-                                            <a href="#" class="fh5co-sub-ddown">{% trans "Tourist trips" %}</a>
-                                            <ul class="fh5co-sub-menu">
-                                                <li><a href="#">{% trans "Diverse trips" %}</a></li>
-                                                <li><a href="#">{% trans "Group trips" %}</a></li>
-                                                <li><a href="#">{% trans "Honeymoon trips" %}</a></li>
-                                                <li><a href="#">{% trans "Turkey trips" %}</a></li>
-                                                <li><a href="#">{% trans "Maldives trips" %}</a></li>
-                                            </ul>
+                                            <a href="#" class="fh5co-sub-ddown">{% trans "Tourist trip" %}</a>
+                                            {% get_current_language as CURRENT_LANGUAGE %}
+                                            {% if 'ar' == CURRENT_LANGUAGE %}
+                                                <ul class="fh5co-sub-menu">
+                                               {% for tripType in tripTypes %}
+                                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_ar }}</a></li>
+                                                {% endfor %}
+                                                </ul>
+                                            {% else %}
+                                                <ul class="fh5co-sub-menu">
+                                                 {% for tripType in tripTypes %}
+                                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_en }}</a></li>
+                                                {% endfor %}
+                                                </ul>
+                                            {% endif %}
+{#                                                <li><a href="#">{% trans "Diverse trip" %}</a></li>#}
+{#                                                <li><a href="#">{% trans "Group trip" %}</a></li>#}
+{#                                                <li><a href="#">{% trans "Honeymoon trip" %}</a></li>#}
+{#                                                <li><a href="#">{% trans "Turkey trip" %}</a></li>#}
+{#                                                <li><a href="#">{% trans "Maldives trip" %}</a></li>#}
                                         </li>
                                         <li>
                                             <a href="#" class="fh5co-sub-ddown">{% trans "Destinations" %}</a>
-                                            <ul class="fh5co-sub-menu">
-                                                <li><a href="#">{% trans "Jordan" %}</a></li>
-                                                <li><a href="#">{% trans "Turkey" %}</a></li>
-                                                <li><a href="#">{% trans "Malaysia" %}</a></li>
-                                            </ul>
+                                            {% get_current_language as CURRENT_LANGUAGE %}
+                                            {% if 'ar' == CURRENT_LANGUAGE %}
+                                                <ul class="fh5co-sub-menu">
+                                               {% for country in countries %}
+                                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_ar }}</a></li>
+                                                {% endfor %}
+                                                </ul>
+                                            {% else %}
+                                                <ul class="fh5co-sub-menu">
+                                                 {% for country in countries %}
+                                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_en }}</a></li>
+                                                {% endfor %}
+                                                </ul>
+                                            {% endif %}
                                         </li>
                                         {% get_available_languages as AVAILABLE_LANGUAGES %}
                                         {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}

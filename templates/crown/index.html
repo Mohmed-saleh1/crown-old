@@ -28,72 +28,38 @@
     <div id="fh5co-features">
         <div class="container">
             <div class="row">
-                <div class="col-md-4 animate-box">
-
-                    <div class="feature-left">
+                {% get_current_language as CURRENT_LANGUAGE %}
+                {% if 'ar' == CURRENT_LANGUAGE %}
+                    {% for tripType in tripTypes %}
+                        <div class="col-md-4 animate-box">
+                            <div class="feature-left">
 							<span class="icon">
 								<i class="icon-airplane"></i>
 							</span>
-                        <div class="feature-copy">
-                            <h3>{% trans "Diverse trips" %}</h3>
-                            <p>{% trans "dummy_text" %}</p>
-                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                                <div class="feature-copy">
+                                    <h3>{{ tripType.name_ar }}</h3>
+                                    <p>{{ tripType.description_ar }}</p>
+                                    <p><a href="#">{% trans "Learn more" %}</a></p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-
-                </div>
-                <div class="col-md-4 animate-box">
-                    <div class="feature-left">
-                            <span class="icon">
-								<i class="icon-man-woman"></i>
+                    {% endfor %}
+                {% else %}
+                   {% for tripType in tripTypes %}
+                        <div class="col-md-4 animate-box">
+                            <div class="feature-left">
+							<span class="icon">
+								<i class="icon-airplane"></i>
 							</span>
-                        <div class="feature-copy">
-                            <h3>{% trans "Group trips" %}</h3>
-                            <p>{% trans "dummy_text" %}</p>
-                            <p><a href="#">{% trans "Learn more" %}</a></p>
+                                <div class="feature-copy">
+                                    <h3>{{ tripType.name_en }}</h3>
+                                    <p>{{ tripType.description_en }}</p>
+                                    <p><a href="#">{% trans "Learn more" %}</a></p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4 animate-box">
-                    <div class="feature-left">
-                            <span class="icon">
-								<i class="icon-moon2"></i>
-							</span>
-                        <div class="feature-copy">
-                            <h3>{% trans "Honeymoon trips" %}</h3>
-                            <p>{% trans "dummy_text" %}</p>
-                            <p><a href="#">{% trans "Learn more" %}</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 animate-box">
-
-                    <div class="feature-left">
-                            <span class="icon">
-								<i class="icon-shop"></i>
-							</span>
-                        <div class="feature-copy">
-                            <h3>{% trans "Turkey trips" %}</h3>
-                            <p>{% trans "dummy_text" %}</p>
-                            <p><a href="#">{% trans "Learn more" %}</a></p>
-                        </div>
-                    </div>
-
-                </div>
-                <div class="col-md-4 animate-box">
-                    <div class="feature-left">
-                            <span class="icon">
-								<i class="icon-drink"></i>
-							</span>
-                        <div class="feature-copy">
-                            <h3>{% trans "Maldives trips" %}</h3>
-                            <p>{% trans "dummy_text" %}</p>
-                            <p><a href="#">{% trans "Learn more" %}</a></p>
-                        </div>
-                    </div>
-                </div>
+                    {% endfor %}
+                {% endif %}
             </div>
         </div>
     </div>

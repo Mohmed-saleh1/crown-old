@@ -1,0 +1,84 @@
+{% extends "main_layout.html" %}
+{% load tags %}
+
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    {% with request.resolver_match.url_name as url_name %}
+        <title>Crown - Trips - {{ trip.title_en }}</title>
+    {% endwith %}
+{% endblock %}
+
+{% block content %}
+    <section class="timeline_area section_padding_130 timeline_trip">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="section_heading text-center">
+                        <br/>
+                        {% get_current_language as CURRENT_LANGUAGE %}
+                        {% if 'ar' == CURRENT_LANGUAGE %}
+                            <h1>{{ trip.title_ar | safe }}</h1>
+                        {% else %}
+                            <h1>{{ trip.title_en | safe }}</h1>
+                        {% endif %}
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="apland-timeline-area">
+                    <!-- Single Timeline Content-->
+                    {% for destination in trip.destinations.all %}
+                        <div class="row single-timeline-area">
+                            <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                {% get_current_language as CURRENT_LANGUAGE %}
+                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                    <h3>{{ days_ar|return_item:forloop.counter }}</h3>
+                                {% else %}
+                                    <h3>{{ days_en|return_item:forloop.counter }}</h3>
+                                {% endif %}
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
+                                         data-wow-delay="0.3s"
+                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                        <div class="col-lg-8 col-md-8 col-sm-8 timeline-text">
+                                            <div>
+                                                {% get_current_language as CURRENT_LANGUAGE %}
+                                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                                    {% if destination.optional %}
+                                                        <span>اختياري</span>
+                                                    {% endif %}
+                                                    <h3>{{ destination.description_ar }}</h3>
+                                                {% else %}
+                                                    {% if destination.optional %}
+                                                        <span>Optional</span>
+                                                    {% endif %}
+                                                    <h3>{{ destination.description_en }}</h3>
+                                                {% endif %}
+                                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                                    <div>{{ destination.text_ar | linebreaks }}</div>
+                                                {% else %}
+                                                    <div>{{ destination.text_en | linebreaks }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-4 col-sm-4 timeline-image">
+                                            <img class="img-responsive destination-image-timeline"
+                                                 src="{% static destination.thumbnail %}"
+                                                 alt="destination thumb"
+                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+    </section>
+{% endblock %}

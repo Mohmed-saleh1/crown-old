@@ -44,10 +44,12 @@ INSTALLED_APPS = [
     'apps.crown',
     'apps.dashboard',
     'apps.blog',
+    'apps.trip',
     'rosetta',
     'tawkto',
     'compressor',
     'ckeditor',
+    'sortedm2m'
 ]
 
 MIDDLEWARE = [
@@ -75,7 +77,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'django_settings_export.settings_export'
+                'django_settings_export.settings_export',
+                'apps.trip.context_processors.tripContext',
             ],
         },
     },

@@ -1727,6 +1727,37 @@ div.cs-select span {
     box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
 }
 
+.fh5co-blog .blog-text-sub {
+    margin-bottom: 30px;
+    position: relative;
+    background: #fff;
+    width: 100%;
+    padding: 30px;
+    float: right;
+    -webkit-box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    -moz-box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
+    height: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fh5co-blog .blog-text-sub p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 150px;
+}
+
+.blog-thumbnail img {
+    height: 300px;
+    width: 100%;
+}
+
+.blog-thumbnail {
+    height: 300px;
+    background: lightgrey;
+}
+
 .fh5co-blog .blog-text span {
     display: inline-block;
     margin-bottom: 20px;
@@ -2217,7 +2248,6 @@ div.cs-select span {
     background: url(../images/hourglass.svg) center no-repeat #222222;
 }
 
-/*# sourceMappingURL=style_en.css.map */
 .btn-toggle .btn {
     font-size: 10px;
 }
@@ -2244,8 +2274,8 @@ div.cs-select span {
     left: 0;
 }
 
-.fh5co-sub-menu li{
-     float: unset !important;
+.fh5co-sub-menu li {
+    float: unset !important;
 }
 
 #fh5co-features .feature-left .icon {
@@ -2283,7 +2313,7 @@ div.cs-select span {
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out
 }
 
-.newsletter-input-group{
+.newsletter-input-group {
     align-items: center;
     display: flex
 }
@@ -2297,11 +2327,11 @@ div.cs-select span {
     background-color: #eee;
 }
 
-.input-group .form-control{
+.input-group .form-control {
     height: 45px;
 }
 
-.input-group .btn{
+.input-group .btn {
     height: 45px;
 }
 
@@ -2328,10 +2358,10 @@ div.cs-select span {
 
 .input-group .form-control {
     width: 65%;
-     margin-left: 6px;
+    margin-left: 6px;
 }
 
-.error{
+.error {
     color: red;
     font-weight: 600;
 }
@@ -2340,7 +2370,7 @@ div.cs-select span {
     float: left;
 }
 
-.newsletter-btn{
+.newsletter-btn {
     float: right;
 }
 
@@ -2348,8 +2378,8 @@ div.cs-select span {
     float: left;
 }
 
-.newsletter-btn{
-  margin-left: auto;
+.newsletter-btn {
+    margin-left: auto;
     order: 3;
 }
 
@@ -2358,7 +2388,7 @@ div.cs-select span {
     order: 2;
 }
 
-.newsletter-label{
+.newsletter-label {
     margin-left: auto;
     order: 1;
 }
@@ -2367,11 +2397,11 @@ div.cs-select span {
     pointer-events: none !important;
 }
 
-.fh5co-section-grey{
+.fh5co-section-grey {
     background-color: #eee;
 }
 
-#fh5co-trips h2{
+#fh5co-trips h2 {
     color: #F78536
 }
 
@@ -2384,7 +2414,7 @@ div.cs-select span {
 }
 
 .service-icon {
-  margin: auto;
+    margin: auto;
     color: #fff;
     font-size: 60px;
     width: 100px;
@@ -2402,4 +2432,16 @@ div.cs-select span {
 .border-rad {
     background: #21c87a !important;
     border-color: #21c87a !important;
+}
+
+.blog-card {
+    float: left;
+}
+
+.blog-thumbnail p {
+    margin-bottom: 0;
+}
+
+.icon {
+    padding: 10px;
 }

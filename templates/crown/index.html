@@ -1,4 +1,4 @@
-{% extends "crown/main_layout.html" %}
+{% extends "main_layout.html" %}
 
 {% load static %}
 {% load i18n %}
@@ -109,54 +109,56 @@
         </div>
         <div class="container">
             <div class="row row-bottom-padded-md">
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="fh5co-blog animate-box">
-                        <a href="#"><img class="img-responsive" src="{% static 'images/place-1.jpg' %}"
-                                         alt=""></a>
-                        <div class="blog-text">
-                            <div class="prod-title">
-                                <h3><a href="#">{% trans "Blog" %}</a></h3>
-                                <p>{% trans "dummy_text" %}</p>
-                                <p><a href="#">{% trans "Learn more" %}</a></p>
+                {% for post in post_list %}
+                    <div class="clearfix visible-sm-block"></div>
+                    {% get_current_language as CURRENT_LANGUAGE %}
+                    {% if 'ar' == CURRENT_LANGUAGE %}
+                        <div class="col-lg-4 col-md-4 col-sm-6 blog-card">
+                            <div class="fh5co-blog animate-box">
+                                <div class="blog-thumbnail">
+                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                </div>
+                                <div class="blog-text blog-text-sub">
+                                    <div class="prod-title">
+                                        <h3><a href="#">{{ post.title_ar }}</a></h3>
+                                        <p>{{ post.description_ar }}</p>
+                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                        <p>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/blogs/{{ post.slug }}">{% trans "Learn more" %}</a>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="fh5co-blog animate-box">
-                        <a href="#"><img class="img-responsive" src="{% static 'images/place-2.jpg' %}"
-                                         alt=""></a>
-                        <div class="blog-text">
-                            <div class="prod-title">
-                                <h3><a href="#">{% trans "Blog" %}</a></h3>
-                                <p>{% trans "dummy_text" %}</p>
-                                <p><a href="#">{% trans "Learn more" %}</a></p>
+                    {% else %}
+                        <div class="col-lg-4 col-md-4 col-sm-6 \">
+                            <div class="fh5co-blog animate-box">
+                                <div class="blog-thumbnail">
+                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                </div>
+                                <div class="blog-text blog-text-sub">
+                                    <div class="prod-title">
+                                        <h3><a href="#">{{ post.title_en }}</a></h3>
+                                        <p>{{ post.description_en }}</p>
+                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                        <p>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/blogs/{{ post.slug }}">{% trans "Learn more" %}</a>
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                <div class="clearfix visible-sm-block"></div>
-                <div class="col-lg-4 col-md-4 col-sm-6">
-                    <div class="fh5co-blog animate-box">
-                        <a href="#"><img class="img-responsive" src="{% static 'images/place-3.jpg' %}"
-                                         alt=""></a>
-                        <div class="blog-text">
-                            <div class="prod-title">
-                                <h3><a href="#">{% trans "Blog" %}</a></h3>
-                                <p>{% trans "dummy_text" %}</p>
-                                <p><a href="#">{% trans "Learn more" %}</a></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="clearfix visible-md-block"></div>
+                    {% endif %}
+                {% endfor %}
             </div>
-
             <div class="col-md-12 text-center animate-box">
-                <p><a class="btn btn-primary btn-outline btn-lg" href="#">{% trans "All" %}<i
+                {% get_current_language as CURRENT_LANGUAGE %}
+                <p><a class="btn btn-primary btn-outline btn-lg"
+                      href="/{{ CURRENT_LANGUAGE }}/blogs">{% trans "All" %}<i
                         class="icon-arrow-right22"></i></a></p>
             </div>
-
         </div>
     </div>
     <!-- fh5co-blog-section -->
@@ -218,7 +220,8 @@
                         <div class="col-md-4">
                             <div class="box-testimony animate-box">
                                 <blockquote style="text-align: left">
-                                    <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
+                                    <span class="quote quote-green"><span><i
+                                            class="icon-profile-male"></i></span></span>
                                     <p>
                                         {{ rating.review_text }}
                                     </p>

@@ -22,5 +22,7 @@ urlpatterns = i18n_patterns(
     path(_('admin/'), admin.site.urls),
     path('translations/', include('rosetta.urls')),
     path("", include("apps.crown.urls")),
-    path("", include("apps.dashboard.urls"))
+    path("", include("apps.dashboard.urls")),
+    path('blogs/', include('apps.blog.urls')),
+    path('tinymce/', include('tinymce.urls'))
 )

@@ -43,9 +43,11 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'apps.crown',
     'apps.dashboard',
+    'apps.blog',
     'rosetta',
     'tawkto',
-    'compressor'
+    'compressor',
+    'ckeditor',
 ]
 
 MIDDLEWARE = [
@@ -183,3 +185,6 @@ SENDGRID_ECHO_TO_STDOUT = True
 TAWKTO_ID_SITE = env("TAWKTO_ID_SITE")
 TAWKTO_API_KEY = env("TAWKTO_API_KEY")
 TAWKTO_WIDGET_ID = env("TAWKTO_API_KEY")
+
+LOGIN_URL = "/admin/login/"
+ROSETTA_SHOW_AT_ADMIN_PANEL = True

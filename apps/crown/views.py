@@ -4,13 +4,15 @@ from django.utils.translation import gettext as _
 from django.http import JsonResponse
 from django.shortcuts import render
 
-from apps.crown.models import SubscribedUsers
+from apps.blog.models import Post
+from apps.crown.models import SubscribedUser
 from apps.crown.utils import FacebookUtils, EmailUtils
 
 
 def homepage(request):
     facebook_ratings = FacebookUtils.get_facebook_ratings()
-    return render(request, 'crown/index.html', context={'facebook_ratings': facebook_ratings})
+    post_list = Post.objects.filter(status=1).order_by('-created_on').all()[:3]
+    return render(request, 'crown/index.html', context={'facebook_ratings': facebook_ratings, 'post_list': post_list})
 
 
 def contactus(request):
@@ -35,12 +37,12 @@ def newsletter_subscribe(request):
 
         if not email:
             res = JsonResponse({'status': 'failed', 'msg': _('email_address_required')})
-        elif SubscribedUsers.objects.filter(email=email).all():
+        elif SubscribedUser.objects.filter(email=email).all():
             res = JsonResponse({'status': 'failed', 'msg': _('email_address_exists')})
         elif not re.match(r'([A-Za-z0-9]+[.-_])*[A-Za-z0-9]+@[A-Za-z0-9-]+(\.[A-Z|a-z]{2,})+', email):
             res = JsonResponse({'status': 'failed', 'msg': _("invalid_email_address")})
         else:
-            subscribed_users = SubscribedUsers()
+            subscribed_users = SubscribedUser()
             subscribed_users.email = email
             subscribed_users.save()
 

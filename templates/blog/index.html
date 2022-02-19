@@ -1,0 +1,57 @@
+{% extends "main_layout.html" %}
+
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+    <div id="fh5co-blog-section" class="fh5co-section-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
+                    <h3>{% trans "Blogs" %}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row row-bottom-padded-md">
+                {% for post in post_list %}
+                    <div class="clearfix visible-sm-block"></div>
+                    {% get_current_language as CURRENT_LANGUAGE %}
+                    {% if 'ar' == CURRENT_LANGUAGE %}
+                        <div class="col-lg-4 col-md-4 col-sm-6 blog-card">
+                            <div class="fh5co-blog animate-box">
+                                <div class="blog-thumbnail">
+                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                </div>
+                                <div class="blog-text blog-text-sub">
+                                    <div class="prod-title">
+                                        <h3><a href="#">{{ post.title_ar }}</a></h3>
+                                        <p>{{ post.description_ar }}</p>
+                                        <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="col-lg-4 col-md-4 col-sm-6 \">
+                            <div class="fh5co-blog animate-box">
+                                <div class="blog-thumbnail">
+                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                </div>
+                                <div class="blog-text blog-text-sub">
+                                    <div class="prod-title">
+                                        <h3><a href="#">{{ post.title_en }}</a></h3>
+                                        <p>{{ post.description_en }}</p>
+                                        <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

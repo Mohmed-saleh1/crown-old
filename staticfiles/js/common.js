@@ -1,4 +1,4 @@
-const subscribeUser = function(email) {
+const subscribeUser = function (email) {
     $('#subscribe-loader').removeClass('hidden');
     $('#submit-newsletter').addClass('disabled');
     var lang = $('#lang').val();
@@ -23,10 +23,10 @@ const subscribeUser = function(email) {
             $('#submit-newsletter').removeClass('disabled');
         },
         success: function (res) {
-            if(res.status === 'failed'){
+            if (res.status === 'failed') {
                 $('.success').text('');
                 $('.error').text(res.msg);
-            } else{
+            } else {
                 $('.success').text(res.msg);
                 $('.error').text('');
                 $('#newsletter-email').val(' ');
@@ -37,8 +37,8 @@ const subscribeUser = function(email) {
     });
 };
 
-$( document ).ready(function() {
-    console.log( "ready!" );
+$(document).ready(function () {
+    console.log("ready!");
 
     $('#submit-newsletter').on('click', () => {
         const email = $('#newsletter-email').val();

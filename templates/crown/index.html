@@ -4,9 +4,9 @@
 {% load i18n %}
 
 {% block content %}
-    <div class="fh5co-hero">
-        <div class="fh5co-overlay"></div>
-        <div class="fh5co-cover" data-stellar-background-ratio="0.5"
+    <div class="crown-hero">
+        <div class="crown-overlay"></div>
+        <div class="crown-cover" data-stellar-background-ratio="0.5"
              style="background-image: url({% static 'images/main.jpg' %});">
             <div class="desc">
                 <div class="container">
@@ -25,7 +25,7 @@
         </div>
     </div>
 
-    <div id="fh5co-features">
+    <div id="crown-features">
         <div class="container">
             <div class="row">
                 {% get_current_language as CURRENT_LANGUAGE %}
@@ -64,7 +64,7 @@
         </div>
     </div>
 
-    <div id="fh5co-blog-section" class="fh5co-section-gray">
+    <div id="crown-blog-section" class="crown-section-gray">
         <div class="container">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
@@ -80,7 +80,7 @@
                     {% get_current_language as CURRENT_LANGUAGE %}
                     {% if 'ar' == CURRENT_LANGUAGE %}
                         <div class="col-lg-4 col-md-4 col-sm-6 blog-card">
-                            <div class="fh5co-blog animate-box">
+                            <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
                                     <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
@@ -99,7 +99,7 @@
                         </div>
                     {% else %}
                         <div class="col-lg-4 col-md-4 col-sm-6 \">
-                            <div class="fh5co-blog animate-box">
+                            <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
                                     <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
@@ -127,12 +127,12 @@
             </div>
         </div>
     </div>
-    <!-- fh5co-blog-section -->
+    <!-- crown-blog-section -->
 
-    <div id="fh5co-testimonial" style="background-image:url({% static 'images/petra.jpeg' %});">
+    <div id="crown-testimonial" style="background-image:url({% static 'images/petra.jpeg' %});">
         <div class="container">
             <div class="row animate-box">
-                <div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
+                <div class="col-md-8 col-md-offset-2 text-center crown-heading">
                     <h2>{% trans "Reviews" %}</h2>
                 </div>
             </div>

@@ -98,10 +98,10 @@
 </head>
 <body>
 {% block body %}
-    <div id="fh5co-wrapper">
-        <div id="fh5co-page">
+    <div id="crown-wrapper">
+        <div id="crown-page">
             {% block header %}
-                <header id="fh5co-header-section" class="sticky-banner">
+                <header id="crown-header-section" class="sticky-banner">
                     <div class="language-switch row">
                         {% get_available_languages as AVAILABLE_LANGUAGES %}
                         {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
@@ -120,20 +120,20 @@
                     </div>
                     <div class="container">
                         <div class="nav-header">
-                            <a href="#" class="js-fh5co-nav-toggle fh5co-nav-toggle dark"><i></i></a>
-                            <h1 id="fh5co-logo"><a href="/">{% trans "Crown" %}</a></h1>
-                            <!-- START #fh5co-menu-wrap -->
-                            <nav id="fh5co-menu-wrap" role="navigation">
+                            <a href="#" class="js-crown-nav-toggle crown-nav-toggle dark"><i></i></a>
+                            <h1 id="crown-logo"><a href="/">{% trans "Crown" %}</a></h1>
+                            <!-- START #crown-menu-wrap -->
+                            <nav id="crown-menu-wrap" role="navigation">
                                 {% with request.resolver_match.url_name as url_name %}
-                                    <ul class="sf-menu" id="fh5co-primary-menu">
+                                    <ul class="sf-menu" id="crown-primary-menu">
                                         {% get_current_language as CURRENT_LANGUAGE %}
                                         <li class="{% if url_name == 'Home' %}active{% endif %}"><a
                                                 href="/{{ CURRENT_LANGUAGE }}">{% trans "Home Page" %}</a></li>
                                         <li>
-                                            <a href="#" class="fh5co-sub-ddown">{% trans "Tourist trip" %}</a>
+                                            <a href="#" class="crown-sub-ddown">{% trans "Tourist trip" %}</a>
                                             {% get_current_language as CURRENT_LANGUAGE %}
                                             {% if 'ar' == CURRENT_LANGUAGE %}
-                                                <ul class="fh5co-sub-menu">
+                                                <ul class="crown-sub-menu">
                                                     {% for tripType in tripTypes %}
                                                         <li>
                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_ar }}</a>
@@ -141,7 +141,7 @@
                                                     {% endfor %}
                                                 </ul>
                                             {% else %}
-                                                <ul class="fh5co-sub-menu">
+                                                <ul class="crown-sub-menu">
                                                     {% for tripType in tripTypes %}
                                                         <li>
                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_en }}</a>
@@ -156,10 +156,10 @@
                                             {#                                                <li><a href="#">{% trans "Maldives trip" %}</a></li>#}
                                         </li>
                                         <li>
-                                            <a href="#" class="fh5co-sub-ddown">{% trans "Destinations" %}</a>
+                                            <a href="#" class="crown-sub-ddown">{% trans "Destinations" %}</a>
                                             {% get_current_language as CURRENT_LANGUAGE %}
                                             {% if 'ar' == CURRENT_LANGUAGE %}
-                                                <ul class="fh5co-sub-menu">
+                                                <ul class="crown-sub-menu">
                                                     {% for country in countries %}
                                                         <li>
                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_ar }}</a>
@@ -167,7 +167,7 @@
                                                     {% endfor %}
                                                 </ul>
                                             {% else %}
-                                                <ul class="fh5co-sub-menu">
+                                                <ul class="crown-sub-menu">
                                                     {% for country in countries %}
                                                         <li>
                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_en }}</a>
@@ -182,8 +182,8 @@
                                         <li class="{% if url_name == 'Blogs' or url_name == 'Blog details' %}active{% endif %}">
                                             <a href="/{{ CURRENT_LANGUAGE }}/blogs">{% trans "Blogs" %}</a></li>
                                         <li class="{% if url_name == 'About-us' or url_name == 'Contact-us' or url_name == 'Why-us' %}active{% endif %}">
-                                            <a href="#" class="fh5co-sub-ddown">{% trans "Contact us" %}</a>
-                                            <ul class="fh5co-sub-menu">
+                                            <a href="#" class="crown-sub-ddown">{% trans "Contact us" %}</a>
+                                            <ul class="crown-sub-menu">
                                                 {% for language in languages %}
                                                     {% if language.code == CURRENT_LANGUAGE %}
                                                         <li>
@@ -244,7 +244,7 @@
                     <div id="footer">
                         <div class="container">
                             <div class="row row-bottom-padded-md">
-                                <div class="col-md-12 col-sm-12 col-xs-12 fh5co-footer-link">
+                                <div class="col-md-12 col-sm-12 col-xs-12 crown-footer-link">
                                     <h3>{% trans "Who we are" %}</h3>
                                     <p>
                                         {% trans "who_we_are_summary" %}
@@ -253,7 +253,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6 col-md-offset-3 text-center">
-                                    <p class="fh5co-social-icons">
+                                    <p class="crown-social-icons">
                                         <a href="#"><i class="icon-twitter2"></i></a>
                                         <a href="#"><i class="icon-facebook2"></i></a>
                                         <a href="#"><i class="icon-instagram"></i></a>
@@ -267,9 +267,9 @@
                 </footer>
             {% endblock %}
         </div>
-        <!-- END fh5co-page -->
+        <!-- END crown-page -->
     </div>
-    <!-- END fh5co-wrapper -->
+    <!-- END crown-wrapper -->
 {% endblock %}
 {% tawkto_script widget_id='1fpfu9luv' %}
 </body>

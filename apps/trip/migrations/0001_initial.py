@@ -7,7 +7,6 @@ import sortedm2m.fields
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [

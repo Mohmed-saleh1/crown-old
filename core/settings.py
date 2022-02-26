@@ -143,9 +143,11 @@ MULTILINGUAL_LANGUAGES = (
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.0/howto/static-files/
+PROJECT_ROOT = os.path.abspath(__file__).replace("file://", "").replace("/crown/core/settings.py", "/crown")
+PROJECT_URL = "http://localhost:8000"
 
 STATIC_ROOT = ''
-STATIC_URL = '/static/'
+STATIC_URL = '/staticfiles/'
 STATICFILES_DIRS = (os.path.join('staticfiles'),)
 STATICFILES_FINDERS = (
     'django.contrib.staticfiles.finders.FileSystemFinder',
@@ -191,3 +193,12 @@ TAWKTO_WIDGET_ID = env("TAWKTO_API_KEY")
 
 LOGIN_URL = "/admin/login/"
 ROSETTA_SHOW_AT_ADMIN_PANEL = True
+
+WKHTMLTOPDF_CMD_OPTIONS = {
+    'quiet': True,
+}
+
+if os.name != 'nt':
+    WKHTMLTOPDF_CMD = '/usr/local/bin/wkhtmltopdf'
+else:
+    WKHTMLTOPDF_DEBUG = True

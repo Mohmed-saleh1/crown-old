@@ -10,9 +10,11 @@
                 <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
                     {% get_current_language as CURRENT_LANGUAGE %}
                     {% if 'ar' == CURRENT_LANGUAGE %}
-                         <h3>{{ triptype.name_ar }}</h3>
+                        <h3>{{ triptype.name_ar }}</h3>
+                        <p>{{ triptype.description_ar }}</p>
                     {% else %}
-                         <h3>{{ triptype.name_en }}</h3>
+                        <h3>{{ triptype.name_en }}</h3>
+                        <p>{{ triptype.description_en }}</p>
                     {% endif %}
                 </div>
             </div>
@@ -33,7 +35,9 @@
                                     <div class="prod-title">
                                         <h3><a href="#">{{ trip.title_ar }}</a></h3>
                                         <p>{{ trip.description_ar }}</p>
-                                        <p><a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a></p>
+                                        <p>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -49,7 +53,9 @@
                                     <div class="prod-title">
                                         <h3><a href="#">{{ trip.title_en }}</a></h3>
                                         <p>{{ trip.description_en }}</p>
-                                        <p><a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a></p>
+                                        <p>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>
+                                        </p>
                                     </div>
                                 </div>
                             </div>

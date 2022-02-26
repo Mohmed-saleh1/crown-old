@@ -5,7 +5,6 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0002_alter_destination_text_ar_alter_destination_text_en_and_more'),
     ]

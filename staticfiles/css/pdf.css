@@ -1,0 +1,60 @@
+@page {
+    size: A4;
+    margin: 0px;
+}
+
+.timeline-date, .single-timeline-content {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.timeline-date h3 {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+h1, h2, h3, h4 {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+table {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.single-timeline-area .single-timeline-content .timeline-text p {
+    font-size: 10px;
+    margin-bottom: 0;
+}
+
+.destination-image-timeline {
+    width: 75px;
+    height: 75px;
+}
+
+.timeline-text {
+    min-height: 75px;
+}
+
+.single-timeline-area .single-timeline-content {
+    margin-top: 0px;
+}
+
+#fh5co-logo {
+    float: left;
+}
+
+#fh5co-logo a {
+    color: white;
+    text-decoration: none;
+}
+
+.top-heading-section {
+    background-color: orange;
+    min-height: 75px;
+    text-align: center
+}

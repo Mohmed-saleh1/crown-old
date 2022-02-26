@@ -135,6 +135,7 @@ class TripType(models.Model):
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)
 
+
 class Trip(models.Model):
     title_en = models.CharField(max_length=200)
     title_ar = models.CharField(max_length=200)
@@ -147,6 +148,9 @@ class Trip(models.Model):
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
+
+    extra_en = RichTextField(blank=True)
+    extra_ar = RichTextField(blank=True)
 
     destinations = SortedManyToManyField(Destination)
 

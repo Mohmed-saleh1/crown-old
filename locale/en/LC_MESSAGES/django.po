@@ -30,7 +30,7 @@ msgstr ""
 msgid "Home Page"
 msgstr "Home Page"
 
-msgid "Tourist trips"
+msgid "Tourist trip"
 msgstr ""
 
 msgid "en"
@@ -70,19 +70,19 @@ msgstr "Travel to Amman"
 msgid "$100"
 msgstr "$100"
 
-msgid "Diverse trips"
-msgstr "Diverse trips"
+msgid "Diverse trip"
+msgstr "Diverse trip"
 
-msgid "Group trips"
-msgstr "Group trips"
+msgid "Group trip"
+msgstr "Group trip"
 
-msgid "Honeymoon trips"
-msgstr "Honeymoon trips"
+msgid "Honeymoon trip"
+msgstr "Honeymoon trip"
 
-msgid "Turkey trips"
+msgid "Turkey trip"
 msgstr "Turkey Tours"
 
-msgid "Maldives trips"
+msgid "Maldives trip"
 msgstr "Maldives flights"
 
 msgid "All"

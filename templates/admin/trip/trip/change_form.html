@@ -1,0 +1,9 @@
+{% extends 'admin/change_form.html' %}
+
+{% block submit_buttons_bottom %}
+    {{ block.super }}
+    <div class="submit-row">
+        <input type="submit" value="تنزيل" name="_download_ar" style="min-width: 150px;">
+        <input type="submit" value="Download" name="_download_en" style="min-width: 150px;">
+    </div>
+{% endblock %}

@@ -9,3 +9,5 @@ django-settings-export
 django_compressor
 django-ckeditor
 pillow
+django-sortedm2m
+django-wkhtmltopdf

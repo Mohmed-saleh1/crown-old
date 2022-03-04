@@ -38,10 +38,21 @@ const subscribeUser = function (email) {
 };
 
 $(document).ready(function () {
-    console.log("ready!");
-
     $('#submit-newsletter').on('click', () => {
         const email = $('#newsletter-email').val();
         subscribeUser(email);
+    });
+});
+
+$(document).ready(function () {
+    $('.carousel[data-type="multi"] .item').each(function () {
+        var next = $(this);
+        for (var i = 0; i < 3; i++) {
+            next = next.next();
+            if (!next.length) {
+                next = $(this).siblings(':first');
+            }
+            next.children(':first-child').clone().appendTo($(this));
+        }
     });
 });

@@ -31,7 +31,7 @@ msgstr ""
 msgid "Home Page"
 msgstr "الصفحة الرئيسية"
 
-msgid "Tourist trips"
+msgid "Tourist trip"
 msgstr "الرحلات السياحيه"
 
 msgid "en"
@@ -72,19 +72,19 @@ msgstr "سافر إلى عمان"
 msgid "$100"
 msgstr "$١٠٠"
 
-msgid "Diverse trips"
+msgid "Diverse trip"
 msgstr "رحلات متنوعه"
 
-msgid "Group trips"
+msgid "Group trip"
 msgstr "رحلات المجموعات"
 
-msgid "Honeymoon trips"
+msgid "Honeymoon trip"
 msgstr "رحلات شهر العسل"
 
-msgid "Turkey trips"
+msgid "Turkey trip"
 msgstr "رحلات تركيا"
 
-msgid "Maldives trips"
+msgid "Maldives trip"
 msgstr "رحلات المالديف"
 
 msgid "All"

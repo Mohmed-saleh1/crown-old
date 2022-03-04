@@ -22,7 +22,7 @@ $form-group-margin-bottom: 30px;
 
 
 // Mixin
-@mixin fh5co-translateX($translatex) {
+@mixin crown-translateX($translatex) {
   -moz-transform: translateX($translatex);
   -webkit-transform: translateX($translatex);
   -ms-transform: translateX($translatex);
@@ -124,7 +124,7 @@ body {
   font-weight: 300;
   overflow-x: hidden;
 
-  &.fh5co-offcanvas {
+  &.crown-offcanvas {
     overflow: hidden;
   }
 }
@@ -173,7 +173,7 @@ figure {
   background: $brand-selection-color;
 }
 
-#fh5co-header {
+#crown-header {
   position: relative;
   margin-bottom: 0;
   z-index: 9999999;
@@ -193,7 +193,7 @@ figure {
   padding: 10px 0;
   background: $brand-primary;
 
-  .fh5co-link {
+  .crown-link {
 
     a {
       margin-left: 10px;
@@ -214,7 +214,7 @@ figure {
     }
   }
 
-  .fh5co-social {
+  .crown-social {
     a {
       color: rgba(255, 255, 255, .7);
       font-size: 14px;
@@ -246,8 +246,8 @@ figure {
   }
 }
 
-.fh5co-cover,
-.fh5co-hero {
+.crown-cover,
+.crown-hero {
   position: relative;
   height: 800px;
   // font-weight: 300;
@@ -255,7 +255,7 @@ figure {
     height: 700px;
   }
 
-  .fh5co-overlay {
+  .crown-overlay {
     position: absolute !important;
     width: 100%;
     top: 0;
@@ -275,7 +275,7 @@ figure {
   }
 }
 
-.fh5co-cover {
+.crown-cover {
   background-size: cover;
   position: relative;
   @media screen and (max-width: $screen-sm) {
@@ -288,7 +288,7 @@ figure {
     opacity: .9;
   }
 
-  &.fh5co-cover_2 {
+  &.crown-cover_2 {
     height: 600px;
     @media screen and (max-width: $screen-sm) {
       height: inherit;
@@ -345,7 +345,7 @@ figure {
           }
         }
 
-        &.fh5co-site-name {
+        &.crown-site-name {
           padding-bottom: 2px;
           border-bottom: 1px solid rgba($brand-white, .7);
         }
@@ -478,7 +478,7 @@ figure {
   border-left-color: #ccc;
 }
 
-#fh5co-header-section {
+#crown-header-section {
   padding: 0;
   position: relative;
   left: 0;
@@ -494,7 +494,7 @@ figure {
   width: 100%;
 }
 
-#fh5co-logo {
+#crown-logo {
   position: relative;
   z-index: 2;
   font-size: 28px;
@@ -525,7 +525,7 @@ figure {
 
 }
 
-#fh5co-menu-wrap {
+#crown-menu-wrap {
   position: relative;
   z-index: 2;
   display: block;
@@ -537,7 +537,7 @@ figure {
   }
 }
 
-#fh5co-primary-menu {
+#crown-primary-menu {
   > li {
     > ul {
       li {
@@ -584,7 +584,7 @@ figure {
   }
 }
 
-#fh5co-primary-menu .fh5co-sub-menu {
+#crown-primary-menu .crown-sub-menu {
   padding: 10px 7px 10px;
   background: $brand-white;
   left: 0;
@@ -599,14 +599,14 @@ figure {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 
   > li {
-    > .fh5co-sub-menu {
+    > .crown-sub-menu {
       left: 100%;
     }
   }
 
 }
 
-#fh5co-primary-menu .fh5co-sub-menu:before {
+#crown-primary-menu .crown-sub-menu:before {
   position: absolute;
   top: -9px;
   left: 20px;
@@ -615,7 +615,7 @@ figure {
   content: '';
 }
 
-#fh5co-primary-menu .fh5co-sub-menu:after {
+#crown-primary-menu .crown-sub-menu:after {
   position: absolute;
   top: -8px;
   left: 21px;
@@ -628,12 +628,12 @@ figure {
   content: '';
 }
 
-#fh5co-primary-menu .fh5co-sub-menu .fh5co-sub-menu:before {
+#crown-primary-menu .crown-sub-menu .crown-sub-menu:before {
   top: 6px;
   left: 100%;
 }
 
-#fh5co-primary-menu .fh5co-sub-menu .fh5co-sub-menu:after {
+#crown-primary-menu .crown-sub-menu .crown-sub-menu:after {
   top: 7px;
   right: 100%;
   border: none !important;
@@ -652,7 +652,7 @@ figure {
   }
 }
 
-#fh5co-primary-menu .fh5co-sub-menu a {
+#crown-primary-menu .crown-sub-menu a {
   letter-spacing: 0;
   padding: 0 15px;
   font-size: 18px;
@@ -831,13 +831,13 @@ div.cs-select {
   box-shadow: 0px 10px 20px -12px rgba(0, 0, 0, 0.18);
 }
 
-#fh5co-work-section,
-#fh5co-car,
-#fh5co-blog-section,
-#fh5co-features,
-#fh5co-tours,
-#fh5co-testimonial,
-.fh5co-content-section {
+#crown-work-section,
+#crown-car,
+#crown-blog-section,
+#crown-features,
+#crown-tours,
+#crown-testimonial,
+.crown-content-section {
   padding: 7em 0;
   @media screen and (max-width: $screen-sm) {
     padding: 4em 0;
@@ -845,7 +845,7 @@ div.cs-select {
 
 }
 
-.fh5co-section-gray {
+.crown-section-gray {
   background: rgba($brand-black, .04);
 }
 
@@ -881,7 +881,7 @@ div.cs-select {
   margin-bottom: 1.5em;
 }
 
-.fh5co-tours {
+.crown-tours {
   margin-bottom: 30px;
 
   > div {
@@ -1050,7 +1050,7 @@ div.cs-select {
   }
 }
 
-#fh5co-car {
+#crown-car {
   .car {
     @include flexwrap;
     @include flex;
@@ -1143,13 +1143,13 @@ div.cs-select {
 }
 
 
-#fh5co-destination {
+#crown-destination {
   width: 100%;
   padding: 0;
   margin: 0;
 }
 
-#fh5co-destination-list {
+#crown-destination-list {
   @include flexwrap;
   @include flex;
   position: relative;
@@ -1338,11 +1338,11 @@ div.cs-select {
 }
 
 // TESTIMONIAL
-#fh5co-testimonial {
+#crown-testimonial {
   position: relative;
   background: $brand-secondary;
 
-  .fh5co-heading {
+  .crown-heading {
     h2 {
       color: rgba(255, 255, 255, 1);
     }
@@ -1424,7 +1424,7 @@ div.cs-select {
 }
 
 
-#fh5co-features {
+#crown-features {
   padding: 7em 0;
 
 
@@ -1481,13 +1481,13 @@ div.cs-select {
   }
 }
 
-// #fh5co-feature-product {
+// #crown-feature-product {
 // 	padding: 7em 0;
 // }
 
-#fh5co-services,
-#fh5co-about,
-#fh5co-contact {
+#crown-services,
+#crown-about,
+#crown-contact {
   padding: 7em 0;
   @media screen and (max-width: $screen-sm) {
     padding: 4em 0;
@@ -1495,8 +1495,8 @@ div.cs-select {
 }
 
 
-#fh5co-services {
-  .fh5co-number {
+#crown-services {
+  .crown-number {
     font-size: 30px;
     color: $brand-primary;
     position: relative;
@@ -1516,7 +1516,7 @@ div.cs-select {
     }
   }
 
-  .fh5co-icon {
+  .crown-icon {
     margin-bottom: 30px;
     margin-top: 50px;
     position: relative;
@@ -1536,7 +1536,7 @@ div.cs-select {
   }
 }
 
-#fh5co-contact {
+#crown-contact {
   .contact-info {
     margin: 0;
     padding: 0;
@@ -1592,7 +1592,7 @@ div.cs-select {
   }
 }
 
-.fh5co-testimonial, .fh5co-team {
+.crown-testimonial, .crown-team {
   position: relative;
   background: $brand-white;
   padding: 30px;
@@ -1662,7 +1662,7 @@ div.cs-select {
   }
 }
 
-.fh5co-testimonial {
+.crown-testimonial {
   p {
     .text-mute {
       color: #ccc !important;
@@ -1670,7 +1670,7 @@ div.cs-select {
   }
 }
 
-.fh5co-blog {
+.crown-blog {
   margin-bottom: 60px;
 
   a {
@@ -1736,7 +1736,7 @@ div.cs-select {
   }
 }
 
-#fh5co-start-project-section {
+#crown-start-project-section {
   padding: 7em 0;
   background: #F64E8B;
 
@@ -1768,7 +1768,7 @@ div.cs-select {
   }
 }
 
-.fh5co-social-icons {
+.crown-social-icons {
   > a {
     padding: 4px 10px;
     color: $brand-primary;
@@ -1802,7 +1802,7 @@ div.cs-select {
     }
   }
 
-  .fh5co-footer-link {
+  .crown-footer-link {
     padding-bottom: 30px;
 
     h3 {
@@ -1896,30 +1896,30 @@ div.cs-select {
 }
 
 
-#fh5co-wrapper {
+#crown-wrapper {
   overflow-x: hidden;
   position: relative;
 }
 
-.fh5co-offcanvas {
+.crown-offcanvas {
   overflow: hidden;
 
-  #fh5co-wrapper {
+  #crown-wrapper {
     overflow: hidden !important;
   }
 }
 
-#fh5co-page {
+#crown-page {
   position: relative;
   @include transition(.5s);
 
-  .fh5co-offcanvas & {
-    @include fh5co-translateX(-240px);
+  .crown-offcanvas & {
+    @include crown-translateX(-240px);
   }
 }
 
 // offcanvas
-#fh5co-menu-wrap {
+#crown-menu-wrap {
   @media screen and (max-width: $screen-sm) {
     display: none;
   }
@@ -1958,7 +1958,7 @@ div.cs-select {
         }
       }
 
-      > .fh5co-sub-menu {
+      > .crown-sub-menu {
         margin-top: 9px;
         padding-left: 20px;
       }
@@ -1970,7 +1970,7 @@ div.cs-select {
       }
     }
 
-    .fh5co-sub-menu {
+    .crown-sub-menu {
       display: block !important;
     }
   }
@@ -1978,7 +1978,7 @@ div.cs-select {
 
 
 // Burger Menu
-.fh5co-nav-toggle {
+.crown-nav-toggle {
 
   cursor: pointer;
   text-decoration: none;
@@ -2040,27 +2040,27 @@ div.cs-select {
   }
 }
 
-.fh5co-nav-toggle i::before {
+.crown-nav-toggle i::before {
   top: -7px;
 }
 
-.fh5co-nav-toggle i::after {
+.crown-nav-toggle i::after {
   bottom: -7px;
 }
 
-.fh5co-nav-toggle:hover i::before {
+.crown-nav-toggle:hover i::before {
   top: -10px;
 }
 
-.fh5co-nav-toggle:hover i::after {
+.crown-nav-toggle:hover i::after {
   bottom: -10px;
 }
 
-.fh5co-nav-toggle.active i {
+.crown-nav-toggle.active i {
   background: transparent;
 }
 
-.fh5co-nav-toggle.active i::before {
+.crown-nav-toggle.active i::before {
   top: 0;
   -webkit-transform: rotateZ(45deg);
   -moz-transform: rotateZ(45deg);
@@ -2069,7 +2069,7 @@ div.cs-select {
   transform: rotateZ(45deg);
 }
 
-.fh5co-nav-toggle.active i::after {
+.crown-nav-toggle.active i::after {
   bottom: 0;
   -webkit-transform: rotateZ(-45deg);
   -moz-transform: rotateZ(-45deg);
@@ -2078,7 +2078,7 @@ div.cs-select {
   transform: rotateZ(-45deg);
 }
 
-.fh5co-nav-toggle {
+.crown-nav-toggle {
   position: absolute;
   top: 0px;
   right: 0px;
@@ -2166,7 +2166,7 @@ div.cs-select {
   top: 0;
 }
 
-.fh5co-loader {
+.crown-loader {
   position: fixed;
   left: 0px;
   top: 0px;

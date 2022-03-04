@@ -24,5 +24,6 @@ urlpatterns = i18n_patterns(
     path("", include("apps.crown.urls")),
     path("", include("apps.dashboard.urls")),
     path('blogs/', include('apps.blog.urls')),
+    path('trip/', include('apps.trip.urls')),
     path('tinymce/', include('tinymce.urls'))
 )

@@ -1,0 +1,71 @@
+{% load tags %}
+{% load static %}
+{% load i18n %}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title>Crown - Trips - {{ trip.title_ar }}</title>
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style_en.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/pdf.css">
+</head>
+<body>
+<div class="timeline_area section_padding_130 timeline_trip">
+    <div class="container">
+        <div class="row justify-content-center top-heading-section">
+            <div class="col-12">
+                <div class="section_heading text-center">
+                    <h1 id="crown-logo"><a href="/">Crown</a></h1>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="section_heading text-center">
+                    <br/>
+                    <h1>{{ trip.title_en | safe }}</h1>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="apland-timeline-area">
+                {% for destination in trip.destinations.all %}
+                    <div class="row single-timeline-area">
+                        <div class="timeline-date"
+                             style="visibility: visible;">
+                            <h3>{{ days_en|return_item:forloop.counter }}</h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="grad row single-timeline-content {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}">
+                                    <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10 timeline-text">
+                                        <div>
+                                            {% if destination.optional %}
+                                                <span>Optional</span>
+                                            {% endif %}
+                                            <h3>{{ destination.description_en }}</h3>
+                                            <div>{{ destination.text_en | linebreaks }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 timeline-image">
+                                        <img class="img-responsive destination-image-timeline"
+                                             src="{% value_from_settings "PROJECT_URL" %}/{{ destination.thumbnail }}"
+                                             alt="destination thumb">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="row extra-section">
+            <div class="col-12">
+                {{ trip.extra_en | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

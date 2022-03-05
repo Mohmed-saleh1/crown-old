@@ -1,0 +1,37 @@
+sudo amazon-linux-extras install python3.8
+sudo python3.8 -m pip install --upgrade pip
+
+https://techviewleo.com/how-to-install-postgresql-database-on-amazon-linux/
+
+sudo yum install gcc
+sudo yum install gettext
+
+sudo su
+yum install xorg-x11-fonts-75dpi xorg-x11-fonts-Type1
+yum install libpng
+yum install libjpeg
+yum install openssl
+yum install icu
+yum install libX11
+yum install libXext
+yum install libXrender
+yum install xorg-x11-fonts-Type1
+yum install xorg-x11-fonts-75dpi
+
+wget https://github.com/wkhtmltopdf/wkhtmltopdf/releases/download/0.12.5/wkhtmltox-0.12.5-1.centos7.x86_64.rpm
+rpm -ivh wkhtmltox-0.12.5-1.centos7.x86_64.rpm
+
+yum remove postgresql
+yum remove postgres\*
+rm -rf /var/lib/pgsql
+rpm -qa | grep postgres
+rpm -qa | grep post
+yum list installed | grep postgres
+
+
+python manage.py makemigrations
+python manage.py migrate
+
+python manage.py createsuperuser
+django-admin compilemessages --ignore=env
+python3 manage.py compress

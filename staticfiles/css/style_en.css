@@ -264,12 +264,7 @@ figure {
     font-weight: bold;
 }
 
-@media screen and (max-width: 768px) {
-    .crown-cover .desc .desc2 {
-        display: none;
-    }
-}
-
+/* Superfish Override Menu */
 .sf-menu {
     margin: 7px 0 0 0 !important;
 }
@@ -2640,4 +2635,14 @@ table {
 
 th {
     text-align: left;
+}
+
+.language-switch .btn {
+    z-index: 999;
+}
+
+@media screen and (max-width: 768px) {
+    #crown-features {
+     padding: 2em 0;
+    }
 }

@@ -1,5 +1,5 @@
 Django~=4.0
-psycopg2
+psycopg2-binary
 django-rosetta
 facebook-sdk
 django-sendgrid-v5
@@ -11,3 +11,4 @@ django-ckeditor
 pillow
 django-sortedm2m
 django-wkhtmltopdf
+django-tinymce

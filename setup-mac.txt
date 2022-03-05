@@ -1,0 +1,12 @@
+brew install gettext
+brew link --force gettext
+brew install wkhtmltopdf
+
+python manage.py makemigrations
+python manage.py migrate
+
+python manage.py createsuperuser
+
+django-admin compilemessages --ignore=env
+
+python3 manage.py compress

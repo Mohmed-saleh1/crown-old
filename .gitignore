@@ -131,4 +131,11 @@ dmypy.json
 # ide
 .idea/
 
+#cache
 system/cache/
+
+#cache
+CACHE
+
+#uploads
+staticfiles/uploads

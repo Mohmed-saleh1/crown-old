@@ -121,7 +121,12 @@
                     <div class="container">
                         <div class="nav-header">
                             <a href="#" class="js-crown-nav-toggle crown-nav-toggle dark"><i></i></a>
-                            <h1 id="crown-logo"><a href="/">{% trans "Crown" %}</a></h1>
+                            <div id="crown-logo">
+                                <a href="/">
+                                <img class="crown-main-logo" src="{% static post.thumbnail %}" alt="post thumb"
+                                         onerror="this.src='{% static "/images/crown-logo.png" %}';this.onerror='';">
+                                </a>
+                            </div>
                             <!-- START #crown-menu-wrap -->
                             <nav id="crown-menu-wrap" role="navigation">
                                 {% with request.resolver_match.url_name as url_name %}
@@ -255,7 +260,7 @@
                                 <div class="col-md-6 col-md-offset-3 text-center">
                                     <p class="crown-social-icons">
                                         <a href="https://twitter.com/crown_tourism"><i class="icon-twitter2"></i></a>
-                                        <a href="https://www.facebook.com/crowntourism.agy"><i class="icon-facebook2"></i></a>
+                                        <a href="https://www.facebook.com/Crown.Travel2022/"><i class="icon-facebook2"></i></a>
                                         <a href="https://www.instagram.com/crowntourism/"><i class="icon-instagram"></i></a>
                                         <a href="https://www.linkedin.com/company/crowntourism"><i class="icon-linkedin2"></i></a>
                                     </p>

@@ -9,21 +9,32 @@
 {% endblock %}
 
 {% block content %}
-    <div id="crown-blog-section" class="crown-section-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                    {% get_current_language as CURRENT_LANGUAGE %}
-                    {% if 'ar' == CURRENT_LANGUAGE %}
-                        <h3>{{ city.name_ar }}</h3>
-                        <p>{{ city.description_ar }}</p>
-                    {% else %}
-                        <h3>{{ city.name_en }}</h3>
-                        <p>{{ city.description_en }}</p>
-                    {% endif %}
+    <div class="crown-hero">
+        <div class="crown-overlay"></div>
+        <div class="crown-cover" data-stellar-background-ratio="0.5"
+             style="background-image: url({% static city.thumbnail %});">
+            <div class="desc">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-5 col-md-5"></div>
+                        <div class="desc2 animate-box">
+                            <div class="col-sm-7 col-sm-push-1 col-md-7 col-md-push-1">
+                                {% get_current_language as CURRENT_LANGUAGE %}
+                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                    <h2>{{ city.name_ar }}</h2>
+                                    <h3>{{ city.description_ar }}</h3>
+                                {% else %}
+                                    <h2>{{ city.name_en }}</h2>
+                                    <h3>{{ city.description_en }}</h3>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+    <div id="crown-blog-section" class="crown-section-gray">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-centered">

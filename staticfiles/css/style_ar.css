@@ -2647,3 +2647,7 @@ th {
     width: 200px;
     height: 100px;
 }
+
+.crown-cover-trip, .crown-overlay-trip, .crown-hero-trip {
+    height: 300px !important;
+}

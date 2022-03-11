@@ -32,8 +32,8 @@ table {
 }
 
 .destination-image-timeline {
-    width: 75px;
-    height: 75px;
+    width: 200px;
+    height: 100px;
 }
 
 .timeline-text {
@@ -54,7 +54,7 @@ table {
 }
 
 .top-heading-section {
-    background-color: orange;
+    background-color: white;
     min-height: 75px;
     text-align: center
 }

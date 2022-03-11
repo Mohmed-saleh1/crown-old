@@ -23,10 +23,10 @@
                                 {% get_current_language as CURRENT_LANGUAGE %}
                                 {% if 'ar' == CURRENT_LANGUAGE %}
                                     <h2>{{ post.title_ar }}</h2>
-                                    <h3>{{ post.description_en }}</h3>
+                                    <h3>{{ post.description_ar }}</h3>
                                 {% else %}
                                     <h2>{{ post.title_en }}</h2>
-                                    <h3>{{ post.description_ar }}</h3>
+                                    <h3>{{ post.description_en }}</h3>
                                 {% endif %}
                             </div>
                         </div>

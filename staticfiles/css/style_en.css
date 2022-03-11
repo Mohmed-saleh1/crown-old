@@ -1729,10 +1729,16 @@ div.cs-select span {
     text-overflow: ellipsis;
 }
 
-.crown-blog .blog-text-sub p, .crown-blog .blog-text-sub h3 {
+.crown-blog .blog-text-sub p {
     overflow: hidden;
     text-overflow: ellipsis;
     height: 150px;
+}
+
+.crown-blog .blog-text-sub h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 60px;
 }
 
 .blog-thumbnail img {

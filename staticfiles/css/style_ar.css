@@ -1729,7 +1729,7 @@ div.cs-select span {
     text-overflow: ellipsis;
 }
 
-.crown-blog .blog-text-sub p {
+.crown-blog .blog-text-sub p, .crown-blog .blog-text-sub h3 {
     overflow: hidden;
     text-overflow: ellipsis;
     height: 150px;

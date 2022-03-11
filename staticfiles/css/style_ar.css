@@ -2388,15 +2388,15 @@ input:-moz-placeholder {
     background-color: #eee;
 }
 
-#crown-trips h2 {
+.crown-trips h2 {
     color: #008794
 }
 
-#crown-trips p {
+.crown-trips p {
     margin-bottom: 0px;
 }
 
-#crown-trips {
+.crown-trips {
     padding: 25px;
     border-bottom-color: white;
     border-bottom-width: 10px;

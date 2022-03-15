@@ -12,6 +12,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='post',
             name='thumbnail',
-            field=models.ImageField(upload_to='staticfiles/uploads/images'),
+            field=models.ImageField(upload_to='media/uploads/images'),
         ),
     ]

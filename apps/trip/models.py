@@ -1,4 +1,4 @@
-from ckeditor.fields import RichTextField
+from ckeditor_uploader.fields import RichTextUploadingField
 from django.db import models
 from sortedm2m.fields import SortedManyToManyField
 
@@ -13,13 +13,13 @@ class Country(models.Model):
     name_ar = models.CharField(max_length=200)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='staticfiles/uploads/images', blank=False, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False)
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    article_en = RichTextField(blank=True)
-    article_ar = RichTextField(blank=True)
+    article_en = RichTextUploadingField(blank=True)
+    article_ar = RichTextUploadingField(blank=True)
 
     status = models.IntegerField(choices=STATUS, default=0)
 
@@ -40,13 +40,13 @@ class City(models.Model):
     country = models.ForeignKey(Country, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='staticfiles/uploads/images', blank=False, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False)
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    article_en = RichTextField(blank=True)
-    article_ar = RichTextField(blank=True)
+    article_en = RichTextUploadingField(blank=True)
+    article_ar = RichTextUploadingField(blank=True)
 
     status = models.IntegerField(choices=STATUS, default=0)
 
@@ -67,13 +67,13 @@ class Place(models.Model):
     city = models.ForeignKey(City, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='staticfiles/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    article_en = RichTextField(blank=True)
-    article_ar = RichTextField(blank=True)
+    article_en = RichTextUploadingField(blank=True)
+    article_ar = RichTextUploadingField(blank=True)
 
     status = models.IntegerField(choices=STATUS, default=0)
 
@@ -94,7 +94,7 @@ class Destination(models.Model):
     place = models.ForeignKey(Place, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='staticfiles/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
@@ -144,13 +144,13 @@ class Trip(models.Model):
 
     type = models.ForeignKey(TripType, on_delete=models.CASCADE)
 
-    thumbnail = models.ImageField(upload_to='staticfiles/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    extra_en = RichTextField(blank=True)
-    extra_ar = RichTextField(blank=True)
+    extra_en = RichTextUploadingField(blank=True)
+    extra_ar = RichTextUploadingField(blank=True)
 
     destinations = SortedManyToManyField(Destination)
 

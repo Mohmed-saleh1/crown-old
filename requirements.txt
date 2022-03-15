@@ -11,4 +11,4 @@ django-ckeditor
 pillow
 django-sortedm2m
 django-wkhtmltopdf
-django-tinymce
+django-ckeditor

@@ -3,6 +3,11 @@ sudo python3.8 -m pip install --upgrade pip
 
 https://techviewleo.com/how-to-install-postgresql-database-on-amazon-linux/
 
+sudo -u postgres psql
+postgres=# create database mydb;
+postgres=# create user myuser with encrypted password 'mypass';
+postgres=# grant all privileges on database mydb to myuser;
+
 sudo yum install gcc
 sudo yum install gettext
 
@@ -35,3 +40,26 @@ python manage.py migrate
 python manage.py createsuperuser
 django-admin compilemessages --ignore=env
 python3 manage.py compress
+
+https://pythoncircle.com/post/697/hosting-django-app-for-free-on-amazon-aws-ec2-with-gunicorn-and-nginx/
+https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-centos-7
+screen -S "crown" gunicorn --workers 3 --bind 0.0.0.0:8000 core.wsgi:application
+
+
+sudo nano /etc/systemd/system/gunicorn.service
+```
+[Unit]
+Description=gunicorn daemon
+After=network.target
+
+[Service]
+User=ec2-user
+Group=nginx
+WorkingDirectory=/home/user/myproject
+ExecStart=/home/ec2-user/.local/bin/gunicorn --workers 3 --bind unix:/home/ec2-user/crown/crown.sock core.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+sudo systemctl start gunicorn
+sudo systemctl enable gunicorn

@@ -155,7 +155,7 @@ STATICFILES_FINDERS = (
     'compressor.finders.CompressorFinder',
 )
 COMPRESS_ENABLED = True
-COMPRESS_OFFLINE = False
+COMPRESS_OFFLINE = True
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 MEDIA_URL = '/media/'
@@ -196,7 +196,7 @@ SENDGRID_ECHO_TO_STDOUT = True
 # tawk chatbox
 TAWKTO_ID_SITE = env("TAWKTO_ID_SITE")
 TAWKTO_API_KEY = env("TAWKTO_API_KEY")
-TAWKTO_WIDGET_ID = env("TAWKTO_API_KEY")
+TAWKTO_WIDGET_ID = env("TAWKTO_WIDGET_ID")
 
 LOGIN_URL = "/admin/login/"
 ROSETTA_SHOW_AT_ADMIN_PANEL = True

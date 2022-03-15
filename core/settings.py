@@ -48,8 +48,9 @@ INSTALLED_APPS = [
     'rosetta',
     'tawkto',
     'compressor',
+    'sortedm2m',
     'ckeditor',
-    'sortedm2m'
+    'ckeditor_uploader'
 ]
 
 MIDDLEWARE = [
@@ -146,9 +147,8 @@ MULTILINGUAL_LANGUAGES = (
 PROJECT_ROOT = os.path.abspath(__file__).replace("file://", "").replace("/crown/core/settings.py", "/crown")
 PROJECT_URL = "http://localhost:8000"
 
-STATIC_ROOT = ''
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/staticfiles/'
-STATICFILES_DIRS = (os.path.join('staticfiles'),)
 STATICFILES_FINDERS = (
     'django.contrib.staticfiles.finders.FileSystemFinder',
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
@@ -156,6 +156,13 @@ STATICFILES_FINDERS = (
 )
 COMPRESS_ENABLED = True
 COMPRESS_OFFLINE = False
+
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+MEDIA_URL = '/media/'
+
+CKEDITOR_UPLOAD_PATH = 'uploads/'
+CKEDITOR_BASEPATH = "/staticfiles/ckeditor/ckeditor/"
+CKEDITOR_ALLOW_NONIMAGE_FILES = False
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field

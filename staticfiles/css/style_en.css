@@ -152,6 +152,10 @@ figure {
     .crown-hero {
         height: 700px;
     }
+
+    h3, .h3 {
+        font-size: 18px;
+    }
 }
 
 .crown-cover .crown-overlay,

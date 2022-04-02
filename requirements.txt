@@ -12,3 +12,4 @@ pillow
 django-sortedm2m
 django-wkhtmltopdf
 django-ckeditor
+django-social-share

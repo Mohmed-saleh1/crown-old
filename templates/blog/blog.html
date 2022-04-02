@@ -2,12 +2,33 @@
 
 {% load static %}
 {% load i18n %}
+{% load social_share %}
+{% load tags %}
 
 {% block title %}
     {% with request.resolver_match.url_name as url_name %}
         <title>Crown - Blogs - {{ post.title_en }}</title>
     {% endwith %}
 {% endblock %}
+
+{% block metadata %}
+    {% get_current_language as CURRENT_LANGUAGE %}
+    {% if 'ar' == CURRENT_LANGUAGE %}
+        <meta name="description" content={{ post.description_ar }}/>
+            <meta name="keywords" content="crown,travel,agency"/>
+            <meta property="og:title" content={{ post.title_ar }}/>
+            <meta property="og:image" content="{% static post.thumbnail %}"/>
+            <meta property="og:url" content="{% value_from_settings "SITE_URL" %}"/>
+            <meta property="og:description" content={{ post.description_ar }}/>
+    {% else %}
+        <meta name="description" content="Crown"/>
+            <meta name="keywords" content="crown,travel,agency"/>
+            <meta property="og:title" content={{ post.title_en }}/>
+            <meta property="og:image" content="{% static post.thumbnail %}"/>
+            <meta property="og:url" content="{% value_from_settings "SITE_URL" %}"/>
+            <meta property="og:description" content={{ post.description_en }}/>
+    {% endif %}
+{%  endblock %}
 
 {% block content %}
     <div class="crown-hero">
@@ -50,6 +71,7 @@
                                 <div class="prod-title">
                                     {{ post.content_ar | safe }}
                                 </div>
+                                {% post_to_facebook object_or_url " " "icon-facebook2 button-share" %}
                             </div>
                         </div>
                     </div>
@@ -63,6 +85,7 @@
                                 <div class="prod-title">
                                     {{ post.content_en | safe }}
                                 </div>
+                                {% post_to_facebook object_or_url " " "icon-facebook2 button-share" %}
                             </div>
                         </div>
                     </div>

@@ -123,7 +123,7 @@
                             <a href="#" class="js-crown-nav-toggle crown-nav-toggle dark"><i></i></a>
                             <div id="crown-logo">
                                 <a href="/">
-                                <img class="crown-main-logo" src="{% static post.thumbnail %}" alt="post thumb"
+                                <img class="crown-main-logo" src='{% static "/images/crown-logo.png" %}' alt="post thumb"
                                          onerror="this.src='{% static "/images/crown-logo.png" %}';this.onerror='';">
                                 </a>
                             </div>
@@ -275,6 +275,6 @@
     </div>
     <!-- END crown-wrapper -->
 {% endblock %}
-{% tawkto_script widget_id='1fpfu9luv' %}
+{% tawkto_script %}
 </body>
 </html>

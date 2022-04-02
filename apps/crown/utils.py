@@ -3,6 +3,7 @@ from django.core.cache import cache
 from django.core.mail import send_mail
 
 import core.settings as settings
+import unicodedata
 
 
 class FacebookUtils:
@@ -19,17 +20,30 @@ class FacebookUtils:
     def get_facebook_ratings():
         cache_key = 'facebook_ratings'
         ratings = False and cache.get(cache_key)
-        if ratings:
+        if False and ratings:
             return ratings
 
+        filtered_ratings = list()
         response = FacebookUtils.call_facebook_ratings_api()
         if response and response.get('data', []):
             ratings = response.get('data', [])
 
             if ratings:
-                ratings = ratings[:3]
-                cache.set(cache_key, ratings)
-        return ratings
+                count = 0
+                for rating in ratings:
+                    if rating.get('recommendation_type') == 'positive' and rating.get('review_text') is not None:
+                        rating['review_text'] = FacebookUtils.remove_control_characters(rating['review_text'])
+                        filtered_ratings.append(rating)
+                        count = count + 1
+                        if count >= 3:
+                            break
+                if filtered_ratings:
+                    cache.set(cache_key, ratings)
+        return filtered_ratings
+
+    @staticmethod
+    def remove_control_characters(s):
+        return ''.join(c for c in s if not (unicodedata.category(c).startswith('C') or unicodedata.category(c).startswith('So')))
 
 
 class EmailUtils:

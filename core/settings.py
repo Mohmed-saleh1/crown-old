@@ -212,5 +212,5 @@ else:
     WKHTMLTOPDF_DEBUG = True
 
 
-SITE_URL = 'http://crown-tourism.com/'
+SITE_URL = 'http://crown-tourism.com'
 SITE_NAME = 'crown-tourism.com'

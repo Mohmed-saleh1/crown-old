@@ -26,7 +26,7 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="#">{{ post.title_ar }}</a></h3>
+                                        <h3><p><a href="{{ post.slug }}">{{ post.title_ar }}</a></h3>
                                         <p>{{ post.description_ar }}</p>
                                         <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
                                     </div>
@@ -42,7 +42,7 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="#">{{ post.title_en }}</a></h3>
+                                        <h3><a href="{{ post.slug }}">{{ post.title_en }}</a></h3>
                                         <p>{{ post.description_en }}</p>
                                         <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
                                     </div>

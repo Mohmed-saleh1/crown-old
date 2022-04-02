@@ -39,7 +39,9 @@
                                 <div class="feature-copy">
                                     <h3>{{ tripType.name_ar }}</h3>
                                     <p>{{ tripType.description_ar }}</p>
-                                    <p><a href="#">{% trans "Learn more" %}</a></p>
+                                    <p>
+                                        <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{% trans "Learn more" %}</a>
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -54,7 +56,9 @@
                                 <div class="feature-copy">
                                     <h3>{{ tripType.name_en }}</h3>
                                     <p>{{ tripType.description_en }}</p>
-                                    <p><a href="#">{% trans "Learn more" %}</a></p>
+                                    <p>
+                                        <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{% trans "Learn more" %}</a>
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -86,7 +90,9 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="#">{{ post.title_ar }}</a></h3>
+                                        <h3>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/blogs/{{ post.slug }}">{{ post.title_ar }}</a>
+                                        </h3>
                                         <p>{{ post.description_ar }}</p>
                                         {% get_current_language as CURRENT_LANGUAGE %}
                                         <p>
@@ -105,9 +111,11 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="#">{{ post.title_en }}</a></h3>
-                                        <p>{{ post.description_en }}</p>
                                         {% get_current_language as CURRENT_LANGUAGE %}
+                                        <h3>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/blogs/{{ post.slug }}">{{ post.title_en }}</a>
+                                        </h3>
+                                        <p>{{ post.description_en }}</p>
                                         <p>
                                             <a href="/{{ CURRENT_LANGUAGE }}/blogs/{{ post.slug }}">{% trans "Learn more" %}</a>
                                         </p>
@@ -128,55 +136,82 @@
     </div>
     <!-- crown-blog-section -->
 
+    <div id="why-us">
+        <div class="crown-trips animate-box">
+            <div class="container">
+                <div class="">
+                    <div class="row">
+                        <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
+                            <h3>{% trans "Why Crown" %}</h3>
+                        </div>
+                    </div>
+                    <div class="row justy-content-center fact-card">
+                        <div class="col-lg-3 col-sm-6 col-md-6">
+                            <div class="text-center feature-block">
+                                <div class="service-icon">
+                                <span class="icon">
+								<i class="icon-star"></i>
+							</span>
+                                </div>
+                                <br>
+                                <h2>{% trans "Experience" %}</h2>
+                                <p>{% trans "experience_text" %}</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 col-md-6 fact-card">
+                            <div class="text-center feature-block">
+                                <div class="service-icon">
+                               <span class="icon">
+								<i class="icon-make-group"></i>
+							</span>
+                                </div>
+                                <br>
+                                <h2>{% trans "Dynamic Product Inventory" %}</h2>
+                                <p>{% trans "productivity_text" %}</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 col-md-6 fact-card">
+                            <div class="text-center feature-block">
+                                <div class="service-icon">
+                                <span class="icon">
+								<i class="icon-check"></i>
+							</span>
+                                </div>
+                                <br>
+                                <h2>{% trans "Professional Team" %}</h2>
+                                <p>{% trans "professional_text" %}</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 col-md-6 fact-card">
+                            <div class="text-center feature-block">
+                                <div class="service-icon">
+                                <span class="icon">
+								<i class="icon-credit-card"></i>
+							</span>
+                                </div>
+                                <br>
+                                <h2>{% trans "Flexible Payment Methods" %}</h2>
+                                <p>{% trans "payment_text" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+    </div>
+
     <div id="crown-testimonial" style="background-image:url({% static 'images/footer-image.jpg' %});">
         <div class="container">
             <div class="row animate-box">
                 <div class="col-md-8 col-md-offset-2 text-center crown-heading">
                     <h2>{% trans "Reviews" %}</h2>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="box-testimony animate-box">
-                        <blockquote style="text-align: right">
-                            <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
-                            <p>
-                                تجربة رائعة في جزر المالديف تم تنظيمها من قبل شركة كروان . إحترافية في التعامل، دقة في
-                                المواعيد، شرح مفصل لمتطلبات الرحلة، وأسعار منافسة جداً. شكر خاص للمدير العام احمد
-                                الجعبري أيضاً على تعامله الراقي ومتابعته المستمرة معنا طوال فترة السفر.
-                                أمنياتي بالتوفيق الدائم لكم
-                            </p>
-                        </blockquote>
-                        <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="box-testimony animate-box">
-                        <blockquote style="text-align: left">
-                            <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
-                            <p>
-                                A very respectable travel agency one of the best dealt with , very professional and
-                                skilled and
-                                committed all the best of success
-                            </p>
-                        </blockquote>
-                        <p class="author" style="text-align: left">User, facebook</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="box-testimony animate-box">
-                        <blockquote style="text-align: right">
-                            <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
-                            <p>
-                                تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال الرحلة قبل الذهاب و عند رجوعنا من الرحلة
-                                صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم هذا ميزهم كثيرا عن المكاتب السياحية
-                                الاخرى
-                                شكرا كثيرا
-                            </p>
-                        </blockquote>
-                        <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
-                    </div>
-
                 </div>
             </div>
             {% if facebook_ratings %}
@@ -195,6 +230,53 @@
                             </div>
                         </div>
                     {% endfor %}
+                </div>
+            {% else %}
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="box-testimony animate-box">
+                            <blockquote style="text-align: right">
+                                <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
+                                <p>
+                                    تجربة رائعة في جزر المالديف تم تنظيمها من قبل شركة كروان . إحترافية في التعامل، دقة
+                                    في
+                                    المواعيد، شرح مفصل لمتطلبات الرحلة، وأسعار منافسة جداً. شكر خاص للمدير العام احمد
+                                    الجعبري أيضاً على تعامله الراقي ومتابعته المستمرة معنا طوال فترة السفر.
+                                    أمنياتي بالتوفيق الدائم لكم
+                                </p>
+                            </blockquote>
+                            <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box-testimony animate-box">
+                            <blockquote style="text-align: left">
+                                <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
+                                <p>
+                                    A very respectable travel agency one of the best dealt with , very professional and
+                                    skilled and
+                                    committed all the best of success
+                                </p>
+                            </blockquote>
+                            <p class="author" style="text-align: left">User, facebook</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box-testimony animate-box">
+                            <blockquote style="text-align: right">
+                                <span class="quote quote-green"><span><i class="icon-profile-male"></i></span></span>
+                                <p>
+                                    تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال الرحلة قبل الذهاب و عند رجوعنا من
+                                    الرحلة
+                                    صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم هذا ميزهم كثيرا عن المكاتب السياحية
+                                    الاخرى
+                                    شكرا كثيرا
+                                </p>
+                            </blockquote>
+                            <p class="author" style="text-align: left">مستخدم، فبسبوك</p>
+                        </div>
+
+                    </div>
                 </div>
             {% endif %}
         </div>

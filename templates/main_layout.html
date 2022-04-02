@@ -30,13 +30,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="author" content="tmousa"/>
         <meta property="og:site_name" content="{% value_from_settings "SITE_NAME" %}"/>
+        <meta property="og:url" content="{{ request.get_full_path }}"/>
         {% block metadata %}
             <meta name="description" content="Crown"/>
             <meta name="keywords" content="crown,travel,agency"/>
 
             <meta property="og:title" content="Crown"/>
             <meta property="og:image" content="{% static "/images/crown-logo.png" %}"/>
-            <meta property="og:url" content="{% value_from_settings "SITE_URL" %}"/>
             <meta property="og:description" content="Crown"/>
         {%  endblock %}
 

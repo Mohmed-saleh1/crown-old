@@ -18,14 +18,12 @@
             <meta name="keywords" content="crown,travel,agency"/>
             <meta property="og:title" content={{ post.title_ar }}/>
             <meta property="og:image" content="{% static post.thumbnail %}"/>
-            <meta property="og:url" content="{% value_from_settings "SITE_URL" %}"/>
             <meta property="og:description" content={{ post.description_ar }}/>
     {% else %}
         <meta name="description" content="Crown"/>
             <meta name="keywords" content="crown,travel,agency"/>
             <meta property="og:title" content={{ post.title_en }}/>
             <meta property="og:image" content="{% static post.thumbnail %}"/>
-            <meta property="og:url" content="{% value_from_settings "SITE_URL" %}"/>
             <meta property="og:description" content={{ post.description_en }}/>
     {% endif %}
 {%  endblock %}

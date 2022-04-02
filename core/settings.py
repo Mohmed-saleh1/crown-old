@@ -50,7 +50,8 @@ INSTALLED_APPS = [
     'compressor',
     'sortedm2m',
     'ckeditor',
-    'ckeditor_uploader'
+    'ckeditor_uploader',
+    'django_social_share'
 ]
 
 MIDDLEWARE = [
@@ -209,3 +210,7 @@ if os.name != 'nt':
     WKHTMLTOPDF_CMD = '/usr/local/bin/wkhtmltopdf'
 else:
     WKHTMLTOPDF_DEBUG = True
+
+
+SITE_URL = 'http://crown-tourism.com/'
+SITE_NAME = 'crown-tourism.com'

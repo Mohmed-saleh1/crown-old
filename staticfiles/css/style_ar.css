@@ -2662,3 +2662,8 @@ th {
 .crown-cover-trip, .crown-overlay-trip, .crown-hero-trip {
     height: 300px !important;
 }
+
+.button-share {
+    font-size: 50px;
+    float: left;
+}

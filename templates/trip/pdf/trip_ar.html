@@ -65,6 +65,40 @@
                 {% endfor %}
             </div>
         </div>
+     <div class="row extra-section hotels-section">
+                <div class="col-12">
+                    <table class="table-striped table-bordered">
+                            <thead>
+                            <tr>
+                                {% for room_type in room_types %}
+                                    <th>{{ room_type.name_ar }}</th>
+                                {% endfor %}
+                                <th>Pro</th>
+                                <th>جولة</th>
+                                <th>تذاكر الطيران</th>
+                                <th>الليالي</th>
+                                <th>فندق</th>
+                                <th>المدينة</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for trip_room in rooms %}
+                                <tr>
+                                    {% for room_type in room_types %}
+                                        <td>{{ trip_room|get_item:room_type.slug }}</td>
+                                    {% endfor %}
+                                    <td>{{ trip_room.pro_price }}</td>
+                                    <td>{{ trip_room.tour_price }}</td>
+                                    <td>{{ trip_room.flight_ticket_price }}</td>
+                                    <td>{{ trip_room.nights }}</td>
+                                    <td>{{ trip_room.hotel_ar }}</td>
+                                    <td>{{ trip_room.city_ar }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                </div>
+            </div>
         <div class="row extra-section">
             <div class="col-12">
                 {{ trip.extra_ar | safe }}

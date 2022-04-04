@@ -2,6 +2,8 @@ from ckeditor_uploader.fields import RichTextUploadingField
 from django.db import models
 from sortedm2m.fields import SortedManyToManyField
 
+from apps.hotel.models import Room, Hotel
+
 STATUS = (
     (0, "Draft"),
     (1, "Publish")
@@ -27,7 +29,7 @@ class Country(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['name_en']
 
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)
@@ -54,7 +56,7 @@ class City(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['name_en']
 
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)
@@ -81,7 +83,7 @@ class Place(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['name_en']
 
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)
@@ -136,6 +138,54 @@ class TripType(models.Model):
         return '%s | %s' % (self.name_en, self.name_ar)
 
 
+class TripHotel(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_hotel')
+    hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE)
+
+    nights = models.IntegerField()
+
+    pro_price = models.FloatField(default=0)
+    tour_price = models.FloatField(default=0)
+    flight_ticket_price = models.FloatField(default=0)
+
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return self.hotel.__str__()
+
+    def save(self, *args, **kwargs):
+        super(TripHotel, self).save(*args, **kwargs)
+
+        rooms = Room.objects.filter(hotel_id=self.hotel_id)
+        for room in rooms:
+            TripRoom.objects.create(trip=self.trip, room=room, price=room.price, nights=self.nights, pro_price=self.pro_price, tour_price=self.tour_price, flight_ticket_price=self.flight_ticket_price)
+
+
+class TripRoom(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_room')
+    room = models.ForeignKey(Room, on_delete=models.CASCADE)
+
+    price = models.FloatField()
+    nights = models.IntegerField()
+
+    pro_price = models.FloatField(default=0)
+    tour_price = models.FloatField(default=0)
+    flight_ticket_price = models.FloatField(default=0)
+
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return self.room.__str__()
+
+
 class Trip(models.Model):
     title_en = models.CharField(max_length=200)
     title_ar = models.CharField(max_length=200)
@@ -153,6 +203,9 @@ class Trip(models.Model):
     extra_ar = RichTextUploadingField(blank=True)
 
     destinations = SortedManyToManyField(Destination)
+
+    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='trip_hotel',)
+    rooms = models.ManyToManyField(Room, through=TripRoom, related_name='trip_room',)
 
     status = models.IntegerField(choices=STATUS, default=0)
 

@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'sortedm2m',
     'ckeditor',
     'ckeditor_uploader',
-    'django_social_share'
+    'django_social_share',
+    'apps.hotel'
 ]
 
 MIDDLEWARE = [

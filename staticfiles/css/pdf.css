@@ -3,6 +3,10 @@
     margin: 0px;
 }
 
+.hotels-section {
+    font-size: x-small;
+}
+
 .timeline-date, .single-timeline-content {
     page-break-before: avoid;
     page-break-after: avoid;

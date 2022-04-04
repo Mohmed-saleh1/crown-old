@@ -126,7 +126,9 @@ class TripAdmin(admin.ModelAdmin):
         return super().response_change(request, obj)
 
     def get_hotels_list(self, trip):
-        rooms = TripRoom.objects.filter(trip=trip).all()
+        rooms = TripRoom.objects.filter(trip=trip).order_by('room__hotel__city').all()
+
+        city = dict()
 
         rooms_data = dict()
         for room in rooms:
@@ -134,7 +136,13 @@ class TripAdmin(admin.ModelAdmin):
             room_type_slug = room.room.type.slug
             if hotel_slug not in rooms_data:
                 data = dict()
+
                 data['city_en'] = room.room.hotel.city.name_en
+                if data['city_en'] not in city:
+                    city[data['city_en']] = 1
+                else:
+                    city[data['city_en']] = city[data['city_en']] + 1
+
                 data['city_ar'] = room.room.hotel.city.name_ar
                 data['hotel_en'] = room.room.hotel.name_en
                 data['hotel_ar'] = room.room.hotel.name_ar
@@ -155,7 +163,12 @@ class TripAdmin(admin.ModelAdmin):
                 data[room_type_slug] = (data[
                                             room_type_slug] * room.nights) + data['total']
 
-        return list(rooms_data.values())
+        rooms_data = list(rooms_data.values())
+        for index in range(len(rooms_data)):
+            rooms_data[index]['span'] = city[rooms_data[index]['city_en']]
+            city[rooms_data[index]['city_en']] = 0
+
+        return rooms_data
 
 
 admin.site.register(Trip, TripAdmin)

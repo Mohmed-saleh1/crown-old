@@ -109,7 +109,9 @@
                                     <td>{{ trip_room.flight_ticket_price }}</td>
                                     <td>{{ trip_room.nights }}</td>
                                     <td>{{ trip_room.hotel_ar }}</td>
-                                    <td>{{ trip_room.city_ar }}</td>
+                                    {% if trip_room.span > 0 %}
+                                        <td rowspan={{ trip_room.span }}>{{ trip_room.city_ar }}</td>
+                                    {% endif %}
                                 </tr>
                             {% endfor %}
                             </tbody>
@@ -132,7 +134,9 @@
                             <tbody>
                             {% for trip_room in rooms %}
                                 <tr>
-                                    <td>{{ trip_room.city_en }}</td>
+                                    {% if trip_room.span > 0 %}
+                                        <td rowspan={{ trip_room.span }}>{{ trip_room.city_en }}</td>
+                                    {% endif %}
                                     <td>{{ trip_room.hotel_en }}</td>
                                     <td>{{ trip_room.nights }}</td>
                                     <td>{{ trip_room.flight_ticket_price }}</td>

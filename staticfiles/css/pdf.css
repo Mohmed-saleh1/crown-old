@@ -3,6 +3,22 @@
     margin: 0px;
 }
 
+html, body {
+    height: 100%;
+}
+
+.content {
+    height: 100%;
+    display: block;
+    position: relative;
+}
+
+.footer {
+    position: relative;
+    bottom: 0px;
+    left: 0px;
+}
+
 .hotels-section {
     font-size: x-small;
 }
@@ -24,7 +40,19 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-table {
+table, .footer, .hotels-section {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.footer {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.extra-section {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;
@@ -60,5 +88,50 @@ table {
 .top-heading-section {
     background-color: white;
     min-height: 75px;
-    text-align: center
+    text-align: center;
+    width: 100%;
+}
+
+.bottom-footer-section {
+    min-height: 75px;
+    text-align: center;
+    margin: auto;
+    width: 100%;
+}
+
+.contact-info {
+    margin: 0;
+    padding: 0;
+}
+
+.contact-info li {
+    list-style: none;
+    margin: 0 0 20px 0;
+    position: relative;
+    padding-right: 40px;
+}
+
+.contact-info li i{
+    position: absolute;
+    top: .3em;
+    right: 0;
+    font-size: 22px;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.contact-info li a {
+    font-weight: 400 !important;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.contact-info li img {
+    width: 200px;
+    height: 150px;
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
 }

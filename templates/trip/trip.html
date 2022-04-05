@@ -20,8 +20,10 @@
                         {% get_current_language as CURRENT_LANGUAGE %}
                         {% if 'ar' == CURRENT_LANGUAGE %}
                             <h1>{{ trip.title_ar | safe }}</h1>
+                            <h3>{{ trip.description_ar | safe }}</h3>
                         {% else %}
                             <h1>{{ trip.title_en | safe }}</h1>
+                            <h3>{{ trip.description_en | safe }}</h3>
                         {% endif %}
                         <div class="line"></div>
                     </div>

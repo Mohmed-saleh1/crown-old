@@ -22,10 +22,11 @@ def activate_first_item(l, i):
     except:
         return ""
 
+
 @register.filter(name='get_item')
 def get_item(d, i):
     try:
-        return d.get(i,"-")
+        return d.get(i, "-")
     except:
         return None
 

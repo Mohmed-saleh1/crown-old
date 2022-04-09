@@ -1,12 +1,23 @@
 from ckeditor_uploader.fields import RichTextUploadingField
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from sortedm2m.fields import SortedManyToManyField
 
-from apps.hotel.models import Room, Hotel
+from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal
 
-STATUS = (
+STATUS_PUBLISH = (
     (0, "Draft"),
     (1, "Publish")
+)
+
+STATUS_SHOW = (
+    (0, "Hide"),
+    (1, "Show")
+)
+
+STATUS_YES = (
+    (0, "No"),
+    (1, "Yes")
 )
 
 
@@ -23,7 +34,7 @@ class Country(models.Model):
     article_en = RichTextUploadingField(blank=True)
     article_ar = RichTextUploadingField(blank=True)
 
-    status = models.IntegerField(choices=STATUS, default=0)
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -50,7 +61,7 @@ class City(models.Model):
     article_en = RichTextUploadingField(blank=True)
     article_ar = RichTextUploadingField(blank=True)
 
-    status = models.IntegerField(choices=STATUS, default=0)
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -77,7 +88,7 @@ class Place(models.Model):
     article_en = RichTextUploadingField(blank=True)
     article_ar = RichTextUploadingField(blank=True)
 
-    status = models.IntegerField(choices=STATUS, default=0)
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -105,7 +116,7 @@ class Destination(models.Model):
     text_ar = models.TextField(blank=True)
 
     optional = models.BooleanField(default=False)
-    status = models.IntegerField(choices=STATUS, default=0)
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -126,7 +137,7 @@ class TripType(models.Model):
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    status = models.IntegerField(choices=STATUS, default=0)
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -142,11 +153,10 @@ class TripHotel(models.Model):
     trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_hotel')
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE)
 
-    nights = models.IntegerField()
+    categories = models.ManyToManyField(RoomCategory, blank=True, null=True, )
+    types = models.ManyToManyField(RoomType, blank=True, null=True, )
 
-    pro_price = models.FloatField(default=0)
-    tour_price = models.FloatField(default=0)
-    flight_ticket_price = models.FloatField(default=0)
+    nights = models.ManyToManyField(Night, blank=True, null=True, )
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -157,33 +167,37 @@ class TripHotel(models.Model):
     def __str__(self):
         return self.hotel.__str__()
 
-    def save(self, *args, **kwargs):
-        super(TripHotel, self).save(*args, **kwargs)
 
-        rooms = Room.objects.filter(hotel_id=self.hotel_id)
-        for room in rooms:
-            TripRoom.objects.create(trip=self.trip, room=room, price=room.price, nights=self.nights, pro_price=self.pro_price, tour_price=self.tour_price, flight_ticket_price=self.flight_ticket_price)
+class Included(models.Model):
+    name_en = models.CharField(max_length=200)
+    name_ar = models.CharField(max_length=200)
 
-
-class TripRoom(models.Model):
-    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_room')
-    room = models.ForeignKey(Room, on_delete=models.CASCADE)
-
-    price = models.FloatField()
-    nights = models.IntegerField()
-
-    pro_price = models.FloatField(default=0)
-    tour_price = models.FloatField(default=0)
-    flight_ticket_price = models.FloatField(default=0)
+    slug = models.SlugField(max_length=200, unique=True)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['name_en']
 
     def __str__(self):
-        return self.room.__str__()
+        return '%s | %s' % (self.name_en, self.name_ar)
+
+
+class TripIncluded(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_included')
+    includes = models.ForeignKey(Included, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.includes.__str__()
+
+
+class TripNotIncluded(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_not_included')
+    not_includes = models.ForeignKey(Included, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.not_includes.__str__()
 
 
 class Trip(models.Model):
@@ -199,15 +213,24 @@ class Trip(models.Model):
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    extra_en = RichTextUploadingField(blank=True)
-    extra_ar = RichTextUploadingField(blank=True)
+    destinations = SortedManyToManyField(Destination, null=True)
 
-    destinations = SortedManyToManyField(Destination)
+    profit_price = models.FloatField(default=0)
+    tour_price = models.FloatField(default=0)
+    flight_ticket_price = models.FloatField(default=0)
 
-    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='trip_hotel',)
-    rooms = models.ManyToManyField(Room, through=TripRoom, related_name='trip_room',)
+    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='trip_hotel', blank=True, null=True, )
 
-    status = models.IntegerField(choices=STATUS, default=0)
+    included = models.ManyToManyField(Included, through=TripIncluded, related_name='trip_included', blank=True,
+                                      null=True, )
+    not_included = models.ManyToManyField(Included, through=TripNotIncluded, related_name='trip_not_included',
+                                          blank=True, null=True, )
+
+    note_en = RichTextUploadingField(blank=True)
+    note_ar = RichTextUploadingField(blank=True)
+
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
+    merge = models.IntegerField(choices=STATUS_YES, default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)

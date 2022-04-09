@@ -13,3 +13,4 @@ django-sortedm2m
 django-wkhtmltopdf
 django-ckeditor
 django-social-share
+django-admin-list-filter-dropdown

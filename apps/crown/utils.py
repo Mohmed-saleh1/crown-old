@@ -43,7 +43,8 @@ class FacebookUtils:
 
     @staticmethod
     def remove_control_characters(s):
-        return ''.join(c for c in s if not (unicodedata.category(c).startswith('C') or unicodedata.category(c).startswith('So')))
+        return ''.join(
+            c for c in s if not (unicodedata.category(c).startswith('C') or unicodedata.category(c).startswith('So')))
 
 
 class EmailUtils:

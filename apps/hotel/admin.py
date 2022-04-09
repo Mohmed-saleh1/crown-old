@@ -1,32 +1,14 @@
 from django.contrib import admin
 from django.contrib.admin import display
+from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
-from apps.hotel.models import Room, RoomType, Hotel, HotelType
-
-
-class HotelTypeAdmin(admin.ModelAdmin):
-    list_display = ('slug', 'name_en', 'name_ar', 'status', 'created_on')
-    list_filter = ("status",)
-    search_fields = ['slug', 'name_en', 'name_ar']
-    prepopulated_fields = {'slug': ('name_en',)}
-
-
-admin.site.register(HotelType, HotelTypeAdmin)
-
-
-class HotelAdmin(admin.ModelAdmin):
-    list_display = ('slug', 'name_en', 'name_ar', 'status', 'created_on')
-    list_filter = ("status",)
-    search_fields = ['slug', 'name_en', 'name_ar']
-    prepopulated_fields = {'slug': ('name_en',)}
-
-
-admin.site.register(Hotel, HotelAdmin)
+from apps.hotel.models import Room, RoomType, Hotel, RoomCategory, Night, Meal, HotelRate
+from apps.trip.models import City
 
 
 class RoomTypeAdmin(admin.ModelAdmin):
-    list_display = ('slug', 'name_en', 'name_ar', 'status', 'created_on')
-    list_filter = ("status",)
+    list_display = ('slug', 'name_en', 'name_ar', 'created_on')
+    list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
 
@@ -34,26 +16,90 @@ class RoomTypeAdmin(admin.ModelAdmin):
 admin.site.register(RoomType, RoomTypeAdmin)
 
 
-class RoomAdmin(admin.ModelAdmin):
-    list_display = ('get_hotel_en', 'get_hotel_ar','get_type_en', 'get_type_ar', 'status', 'created_on')
-    list_filter = ("status",)
-    search_fields = ['get_type_en', 'get_type_ar']
-
-    @display(ordering='room__name_ar', description='name_ar')
-    def get_type_ar(self, room):
-        return room.type.name_ar
-
-    @display(ordering='room__name_en', description='name_en')
-    def get_type_en(self, room):
-        return room.type.name_en
-
-    @display(ordering='room__hotel_ar', description='hotel_ar')
-    def get_hotel_ar(self, room):
-        return room.hotel.name_ar
-
-    @display(ordering='room__hotel_en', description='hotel_en')
-    def get_hotel_en(self, room):
-        return room.hotel.name_en
+class RoomCategoryAdmin(admin.ModelAdmin):
+    list_display = ('slug', 'name_en', 'name_ar', 'created_on')
+    list_filter = ()
+    search_fields = ['slug', 'name_en', 'name_ar']
+    prepopulated_fields = {'slug': ('name_en',)}
 
 
-admin.site.register(Room, RoomAdmin)
+admin.site.register(RoomCategory, RoomCategoryAdmin)
+
+
+class NightAdmin(admin.ModelAdmin):
+    list_display = ('nights',)
+    list_filter = ()
+    search_fields = []
+
+
+admin.site.register(Night, NightAdmin)
+
+
+class MealAdmin(admin.ModelAdmin):
+    list_display = ('name_en', 'name_ar')
+    list_filter = ()
+    search_fields = []
+    prepopulated_fields = {'slug': ('name_en',)}
+
+
+admin.site.register(Meal, MealAdmin)
+
+
+class RoomAdminInline(admin.TabularInline):
+    model = Room
+    extra = 1
+
+
+class CityListFilter(admin.SimpleListFilter):
+    """
+    This filter is an example of how to combine two different Filters to work together.
+    """
+    # Human-readable title which will be displayed in the right admin sidebar just above the filter
+    # options.
+    title = 'city'
+
+    # Parameter for the filter that will be used in the URL query.
+    parameter_name = 'city__id__exact'
+
+    # Custom attributes
+    related_filter_parameter = 'city__country__id__exact'
+
+    def lookups(self, request, model_admin):
+        list_of_questions = []
+        queryset = City.objects.order_by('country_id')
+        if self.related_filter_parameter in request.GET:
+            queryset = queryset.filter(country_id=request.GET[self.related_filter_parameter])
+        for city in queryset:
+            list_of_questions.append(
+                (str(city.id), city.__str__())
+            )
+        return sorted(list_of_questions, key=lambda tp: tp[1])
+
+    def queryset(self, request, queryset):
+        if self.value():
+            return queryset.filter(city_id=self.value())
+        return queryset
+
+
+class HotelRateAdmin(admin.ModelAdmin):
+    list_display = ('rate', 'profit', 'created_on')
+    list_filter = ()
+    search_fields = []
+
+
+admin.site.register(HotelRate, HotelRateAdmin)
+
+
+class HotelAdmin(admin.ModelAdmin):
+    list_display = ('name_en', 'name_ar', 'slug', 'get_country', 'city', 'rate')
+    list_filter = (('rate', DropdownFilter), ('city__country', RelatedDropdownFilter), CityListFilter)
+    search_fields = ['slug', 'name_en', 'name_ar', 'rate']
+    prepopulated_fields = {'slug': ('name_en',)}
+    inlines = (RoomAdminInline,)
+
+    @display(ordering='country', description='country')
+    def get_country(self, hotel):
+        return hotel.city.country
+
+
+admin.site.register(Hotel, HotelAdmin)

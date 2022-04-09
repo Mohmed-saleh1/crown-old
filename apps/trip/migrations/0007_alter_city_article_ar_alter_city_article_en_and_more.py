@@ -5,7 +5,6 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0006_trip_extra_ar_trip_extra_en'),
     ]

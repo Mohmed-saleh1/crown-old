@@ -31,8 +31,8 @@
         <meta name="author" content="tmousa"/>
         <meta property="og:site_name" content="{% value_from_settings "SITE_NAME" %}"/>
         <meta property="og:url" content="{{ request.build_absolute_uri }}"/>
-        <meta property="og:image:width" content="300" />
-        <meta property="og:image:height" content="300" />
+        <meta property="og:image:width" content="300"/>
+        <meta property="og:image:height" content="300"/>
         {% block metadata %}
             <meta name="description" content="Crown"/>
             <meta name="keywords" content="crown,travel,agency"/>
@@ -40,7 +40,7 @@
             <meta property="og:title" content="Crown"/>
             <meta property="og:image" content="{% static "/images/crown-logo.png" %}"/>
             <meta property="og:description" content="Crown"/>
-        {%  endblock %}
+        {% endblock %}
 
         <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700,300' rel='stylesheet' type='text/css'>
         <link rel="stylesheet"
@@ -125,7 +125,8 @@
                             <a href="#" class="js-crown-nav-toggle crown-nav-toggle dark"><i></i></a>
                             <div id="crown-logo">
                                 <a href="/">
-                                <img class="crown-main-logo" src='{% static "/images/crown-logo.png" %}' alt="post thumb"
+                                    <img class="crown-main-logo" src='{% static "/images/crown-logo.png" %}'
+                                         alt="post thumb"
                                          onerror="this.src='{% static "/images/crown-logo.png" %}';this.onerror='';">
                                 </a>
                             </div>
@@ -262,9 +263,11 @@
                                 <div class="col-md-6 col-md-offset-3 text-center">
                                     <p class="crown-social-icons">
                                         <a href="https://twitter.com/crown_tourism"><i class="icon-twitter2"></i></a>
-                                        <a href="https://www.facebook.com/Crown.Travel2022/"><i class="icon-facebook2"></i></a>
+                                        <a href="https://www.facebook.com/Crown.Travel2022/"><i
+                                                class="icon-facebook2"></i></a>
                                         <a href="https://www.instagram.com/crowntourism/"><i class="icon-instagram"></i></a>
-                                        <a href="https://www.linkedin.com/company/crowntourism"><i class="icon-linkedin2"></i></a>
+                                        <a href="https://www.linkedin.com/company/crowntourism"><i
+                                                class="icon-linkedin2"></i></a>
                                     </p>
                                 </div>
                             </div>

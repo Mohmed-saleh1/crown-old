@@ -5,7 +5,7 @@ from django.http import HttpResponseRedirect
 
 from apps.hotel.models import RoomType
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
-    TripNotIncluded, Included
+    TripNotIncluded, Included, TripType
 from apps.trip.utils import html_to_pdf, get_trip_table
 
 
@@ -54,6 +54,9 @@ class TripTypeAdmin(admin.ModelAdmin):
     list_filter = ("status",)
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
+
+
+admin.site.register(TripType, TripTypeAdmin)
 
 
 class IncludedAdmin(admin.ModelAdmin):

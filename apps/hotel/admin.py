@@ -1,5 +1,7 @@
+from django import forms
 from django.contrib import admin
 from django.contrib.admin import display
+from django.core.exceptions import ValidationError
 from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
 from apps.hotel.models import Room, RoomType, Hotel, RoomCategory, Night, Meal, HotelRate
@@ -45,8 +47,28 @@ class MealAdmin(admin.ModelAdmin):
 admin.site.register(Meal, MealAdmin)
 
 
+class RoomInlineFormset(forms.models.BaseInlineFormSet):
+    def clean(self):
+        try:
+            counts = dict()
+            for index in range(len(self.forms)):
+                if self.forms[index].cleaned_data:
+                    roo_category = self.forms[index].cleaned_data['category']
+                    room_type = self.forms[index].cleaned_data['type']
+
+                    key = "{}_{}".format(roo_category, room_type)
+                    if counts.get(key) is None:
+                        counts[key] = 1
+                    else:
+                        raise ValidationError(message="")
+        except Exception as e:
+            msg = "Cannot have duplicate rooms configurations"
+            raise ValidationError(msg)
+
+
 class RoomAdminInline(admin.TabularInline):
     model = Room
+    formset = RoomInlineFormset
     extra = 1
 
 

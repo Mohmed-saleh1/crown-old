@@ -78,7 +78,9 @@ def get_trip_table(trip):
                     data['nights'] = night.nights
 
                     data[
-                        'total'] = trip.flight_ticket_price + trip.tour_price + trip.profit_price + room.hotel.rate.profit
+                        'total'] = trip.flight_ticket_price + trip.tour_price + trip.profit_price
+                    data[
+                        'hotel_profit'] = room.hotel.rate.profit
                 else:
                     data = rooms_data[city_slug][hotel_slug][category_slug][night_slug]
 
@@ -129,7 +131,7 @@ def reshape_trip_table(rooms_data, merge, room_types):
                     else:
                         for room_type in room_types:
                             if room_type.slug in data:
-                                data[room_type.slug] = data[room_type.slug] + data['total']
+                                data[room_type.slug] = data[room_type.slug] + data['total'] + data['hotel_profit']
                     result.append(data)
 
     return result
@@ -180,5 +182,6 @@ def get_city_total(data, key, level, room_type):
         rooms_total = 0
         if room_type.slug in room_data:
             rooms_total = rooms_total + room_data[room_type.slug]
+        rooms_total = rooms_total + room_data['hotel_profit']
 
         return rooms_total

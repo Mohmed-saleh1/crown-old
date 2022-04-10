@@ -213,7 +213,7 @@ class Trip(models.Model):
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
 
-    destinations = SortedManyToManyField(Destination, null=True)
+    destinations = SortedManyToManyField(Destination, null=True, blank=True)
 
     profit_price = models.FloatField(default=0)
     tour_price = models.FloatField(default=0)

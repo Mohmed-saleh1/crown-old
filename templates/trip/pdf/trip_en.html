@@ -83,44 +83,50 @@
                 <div class="row extra-section hotels-section">
                     <div class="col-12">
                         <h2 class="center-self">Hotels</h2>
-                        <table class="table-striped table-bordered rounded-table">
-                            <thead>
-                            <tr>
-                                <th>City</th>
-                                <th>Hotel</th>
-                                <th width="50">Rate</th>
-                                <th>Meals</th>
-                                <th>Category</th>
-                                <th>Nights</th>
-                                {% for room_type in room_types %}
-                                    <th>{{ room_type.name_en }}</th>
-                                {% endfor %}
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {% for trip_room in rooms %}
+                        <table class="table-striped table-bordered rounded-table trip-table">
+                                <thead>
                                 <tr>
-                                    {% if trip_room.city_span > 0 %}
-                                        <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
-                                    {% endif %}
-                                    {% if trip_room.hotel_span > 0 %}
-                                        <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_en }}</td>
-                                        <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
-                                        <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
-                                    {% endif %}
-                                    {% if trip_room.category_span > 0 %}
-                                        <td rowspan={{ trip_room.category_span }}>{{ trip_room.category_en }}</td>
-                                    {% endif %}
-                                    <td>{{ trip_room.nights }}</td>
+                                    <th>Hotel Name</th>
+                                    <th>City</th>
+                                    <th>Area</th>
+                                    <th>Hotel Category</th>
+                                    <th>Meals</th>
+                                    <th>Room Category</th>
+                                    <th>Nights</th>
                                     {% for room_type in room_types %}
-                                        {% if trip_room.room_span > 0 %}
-                                            <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
-                                        {% endif %}
+                                        <th>{{ room_type.name_en }}&nbsp;P.P</th>
                                     {% endfor %}
                                 </tr>
-                            {% endfor %}
-                            </tbody>
-                        </table>
+                                </thead>
+                                {% for trip_group in rooms %}
+                                    <tbody>
+                                    {% for trip_room in trip_group %}
+                                        <tr>
+                                            {% if trip_room.hotel_span > 0 %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_en }}</td>
+                                            {% endif %}
+                                            {% if trip_room.city_span > 0 %}
+                                                <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
+                                            {% endif %}
+                                            {% if trip_room.hotel_span > 0 %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
+                                            {% endif %}
+                                            {% if trip_room.category_span > 0 %}
+                                                <td rowspan={{ trip_room.category_span }}>{{ trip_room.category_en }}</td>
+                                            {% endif %}
+                                            <td>{{ trip_room.nights }}</td>
+                                            {% for room_type in room_types %}
+                                                {% if trip_room.room_span > 0 %}
+                                                    <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                {% endfor %}
+                            </table>
                     </div>
                 </div>
             {% endif %}

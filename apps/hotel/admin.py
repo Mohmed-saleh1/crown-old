@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
 from apps.hotel.models import Room, RoomType, Hotel, RoomCategory, Night, Meal, HotelRate
-from apps.trip.models import City
+from apps.trip.models import City, Area
 
 
 class RoomTypeAdmin(admin.ModelAdmin):
@@ -113,15 +113,19 @@ admin.site.register(HotelRate, HotelRateAdmin)
 
 
 class HotelAdmin(admin.ModelAdmin):
-    list_display = ('name_en', 'name_ar', 'slug', 'get_country', 'city', 'rate')
-    list_filter = (('rate', DropdownFilter), ('city__country', RelatedDropdownFilter), CityListFilter)
+    list_display = ('name_en', 'name_ar', 'slug', 'get_country', 'get_city', 'rate')
+    list_filter = (('rate', RelatedDropdownFilter), ('area__city__country', RelatedDropdownFilter), CityListFilter)
     search_fields = ['slug', 'name_en', 'name_ar', 'rate']
     prepopulated_fields = {'slug': ('name_en',)}
     inlines = (RoomAdminInline,)
 
     @display(ordering='country', description='country')
     def get_country(self, hotel):
-        return hotel.city.country
+        return hotel.area.city.country
+
+    @display(ordering='country', description='country')
+    def get_city(self, hotel):
+        return hotel.area.city
 
 
 admin.site.register(Hotel, HotelAdmin)

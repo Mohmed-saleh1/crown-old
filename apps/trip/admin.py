@@ -2,10 +2,10 @@ from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
 from django.http import HttpResponseRedirect
+from nested_admin.nested import NestedStackedInline, NestedModelAdmin, NestedTabularInline
 
-from apps.hotel.models import RoomType
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
-    TripNotIncluded, Included, TripType
+    TripNotIncluded, Included, TripType, TripHotelGroup, Area
 from apps.trip.utils import html_to_pdf, get_trip_table
 
 
@@ -27,6 +27,16 @@ class CityAdmin(admin.ModelAdmin):
 
 
 admin.site.register(City, CityAdmin)
+
+
+class AreaAdmin(admin.ModelAdmin):
+    list_display = ('slug', 'name_en', 'name_ar', 'created_on')
+    list_filter = ()
+    search_fields = ['slug', 'name_en', 'name_ar']
+    prepopulated_fields = {'slug': ('name_en',)}
+
+
+admin.site.register(Area, AreaAdmin)
 
 
 class PlaceAdmin(admin.ModelAdmin):
@@ -69,12 +79,12 @@ class IncludedAdmin(admin.ModelAdmin):
 admin.site.register(Included, IncludedAdmin)
 
 
-class TripIncludedInline(admin.TabularInline):
+class TripIncludedInline(NestedTabularInline):
     model = TripIncluded
     extra = 1
 
 
-class TripNotIncludedInline(admin.TabularInline):
+class TripNotIncludedInline(NestedTabularInline):
     model = TripNotIncluded
     extra = 1
 
@@ -85,6 +95,7 @@ class TripHotelInlineFormset(forms.models.BaseInlineFormSet):
             merge = self.data.get('merge', '0')
             if merge == '1':
                 hotels_count = len(self.forms)
+                counts = dict()
                 for index in range(hotels_count):
                     if self.forms[index].cleaned_data:
                         categories_count = len(self.forms[index].cleaned_data['categories'].all())
@@ -94,18 +105,35 @@ class TripHotelInlineFormset(forms.models.BaseInlineFormSet):
                         nights_count = len(self.forms[index].cleaned_data['nights'].all())
                         if nights_count > 1:
                             raise ValidationError(message="")
+
+                        categories = self.forms[index].cleaned_data['categories'].all()
+                        if len(categories) > 0:
+                            hotel = self.forms[index].cleaned_data['hotel']
+                            key = "{}_{}".format(categories[0].slug, hotel.slug)
+                            if counts.get(key) is None:
+                                counts[key] = 1
+                            else:
+                                raise ValidationError(message="")
         except Exception as e:
-            msg = "For merged trips, you can only select single values for categories and nights for each hotel"
+            msg = "For merged trips, you can only select single values for categories and nights for each hotel, with no duplicate categories per hotel"
             raise ValidationError(msg)
 
 
-class TripHotelInline(admin.TabularInline):
-    model = TripHotel
+class TripHotelInline(NestedTabularInline):
     formset = TripHotelInlineFormset
-    extra = 1
+    model = TripHotel
+    extra = 0
 
 
-class TripAdmin(admin.ModelAdmin):
+class TripHotelGroupInline(NestedTabularInline):
+    model = TripHotelGroup
+    extra = 0
+    inlines = [
+        TripHotelInline,
+    ]
+
+
+class TripAdmin(NestedModelAdmin):
     list_display = ('slug', 'title_en', 'title_ar', 'status', 'created_on')
     list_filter = ("status",)
     search_fields = ['slug', 'title_en', 'title_ar']
@@ -114,7 +142,7 @@ class TripAdmin(admin.ModelAdmin):
     inlines = [
         TripIncludedInline,
         TripNotIncludedInline,
-        TripHotelInline,
+        TripHotelGroupInline,
     ]
 
     def response_change(self, request, obj):

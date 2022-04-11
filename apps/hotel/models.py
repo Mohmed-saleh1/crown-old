@@ -48,7 +48,8 @@ class Hotel(models.Model):
 
     slug = models.SlugField(max_length=200, unique=True)
 
-    city = models.ForeignKey('trip.City', on_delete=models.CASCADE)
+    area = models.ForeignKey('trip.Area', on_delete=models.CASCADE)
+
     rate = models.ForeignKey(HotelRate, on_delete=models.CASCADE)
 
     meals = models.ManyToManyField(Meal, blank=True, null=True, )
@@ -59,7 +60,7 @@ class Hotel(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['city__country__name_en', 'city__name_en']
+        ordering = ['area__city__country__name_en', 'area__city__name_en']
 
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)

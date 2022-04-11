@@ -73,6 +73,26 @@ class City(models.Model):
         return '%s | %s' % (self.name_en, self.name_ar)
 
 
+class Area(models.Model):
+    name_en = models.CharField(max_length=200)
+    name_ar = models.CharField(max_length=200)
+
+    city = models.ForeignKey(City, on_delete=models.CASCADE)
+
+    slug = models.SlugField(max_length=200, unique=True)
+
+    status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
+
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name_en']
+
+    def __str__(self):
+        return '%s | %s' % (self.name_en, self.name_ar)
+
+
 class Place(models.Model):
     name_en = models.CharField(max_length=200)
     name_ar = models.CharField(max_length=200)
@@ -150,7 +170,7 @@ class TripType(models.Model):
 
 
 class TripHotel(models.Model):
-    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_hotel')
+    group = models.ForeignKey('trip.TripHotelGroup', on_delete=models.CASCADE, related_name='hotel_group', default=1)
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE)
 
     categories = models.ManyToManyField(RoomCategory, blank=True, null=True, )
@@ -166,6 +186,20 @@ class TripHotel(models.Model):
 
     def __str__(self):
         return self.hotel.__str__()
+
+
+class TripHotelGroup(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_group')
+    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='hotel_group', blank=True, null=True, )
+
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return "Group {}".format(self.id)
 
 
 class Included(models.Model):
@@ -218,8 +252,6 @@ class Trip(models.Model):
     profit_price = models.FloatField(default=0)
     tour_price = models.FloatField(default=0)
     flight_ticket_price = models.FloatField(default=0)
-
-    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='trip_hotel', blank=True, null=True, )
 
     included = models.ManyToManyField(Included, through=TripIncluded, related_name='trip_included', blank=True,
                                       null=True, )

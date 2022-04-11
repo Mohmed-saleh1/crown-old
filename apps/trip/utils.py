@@ -1,9 +1,11 @@
+import math
+
 from django.http import HttpResponse
 from django.template import loader
 from wkhtmltopdf import render_to_temporary_file, wkhtmltopdf
 
 from apps.hotel.models import Room
-from apps.trip.models import TripHotel
+from apps.trip.models import TripHotel, TripHotelGroup
 
 
 def html_to_pdf(template, context=None):
@@ -26,7 +28,26 @@ def html_to_pdf(template, context=None):
 
 
 def get_trip_table(trip):
-    trip_hotels = TripHotel.objects.filter(trip=trip).order_by('hotel__city').all()
+    groups = TripHotelGroup.objects.filter(trip=trip).order_by('id').all()
+
+    result = list()
+    room_types = list()
+
+    for group in groups:
+        group_result, group_room_types = get_trip_group(trip, group)
+
+        if group_result:
+            result.append(group_result)
+
+            for room_type in group_room_types:
+                if room_type not in room_types:
+                    room_types.append(room_type)
+
+    return result, sorted(room_types, key=lambda d: d.persons)
+
+
+def get_trip_group(trip, group):
+    trip_hotels = TripHotel.objects.filter(group=group).order_by('hotel__area__city').all()
 
     room_types = []
 
@@ -42,7 +63,7 @@ def get_trip_table(trip):
                 room_types.append(type)
 
         for room in rooms:
-            city_slug = room.hotel.city.slug
+            city_slug = room.hotel.area.city.slug
             if city_slug not in rooms_data:
                 rooms_data[city_slug] = dict()
 
@@ -62,11 +83,14 @@ def get_trip_table(trip):
                     rooms_data[city_slug][hotel_slug][category_slug][night_slug] = dict()
                     data = dict()
 
-                    data['city_en'] = room.hotel.city.name_en
-                    data['city_ar'] = room.hotel.city.name_ar
+                    data['city_en'] = room.hotel.area.city.name_en
+                    data['city_ar'] = room.hotel.area.city.name_ar
 
                     data['hotel_en'] = room.hotel.name_en
                     data['hotel_ar'] = room.hotel.name_ar
+
+                    data['area_en'] = room.hotel.area.name_en
+                    data['area_ar'] = room.hotel.area.name_ar
 
                     data['rate'] = room.hotel.rate
 
@@ -96,6 +120,9 @@ def get_trip_table(trip):
 def reshape_trip_table(rooms_data, merge, room_types):
     result = []
 
+    group_data = {'group': rooms_data}
+    room_span = get_span(group_data, 'group', 4)
+
     rooms_data_cities = list(rooms_data.keys())
     for city in rooms_data_cities:
         rooms_data_hotels = list(rooms_data[city].keys())
@@ -112,7 +139,8 @@ def reshape_trip_table(rooms_data, merge, room_types):
 
                     data['city_span'] = city_span
                     if merge:
-                        data['room_span'] = city_span
+                        data['room_span'] = room_span
+                        room_span = 0
                     else:
                         data['room_span'] = 1
                     city_span = 0
@@ -125,13 +153,15 @@ def reshape_trip_table(rooms_data, merge, room_types):
 
                     if merge:
                         for room_type in room_types:
-                            if room_type.slug in data:
-                                city_total = get_city_total(rooms_data, city, 3, room_type)
-                                data[room_type.slug] = city_total + data['total']
+                            city_total = get_total(group_data, 'group', 4, room_type)
+                            data[room_type.slug] = city_total + get_profit(group_data, 'group', 4) + data['total']
+                            data[room_type.slug] = math.ceil(data[room_type.slug])
+
                     else:
                         for room_type in room_types:
                             if room_type.slug in data:
                                 data[room_type.slug] = data[room_type.slug] + data['total'] + data['hotel_profit']
+                                data[room_type.slug] = math.ceil(data[room_type.slug])
                     result.append(data)
 
     return result
@@ -168,20 +198,35 @@ def get_span(data, key, level):
         return 1
 
 
-def get_city_total(data, key, level, room_type):
+def get_profit(data, key, level):
+    room_data = data[key]
+    if level > 0:
+        max_profit = 0
+
+        subs = list(data[key].keys())
+        for sub in subs:
+            max_profit_of_level = get_profit(data[key], sub, level - 1)
+            if max_profit_of_level > max_profit:
+                max_profit = max_profit_of_level
+
+        return max_profit
+    else:
+        return room_data['hotel_profit']
+
+
+def get_total(data, key, level, room_type):
     room_data = data[key]
     if level > 0:
         total = 0
 
         subs = list(data[key].keys())
         for sub in subs:
-            total = total + get_city_total(data[key], sub, level - 1, room_type)
+            total = total + get_total(data[key], sub, level - 1, room_type)
 
         return total
     else:
         rooms_total = 0
         if room_type.slug in room_data:
             rooms_total = rooms_total + room_data[room_type.slug]
-        rooms_total = rooms_total + room_data['hotel_profit']
 
         return rooms_total

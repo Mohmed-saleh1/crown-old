@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'django_social_share',
     'apps.hotel',
-    'django_admin_listfilter_dropdown'
+    'django_admin_listfilter_dropdown',
+    'nested_admin'
 ]
 
 MIDDLEWARE = [

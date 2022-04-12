@@ -148,7 +148,7 @@ MULTILINGUAL_LANGUAGES = (
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.0/howto/static-files/
 PROJECT_ROOT = os.path.abspath(__file__).replace("file://", "").replace("/crown/core/settings.py", "/crown")
-PROJECT_URL = "http://localhost:8000"
+PROJECT_URL = "http://crown-tourism.com/"
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/staticfiles/'

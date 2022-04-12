@@ -8,65 +8,176 @@
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style_en.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/pdf.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+
+    <style type="text/css">
+        * {
+            font-family: 'Lalezar', cursive !important;
+        }
+    </style>
+
 </head>
 <body>
-<div class="timeline_area section_padding_130 timeline_trip">
-    <div class="container">
-        <div class="row justify-content-center top-heading-section">
-            <div class="col-12">
+<div>
+    <div class="row justify-content-center top-heading-section">
+        <div class="container">
+            <div class="col-md-12 col-lg-12 col-sm-12">
                 <div class="section_heading text-center">
                     <h1 id="crown-logo"><a href="/">
                         <img class="img-responsive destination-image-timeline"
-                                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/crown-logo.png"
-                                             alt="destination thumb">
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/crown-logo.png"
+                             alt="destination thumb">
                     </a></h1>
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center">
-            <div class="col-12">
-                <div class="section_heading text-center">
-                    <br/>
-                    <h1>{{ trip.title_en | safe }}</h1>
-                    <div class="line"></div>
+    </div>
+    <div class="row timeline_area section_padding_130 timeline_trip">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="section_heading text-center">
+                        <br/>
+                        <h1>{{ trip.title_en | safe }}</h1>
+                        <h3>{{ trip.description_en | safe }}</h3>
+                        <div class="line"></div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="apland-timeline-area">
-                {% for destination in trip.destinations.all %}
-                    <div class="row single-timeline-area">
-                        <div class="timeline-date"
-                             style="visibility: visible;">
-                            <h3>{{ days_en|return_item:forloop.counter }}</h3>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="grad row single-timeline-content {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}">
-                                    <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10 timeline-text">
-                                        <div>
-                                            {% if destination.optional %}
-                                                <span>Optional</span>
-                                            {% endif %}
-                                            <h3>{{ destination.description_en }}</h3>
-                                            <div>{{ destination.text_en | linebreaks }}</div>
+            <div class="row">
+                <div class="apland-timeline-area">
+                    {% for destination in trip.destinations.all %}
+                        <div class="row single-timeline-area">
+                            <div class="timeline-date"
+                                 style="visibility: visible;">
+                                <h3>{{ days_en|return_item:forloop.counter }}</h3>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="grad row single-timeline-content {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}">
+                                        <div class="col-xs-10 col-sm-10 col-md-10 col-lg-10 timeline-text">
+                                            <div>
+                                                {% if destination.optional %}
+                                                    <span>Optional</span>
+                                                {% endif %}
+                                                <h3>{{ destination.description_en }}</h3>
+                                                <div>{{ destination.text_en | linebreaks }}</div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 timeline-image">
-                                        <img class="img-responsive destination-image-timeline"
-                                             src="{% value_from_settings "PROJECT_URL" %}/{{ destination.thumbnail }}"
-                                             alt="destination thumb">
+                                        <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 timeline-image">
+                                            <img class="img-responsive destination-image-timeline"
+                                                 src="{% value_from_settings "PROJECT_URL" %}/{{ destination.thumbnail }}"
+                                                 alt="destination thumb">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                {% endfor %}
+                    {% endfor %}
+                </div>
             </div>
+            {% if rooms %}
+                <div class="row extra-section hotels-section">
+                    <div class="col-12">
+                        <h2 class="center-self">Hotels</h2>
+                        <table class="table-striped table-bordered rounded-table trip-table">
+                                <thead>
+                                <tr>
+                                    <th>Hotel Name</th>
+                                    <th>City</th>
+                                    <th>Area</th>
+                                    <th>Hotel Category</th>
+                                    <th>Meals</th>
+                                    <th>Room Category</th>
+                                    <th>Nights</th>
+                                    {% for room_type in room_types %}
+                                        <th>{{ room_type.name_en }}&nbsp;P.P</th>
+                                    {% endfor %}
+                                </tr>
+                                </thead>
+                                {% for trip_group in rooms %}
+                                    <tbody>
+                                    {% for trip_room in trip_group %}
+                                        <tr>
+                                            {% if trip_room.hotel_span > 0 %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_en }}</td>
+                                            {% endif %}
+                                            {% if trip_room.city_span > 0 %}
+                                                <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
+                                            {% endif %}
+                                            {% if trip_room.hotel_span > 0 %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
+                                            {% endif %}
+                                            {% if trip_room.category_span > 0 %}
+                                                <td rowspan={{ trip_room.category_span }}>{{ trip_room.category_en }}</td>
+                                            {% endif %}
+                                            <td>{{ trip_room.nights }}</td>
+                                            {% for room_type in room_types %}
+                                                {% if trip_room.room_span > 0 %}
+                                                    <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                {% endfor %}
+                            </table>
+                    </div>
+                </div>
+            {% endif %}
         </div>
-        <div class="row extra-section">
-            <div class="col-12">
-                {{ trip.extra_en | safe }}
+    </div>
+    <div class="row">
+        {% get_current_language as CURRENT_LANGUAGE %}
+        {% if trip.included.all %}
+            <div class="col-lg-6 col-md-6 col-sm-6 extra-section included-section">
+                <h2>Trip Includes</h2>
+                <ul>
+                    {% for included in trip.included.all %}
+                        <li>
+                            {{ included.name_en }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if trip.not_included.all %}
+            <div class="col-lg-6 col-md-6 col-sm-6 extra-section not-included-section">
+                <h2>Trip Doesn't Include</h2>
+                <ul>
+                    {% for not_included in trip.not_included.all %}
+                        <li>
+                            {{ not_included.name_en }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+    <div class="row extra-section note-section">
+        <div class="col-12">
+            <h2>Notes</h2>
+            <div>{{ trip.note_en | safe }}</div>
+        </div>
+    </div>
+    <div class="row justify-content-center bottom-footer-section footer">
+        <div class="container">
+            <div class="col-md-12 col-lg-12 col-sm-12">
+                <ul class="contact-info">
+                    <li><img class="center img-responsive destination-image-timeline"
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/crown-logo.png"
+                             alt="destination thumb"></li>
+                    <li><i class="icon-location-pin"></i><a href="https://goo.gl/maps/AJRF8bBtj9JHT1ZC6">Amman Jordan -
+                        7th Circle Princess Sumaya Street</a></li>
+                    <li><i class="icon-phone2"></i><a href="tel:1235-2355-98">00962790303111</a></li>
+                    <li><i class="icon-mail"></i><a href="mailto: info@yoursite.com">info@crown-tourism.com<i
+                            class="icon-mail"></i></a></li>
+                </ul>
             </div>
         </div>
     </div>

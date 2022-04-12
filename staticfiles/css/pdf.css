@@ -1,6 +1,23 @@
 @page {
-    size: A4;
+    size: landscape;
     margin: 0px;
+}
+
+html, body {
+    height: 100%;
+    font-size: medium;
+}
+
+.content {
+    height: 100%;
+    display: block;
+    position: relative;
+}
+
+.footer {
+    position: relative;
+    bottom: 0px;
+    left: 0px;
 }
 
 .timeline-date, .single-timeline-content {
@@ -20,14 +37,25 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-table {
+table, .footer, .hotels-section {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.footer {
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+.extra-section {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;
 }
 
 .single-timeline-area .single-timeline-content .timeline-text p {
-    font-size: 10px;
     margin-bottom: 0;
 }
 
@@ -56,5 +84,114 @@ table {
 .top-heading-section {
     background-color: white;
     min-height: 75px;
-    text-align: center
+    text-align: center;
+    width: 100%;
+}
+
+.bottom-footer-section {
+    min-height: 75px;
+    text-align: center;
+    margin: auto;
+    width: 100%;
+}
+
+.contact-info {
+    margin: 0;
+    padding: 0;
+}
+
+.contact-info li {
+    list-style: none;
+    margin: 0 0 20px 0;
+    position: relative;
+    padding-right: 40px;
+}
+
+.contact-info li i {
+    position: absolute;
+    top: .3em;
+    right: 0;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.contact-info li a {
+    font-weight: 400 !important;
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.contact-info li img {
+    width: 200px;
+    height: 150px;
+}
+
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+}
+
+.rounded-table {
+    border-collapse: unset;
+    border-spacing: 1px;
+}
+
+.rounded-table th:first-of-type {
+    border-top-left-radius: 10px;
+}
+
+.rounded-table th:last-of-type {
+    border-top-right-radius: 10px;
+}
+
+.extra-section h2 {
+    background: #008794;
+    padding: 20px 30px;
+    color: white;
+    border-radius: 25px;
+}
+
+.hotels-section h2 {
+    color: #008794;
+    background: white;
+}
+
+.included-section h2 {
+    color: green;
+    background: white;
+}
+
+.not-included-section h2 {
+    color: red;
+    background: white;
+}
+
+.center-self {
+    text-align: center;
+}
+
+.included-section, .not-included-section {
+    float: left;
+    display: inline;
+    width: 49%;
+}
+
+.included-section h2, .not-included-section h2 {
+    margin-bottom: 0px;
+}
+
+.extra-section {
+    margin-top: 100px;
+}
+
+.extra-section li {
+    list-style: none;
+}
+
+h1 {
+    color: #008794;;
+}
+
+.trip-table tbody tr:first-child td{
+     border-top: 5px solid #008794 !important;
 }

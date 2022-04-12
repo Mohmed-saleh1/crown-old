@@ -1,8 +1,12 @@
+from django import forms
 from django.contrib import admin
+from django.core.exceptions import ValidationError
 from django.http import HttpResponseRedirect
-from django.template.defaulttags import url
-from apps.trip.models import Country, City, Place, Destination, Trip, TripType
-from apps.trip.utils import html_to_pdf
+from nested_admin.nested import NestedStackedInline, NestedModelAdmin, NestedTabularInline
+
+from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
+    TripNotIncluded, Included, TripType, TripHotelGroup, Area
+from apps.trip.utils import html_to_pdf, get_trip_table
 
 
 class CountryAdmin(admin.ModelAdmin):
@@ -23,6 +27,16 @@ class CityAdmin(admin.ModelAdmin):
 
 
 admin.site.register(City, CityAdmin)
+
+
+class AreaAdmin(admin.ModelAdmin):
+    list_display = ('slug', 'name_en', 'name_ar', 'created_on')
+    list_filter = ()
+    search_fields = ['slug', 'name_en', 'name_ar']
+    prepopulated_fields = {'slug': ('name_en',)}
+
+
+admin.site.register(Area, AreaAdmin)
 
 
 class PlaceAdmin(admin.ModelAdmin):
@@ -55,12 +69,81 @@ class TripTypeAdmin(admin.ModelAdmin):
 admin.site.register(TripType, TripTypeAdmin)
 
 
-class TripAdmin(admin.ModelAdmin):
+class IncludedAdmin(admin.ModelAdmin):
+    list_display = ('slug', 'name_en', 'name_ar', 'created_on')
+    list_filter = ()
+    search_fields = ['slug', 'name_en', 'name_ar']
+    prepopulated_fields = {'slug': ('name_en',)}
+
+
+admin.site.register(Included, IncludedAdmin)
+
+
+class TripIncludedInline(NestedTabularInline):
+    model = TripIncluded
+    extra = 1
+
+
+class TripNotIncludedInline(NestedTabularInline):
+    model = TripNotIncluded
+    extra = 1
+
+
+class TripHotelInlineFormset(forms.models.BaseInlineFormSet):
+    def clean(self):
+        try:
+            merge = self.data.get('merge', '0')
+            if merge == '1':
+                hotels_count = len(self.forms)
+                counts = dict()
+                for index in range(hotels_count):
+                    if self.forms[index].cleaned_data:
+                        categories_count = len(self.forms[index].cleaned_data['categories'].all())
+                        if categories_count > 1:
+                            raise ValidationError(message="")
+
+                        nights_count = len(self.forms[index].cleaned_data['nights'].all())
+                        if nights_count > 1:
+                            raise ValidationError(message="")
+
+                        categories = self.forms[index].cleaned_data['categories'].all()
+                        if len(categories) > 0:
+                            hotel = self.forms[index].cleaned_data['hotel']
+                            key = "{}_{}".format(categories[0].slug, hotel.slug)
+                            if counts.get(key) is None:
+                                counts[key] = 1
+                            else:
+                                raise ValidationError(message="")
+        except Exception as e:
+            msg = "For merged trips, you can only select single values for categories and nights for each hotel, with no duplicate categories per hotel"
+            raise ValidationError(msg)
+
+
+class TripHotelInline(NestedTabularInline):
+    formset = TripHotelInlineFormset
+    model = TripHotel
+    extra = 0
+
+
+class TripHotelGroupInline(NestedTabularInline):
+    model = TripHotelGroup
+    extra = 0
+    inlines = [
+        TripHotelInline,
+    ]
+
+
+class TripAdmin(NestedModelAdmin):
     list_display = ('slug', 'title_en', 'title_ar', 'status', 'created_on')
     list_filter = ("status",)
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
-    aw_id_fields = ('destinations',)
+    aw_id_fields = ('destinations'),
+    inlines = [
+        TripIncludedInline,
+        TripNotIncludedInline,
+        TripHotelGroupInline,
+    ]
 
     def response_change(self, request, obj):
         if "_download_en" in request.POST:
@@ -68,11 +151,14 @@ class TripAdmin(admin.ModelAdmin):
             if slug:
                 trip = Trip.objects.get(slug=slug)
                 if trip:
+                    rooms, room_types = self.get_hotels_list(trip)
                     data = {
                         'filename': trip.slug + '-en',
                         'trip': trip,
                         'days_en': ['Day 0', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8',
-                                    'Day 9', 'Day 10']
+                                    'Day 9', 'Day 10'],
+                        'room_types': room_types,
+                        'rooms': rooms
                     }
                     response = html_to_pdf('trip/pdf/trip_en.html', data)
                     if response:
@@ -84,12 +170,14 @@ class TripAdmin(admin.ModelAdmin):
             if slug:
                 trip = Trip.objects.get(slug=slug)
                 if trip:
+                    rooms, room_types = self.get_hotels_list(trip)
                     data = {
                         'filename': trip.slug + '-ar',
                         'trip': trip,
                         'days_ar': ['اليوم ٠', 'اليوم ١', 'اليوم ٢', 'اليوم ٣', 'اليوم ٤', 'اليوم ٥', 'اليوم ٦',
-                                    'اليوم ٧', 'اليوم ٨', 'اليوم ٩', 'اليوم ١٠', ]
-
+                                    'اليوم ٧', 'اليوم ٨', 'اليوم ٩', 'اليوم ١٠', ],
+                        'room_types': room_types,
+                        'rooms': rooms
                     }
                     response = html_to_pdf('trip/pdf/trip_ar.html', data)
                     if response:
@@ -97,6 +185,9 @@ class TripAdmin(admin.ModelAdmin):
             self.message_user(request, "Something went wrong!")
             return HttpResponseRedirect(".")
         return super().response_change(request, obj)
+
+    def get_hotels_list(self, trip):
+        return get_trip_table(trip)
 
 
 admin.site.register(Trip, TripAdmin)

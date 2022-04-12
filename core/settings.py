@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'apps.crown',
-    'apps.dashboard',
     'apps.blog',
     'apps.trip',
     'rosetta',
@@ -51,7 +50,10 @@ INSTALLED_APPS = [
     'sortedm2m',
     'ckeditor',
     'ckeditor_uploader',
-    'django_social_share'
+    'django_social_share',
+    'apps.hotel',
+    'django_admin_listfilter_dropdown',
+    'nested_admin'
 ]
 
 MIDDLEWARE = [
@@ -210,7 +212,6 @@ if os.name != 'nt':
     WKHTMLTOPDF_CMD = '/usr/local/bin/wkhtmltopdf'
 else:
     WKHTMLTOPDF_DEBUG = True
-
 
 SITE_URL = 'http://crown-tourism.com'
 SITE_NAME = 'crown-tourism.com'

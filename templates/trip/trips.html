@@ -30,10 +30,10 @@
         </div>
     </div>
     <div id="crown-blog-section" class="crown-section-gray">
-    <div class="container">
+        <div class="container">
             <div class="row">
                 <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                   <h3>{% trans "Tourist trip" %}</h3>
+                    <h3>{% trans "Tourist trip" %}</h3>
                 </div>
             </div>
         </div>
@@ -51,7 +51,9 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_ar }}</a></h3>
+                                        <h3>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_ar }}</a>
+                                        </h3>
                                         <p>{{ trip.description_ar }}</p>
                                         <p>
                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>
@@ -69,7 +71,9 @@
                                 </div>
                                 <div class="blog-text blog-text-sub">
                                     <div class="prod-title">
-                                        <h3><a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_en }}</a></h3>
+                                        <h3>
+                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_en }}</a>
+                                        </h3>
                                         <p>{{ trip.description_en }}</p>
                                         <p>
                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>

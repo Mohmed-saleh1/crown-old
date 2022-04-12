@@ -139,3 +139,6 @@ CACHE
 
 #uploads
 staticfiles/uploads
+
+
+core/.env.prod

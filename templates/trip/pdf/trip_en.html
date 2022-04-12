@@ -5,9 +5,9 @@
 <html>
 <head>
     <title>Crown - Trips - {{ trip.title_ar }}</title>
-    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL_LOCAl" %}/staticfiles/css/bootstrap.css">
-    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL_LOCAl" %}/staticfiles/css/style_en.css">
-    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL_LOCAl" %}/staticfiles/css/pdf.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style_en.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/pdf.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
                 <div class="section_heading text-center">
                     <h1 id="crown-logo"><a href="/">
                         <img class="img-responsive destination-image-timeline"
-                             src="{% value_from_settings "PROJECT_URL_LOCAl" %}/staticfiles/images/crown-logo.png"
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/crown-logo.png"
                              alt="destination thumb">
                     </a></h1>
                 </div>
@@ -69,7 +69,7 @@
                                         </div>
                                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 timeline-image">
                                             <img class="img-responsive destination-image-timeline"
-                                                 src="{% value_from_settings "PROJECT_URL_LOCAl" %}/{{ destination.thumbnail }}"
+                                                 src="{% value_from_settings "PROJECT_URL" %}/media/{{ destination.thumbnail }}"
                                                  alt="destination thumb">
                                         </div>
                                     </div>
@@ -170,7 +170,7 @@
             <div class="col-md-12 col-lg-12 col-sm-12">
                 <ul class="contact-info">
                     <li><img class="center img-responsive destination-image-timeline"
-                             src="{% value_from_settings "PROJECT_URL_LOCAl" %}/staticfiles/images/crown-logo.png"
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/crown-logo.png"
                              alt="destination thumb"></li>
                     <li><i class="icon-location-pin"></i><a href="https://goo.gl/maps/AJRF8bBtj9JHT1ZC6">Amman Jordan -
                         7th Circle Princess Sumaya Street</a></li>

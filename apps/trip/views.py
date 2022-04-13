@@ -23,10 +23,17 @@ class TripDetail(generic.DetailView):
 
     def get_context_data(self, **kwargs):
         context = super(TripDetail, self).get_context_data(**kwargs)
-        context['days_ar'] = ['اليوم ٠', 'اليوم ١', 'اليوم ٢', 'اليوم ٣', 'اليوم ٤', 'اليوم ٥', 'اليوم ٦', 'اليوم ٧',
-                              'اليوم ٨', 'اليوم ٩', 'اليوم ١٠', ]
-        context['days_en'] = ['Day 0', 'Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7', 'Day 8', 'Day 9',
-                              'Day 10']
+
+        trip = context.get('trip')
+        days_count = len(trip.destinations.all())
+        days_en = list()
+        days_ar = list()
+        for i in range(days_count + 1):
+            days_en.append("Day {}".format(i + 1))
+            days_ar.append("اليوم {}".format(i + 1))
+
+        context['days_ar'] = days_ar
+        context['days_en'] = days_en
         context['rooms'], context['room_types'] = self.get_hotels_list()
         return context
 

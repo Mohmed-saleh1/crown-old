@@ -17,6 +17,8 @@ def html_to_pdf(template, context=None):
 
     try:
         pdf_output = wkhtmltopdf(pages=[temp_file.name], page_size='A4')
+    except:
+        pass
     finally:
         temp_file.close()
 

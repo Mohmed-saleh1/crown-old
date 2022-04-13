@@ -68,9 +68,12 @@
                                             </div>
                                         </div>
                                         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 timeline-image">
+                                            {% if destination.thumbnail %}
                                             <img class="img-responsive destination-image-timeline"
                                                  src="{% value_from_settings "PROJECT_URL" %}/media/{{ destination.thumbnail }}"
+                                                 onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';"
                                                  alt="destination thumb">
+                                            {% endif %}
                                         </div>
                                     </div>
                                 </div>

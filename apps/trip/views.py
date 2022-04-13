@@ -29,8 +29,8 @@ class TripDetail(generic.DetailView):
         days_en = list()
         days_ar = list()
         for i in range(days_count + 1):
-            days_en.append("Day {}".format(i + 1))
-            days_ar.append("اليوم {}".format(i + 1))
+            days_en.append("Day {}".format(i))
+            days_ar.append("اليوم {}".format(i))
 
         context['days_ar'] = days_ar
         context['days_en'] = days_en

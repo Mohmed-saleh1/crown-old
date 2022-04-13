@@ -154,7 +154,7 @@ class TripAdmin(NestedModelAdmin):
                 days_count = len(trip.destinations.all())
                 days = list()
                 for i in range(days_count+1):
-                    days.append("Day {}".format(i+1))
+                    days.append("Day {}".format(i))
 
                 if trip:
                     rooms, room_types = self.get_hotels_list(trip)

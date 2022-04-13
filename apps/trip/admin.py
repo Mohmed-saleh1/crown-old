@@ -161,7 +161,7 @@ class TripAdmin(NestedModelAdmin):
                     data = {
                         'filename': trip.slug + '-en',
                         'trip': trip,
-                        'days': days,
+                        'days_en': days,
                         'room_types': room_types,
                         'rooms': rooms
                     }
@@ -178,7 +178,7 @@ class TripAdmin(NestedModelAdmin):
                 days_count = len(trip.destinations.all())
                 days = list()
                 for i in range(days_count+1):
-                    days.append("اليوم {}".format(i + 1))
+                    days.append("اليوم {}".format(i))
 
                 if trip:
                     rooms, room_types = self.get_hotels_list(trip)

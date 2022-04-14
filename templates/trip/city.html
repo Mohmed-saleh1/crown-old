@@ -45,11 +45,14 @@
                                 <div class="item {{ trips|activate_first_item:forloop.counter }}">
                                     <div class="carousel-col">
                                         <div class="block">
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}"><img
-                                                    class="img-responsive faded-image"
-                                                    src="{% static trip.thumbnail %}"
-                                                    alt="trip thumb"
-                                                    onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
+                                                {% if trip.thumbnail %}
+                                                    <img
+                                                            class="img-responsive faded-image"
+                                                            src="{% static trip.thumbnail %}"
+                                                            alt="trip thumb"
+                                                            onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                {% endif %}
                                                 {% if 'ar' == CURRENT_LANGUAGE %}
                                                     <div class="centered image-overlay-text">{{ trip.title_ar | linebreaks }}</div>
                                                 {% else %}

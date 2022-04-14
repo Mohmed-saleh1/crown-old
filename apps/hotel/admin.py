@@ -81,10 +81,10 @@ class CityListFilter(admin.SimpleListFilter):
     title = 'city'
 
     # Parameter for the filter that will be used in the URL query.
-    parameter_name = 'city__id__exact'
+    parameter_name = 'area_city__id__exact'
 
     # Custom attributes
-    related_filter_parameter = 'city__country__id__exact'
+    related_filter_parameter = 'area_city__country__id__exact'
 
     def lookups(self, request, model_admin):
         list_of_questions = []
@@ -99,7 +99,7 @@ class CityListFilter(admin.SimpleListFilter):
 
     def queryset(self, request, queryset):
         if self.value():
-            return queryset.filter(city_id=self.value())
+            return queryset.filter(area__city_id=self.value())
         return queryset
 
 
@@ -123,7 +123,7 @@ class HotelAdmin(admin.ModelAdmin):
     def get_country(self, hotel):
         return hotel.area.city.country
 
-    @display(ordering='country', description='country')
+    @display(ordering='city', description='city')
     def get_city(self, hotel):
         return hotel.area.city
 

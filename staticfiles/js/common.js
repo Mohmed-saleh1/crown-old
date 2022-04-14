@@ -46,11 +46,12 @@ $(document).ready(function () {
 
 $(document).ready(function () {
     $('.carousel[data-type="multi"] .item').each(function () {
+        var first = $(this)
         var next = $(this);
         for (var i = 0; i < 3; i++) {
             next = next.next();
             if (!next.length) {
-                next = $(this).siblings(':first');
+                next = first;
             }
             next.children(':first-child').clone().appendTo($(this));
         }

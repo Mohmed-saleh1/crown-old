@@ -1,11 +1,15 @@
 @page {
-    size: landscape;
-    margin: 0px;
+    size: A4;
+    margin: 0;
 }
 
 html, body {
     height: 100%;
     font-size: medium;
+    padding: 20px;
+    background-image: url(../images/trip/background.jpg);
+    background-repeat: repeat;
+    background-size: cover;
 }
 
 .content {
@@ -14,21 +18,10 @@ html, body {
     position: relative;
 }
 
-.footer {
-    position: relative;
-    bottom: 0px;
-    left: 0px;
-}
-
 .timeline-date, .single-timeline-content {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;
-}
-
-.timeline-date h3 {
-    margin-top: 0px;
-    margin-bottom: 0px;
 }
 
 h1, h2, h3, h4 {
@@ -55,143 +48,74 @@ table, .footer, .hotels-section {
     page-break-inside: avoid;
 }
 
-.single-timeline-area .single-timeline-content .timeline-text p {
-    margin-bottom: 0;
+.logo-element {
+    width: 33.33%;
 }
 
-.destination-image-timeline {
-    width: 200px;
-    height: 100px;
+.logo-element-ar {
+    float: right;
+    display: inline;
 }
 
-.timeline-text {
-    min-height: 75px;
-}
-
-.single-timeline-area .single-timeline-content {
-    margin-top: 0px;
-}
-
-#crown-logo {
-    float: left;
-}
-
-#crown-logo a {
-    color: white;
-    text-decoration: none;
-}
-
-.top-heading-section {
-    background-color: white;
-    min-height: 75px;
-    text-align: center;
-    width: 100%;
-}
-
-.bottom-footer-section {
-    min-height: 75px;
-    text-align: center;
-    margin: auto;
-    width: 100%;
-}
-
-.contact-info {
-    margin: 0;
-    padding: 0;
-}
-
-.contact-info li {
-    list-style: none;
-    margin: 0 0 20px 0;
-    position: relative;
-    padding-right: 40px;
-}
-
-.contact-info li i {
-    position: absolute;
-    top: .3em;
-    right: 0;
-    color: rgba(0, 0, 0, 0.3);
-}
-
-.contact-info li a {
-    font-weight: 400 !important;
-    color: rgba(0, 0, 0, 0.3);
-}
-
-.contact-info li img {
-    width: 200px;
-    height: 150px;
-}
-
-.center {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 50%;
-}
-
-.rounded-table {
-    border-collapse: unset;
-    border-spacing: 1px;
-}
-
-.rounded-table th:first-of-type {
-    border-top-left-radius: 10px;
-}
-
-.rounded-table th:last-of-type {
-    border-top-right-radius: 10px;
-}
-
-.extra-section h2 {
-    background: #008794;
-    padding: 20px 30px;
-    color: white;
-    border-radius: 25px;
-}
-
-.hotels-section h2 {
-    color: #008794;
-    background: white;
-}
-
-.included-section h2 {
-    color: green;
-    background: white;
-}
-
-.not-included-section h2 {
-    color: red;
-    background: white;
-}
-
-.center-self {
-    text-align: center;
-}
-
-.included-section, .not-included-section {
+.logo-element-en {
     float: left;
     display: inline;
-    width: 49%;
 }
 
-.included-section h2, .not-included-section h2 {
-    margin-bottom: 0px;
+.single-timeline-content .destination-image-timeline {
+    width: 150px;
+    height: 150px;
+    border: 10px solid #008794;
+    border-top-left-radius: 0%;
+    border-top-right-radius: 30%;
+    border-bottom-left-radius: 30%;
+    border-bottom-right-radius: 0%;
+}
+
+.timeline-card-optional .destination-image-timeline {
+    border: 10px solid #008794;
+}
+
+.timeline-card .destination-image-timeline {
+    border: 10px solid #F6D000;
+}
+
+.extra-section td, .extra-section th {
+    font-size: large;
+}
+
+.note-section p {
+    font-size: larger;
+}
+
+.note-section h2 {
+    font-size: x-large;
 }
 
 .extra-section {
-    margin-top: 100px;
+    padding-top: 50px;
 }
 
-.extra-section li {
-    list-style: none;
+.note-section {
+    padding-top: 10px !important;
+    padding-right: 50px !important;
+    padding-left: 50px !important;
 }
 
-h1 {
-    color: #008794;;
+.included-section, .not-included-section {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
 }
 
-.trip-table tbody tr:first-child td{
-     border-top: 5px solid #008794 !important;
+.included-image {
+    max-width: 100px;
+    max-height: 100px;
+}
+
+.dummy-div {
+    width: 1cm;
+    min-height: 37.1cm;
+    page-break-before: avoid;
+    page-break-after: avoid;
+    page-break-inside: avoid;
 }

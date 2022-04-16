@@ -52,7 +52,7 @@ class Hotel(models.Model):
 
     rate = models.ForeignKey(HotelRate, on_delete=models.CASCADE)
 
-    meals = models.ManyToManyField(Meal, blank=True, null=True, )
+    meals = models.ManyToManyField(Meal, blank=True, )
 
     status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
 

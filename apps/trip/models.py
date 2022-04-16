@@ -173,10 +173,10 @@ class TripHotel(models.Model):
     group = models.ForeignKey('trip.TripHotelGroup', on_delete=models.CASCADE, related_name='hotel_group', default=1)
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE)
 
-    categories = models.ManyToManyField(RoomCategory, blank=True, null=True, )
-    types = models.ManyToManyField(RoomType, blank=True, null=True, )
+    categories = models.ManyToManyField(RoomCategory, blank=True, )
+    types = models.ManyToManyField(RoomType, blank=True, )
 
-    nights = models.ManyToManyField(Night, blank=True, null=True, )
+    nights = models.ManyToManyField(Night, blank=True, )
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -190,7 +190,7 @@ class TripHotel(models.Model):
 
 class TripHotelGroup(models.Model):
     trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_group')
-    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='hotel_group', blank=True, null=True, )
+    hotels = models.ManyToManyField(Hotel, through=TripHotel, related_name='hotel_group', blank=True, )
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -207,6 +207,9 @@ class Included(models.Model):
     name_ar = models.CharField(max_length=200)
 
     slug = models.SlugField(max_length=200, unique=True)
+
+    thumbnail_ar = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
+    thumbnail_en = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -253,10 +256,9 @@ class Trip(models.Model):
     tour_price = models.FloatField(default=0)
     flight_ticket_price = models.FloatField(default=0)
 
-    included = models.ManyToManyField(Included, through=TripIncluded, related_name='trip_included', blank=True,
-                                      null=True, )
+    included = models.ManyToManyField(Included, through=TripIncluded, related_name='trip_included', blank=True, )
     not_included = models.ManyToManyField(Included, through=TripNotIncluded, related_name='trip_not_included',
-                                          blank=True, null=True, )
+                                          blank=True, )
 
     note_en = RichTextUploadingField(blank=True)
     note_ar = RichTextUploadingField(blank=True)

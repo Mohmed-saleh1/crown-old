@@ -115,7 +115,7 @@ admin.site.register(HotelRate, HotelRateAdmin)
 class HotelAdmin(admin.ModelAdmin):
     list_display = ('name_en', 'name_ar', 'slug', 'get_country', 'get_city', 'rate')
     list_filter = (('rate', RelatedDropdownFilter), ('area__city__country', RelatedDropdownFilter), CityListFilter)
-    search_fields = ['slug', 'name_en', 'name_ar', 'rate']
+    search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
     inlines = (RoomAdminInline,)
 

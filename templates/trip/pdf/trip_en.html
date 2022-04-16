@@ -18,6 +18,11 @@
         * {
             font-family: 'Lalezar', cursive !important;
         }
+
+        .single-timeline-area .single-timeline-content .timeline-text p {
+            font-size: 16px !important;
+            margin-bottom: 0;
+        }
     </style>
 
 </head>
@@ -195,15 +200,15 @@
                     </div>
                 </div>
             {% endif %}
-        {% if  trip.note_en %}
-            <div class="row extra-section note-section">
-                <div class="col-12">
+            {% if  trip.note_en %}
+                <div class="row extra-section note-section">
+                    <div class="col-12">
 
                         <h2 class="center-self">Note</h2>
                         <div class="note-text">{{ trip.note_en | safe }}</div>
+                    </div>
                 </div>
-            </div>
-         {% endif %}
+            {% endif %}
             <div class="extra-section row justify-content-center bottom-footer-section footer">
                 <img class="img-responsive destination-image-timeline"
                      src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer.png"

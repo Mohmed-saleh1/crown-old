@@ -145,7 +145,7 @@
                 </div>
             {% endif %}
             {% if trip.included.all %}
-                <div class="row">
+                <div class="row included-row">
                     <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
                         <div class="row">
                             <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9">
@@ -159,7 +159,7 @@
                             {% for included in trip.included.all %}
                                 {% if included.thumbnail_ar %}
                                     <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                         style="margin-top: 20px; float: right">
+                                         style="margin-top: 5px; float: right">
                                         <img class="img-responsive destination-image-timeline included-image"
                                              src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_ar }}"
                                              alt="destination thumb"
@@ -186,7 +186,7 @@
                             {% for included in trip.not_included.all %}
                                 {% if included.thumbnail_ar %}
                                     <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                         style="margin-top: 20px; float: right">
+                                         style="margin-top: 5px; float: right">
                                         <img class="img-responsive destination-image-timeline included-image"
                                              src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_ar }}"
                                              alt="destination thumb"

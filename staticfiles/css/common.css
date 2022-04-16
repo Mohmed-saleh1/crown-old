@@ -52,7 +52,7 @@
     justify-items: center;
 }
 
-.single-timeline-content .destination-image-timeline{
+.single-timeline-content .destination-image-timeline {
     width: 150px;
     height: 150px;
     border: 10px solid #008794;
@@ -63,11 +63,11 @@
 }
 
 .timeline-card-optional .destination-image-timeline {
-     border: 10px solid #008794;
+    border: 10px solid #008794;
 }
 
 .timeline-card .destination-image-timeline {
-     border: 10px solid #F6D000;
+    border: 10px solid #F6D000;
 }
 
 .single-timeline-area .timeline-date::before {
@@ -244,7 +244,7 @@
     }
 
     .included-image {
-    max-width: 50px;
-    max-height: 50px;
-}
+        max-width: 50px;
+        max-height: 50px;
+    }
 }

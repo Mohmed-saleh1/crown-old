@@ -294,21 +294,26 @@
                     </div>
                 </div>
             {% endif %}
-            <div class="row extra-section note-section">
-                <div class="col-12">
-                    {% if 'ar' == CURRENT_LANGUAGE %}
-                        {% if trip.note_ar %}
+
+            {% if 'ar' == CURRENT_LANGUAGE %}
+                {% if trip.note_ar %}
+                    <div class="row extra-section note-section">
+                        <div class="col-12">
                             <h2>ملحوظة</h2>
                             <div class="note-text">{{ trip.note_ar | safe }}</div>
-                        {% endif %}
-                    {% else %}
-                        {% if  trip.note_en %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% else %}
+                {% if  trip.note_en %}
+                    <div class="row extra-section note-section">
+                        <div class="col-12">
                             <h2>Note</h2>
                             <div class="note-text">{{ trip.note_en | safe }}</div>
-                        {% endif %}
-                    {% endif %}
-                </div>
-            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endif %}
             <div class="extra-section row justify-content-center bottom-footer-section footer">
                 <img class="img-responsive destination-image-timeline"
                      src="{% static "/images/trip/footer.png" %}"

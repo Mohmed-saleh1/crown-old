@@ -169,16 +169,15 @@
 }
 
 .note-section p, .note-section h2 {
-    color: #008794;
+    color: white;
 }
 
 .note-section {
-    background-color: white;
     padding: 50px;
-    border: 10px solid #97BDC4;
+    border: 2px solid #97BDC4;
     border-top-left-radius: 0%;
-    border-top-right-radius: 30%;
-    border-bottom-left-radius: 30%;
+    border-top-right-radius: 10%;
+    border-bottom-left-radius: 10%;
     border-bottom-right-radius: 0%;
     margin-top: 100px;
 }

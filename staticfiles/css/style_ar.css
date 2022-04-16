@@ -2491,11 +2491,6 @@ input:-moz-placeholder {
     transition-duration: 500ms;
 }
 
-.single-timeline-area .single-timeline-content .timeline-text p {
-    font-size: 13px;
-    margin-bottom: 0;
-}
-
 .single-timeline-area .single-timeline-content:hover .timeline-icon,
 .single-timeline-area .single-timeline-content:focus .timeline-icon {
     background-color: #020710;

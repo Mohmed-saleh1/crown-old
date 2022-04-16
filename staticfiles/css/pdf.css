@@ -120,3 +120,8 @@ table, .footer, .hotels-section {
     page-break-after: avoid;
     page-break-inside: avoid;
 }
+
+.single-timeline-area .single-timeline-content .timeline-text p {
+    font-size: 20px !important;
+    margin-bottom: 0;
+}

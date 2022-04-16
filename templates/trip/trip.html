@@ -191,7 +191,7 @@
             {% endif %}
             {% get_current_language as CURRENT_LANGUAGE %}
             {% if trip.included.all %}
-                <div class="row">
+                <div class="row included-row">
                     <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
                         {% get_current_language as CURRENT_LANGUAGE %}
                         {% if 'ar' == CURRENT_LANGUAGE %}
@@ -207,7 +207,7 @@
                                 {% for included in trip.included.all %}
                                     {% if included.thumbnail_ar %}
                                         <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                             style="float: right; margin-top: 20px; padding: unset">
+                                             style="float: right; margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_ar }}"
                                                  alt="destination thumb"
@@ -243,7 +243,7 @@
                 </div>
             {% endif %}
             {% if trip.not_included.all %}
-                <div class="row">
+                <div class="row included-row">
                     <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
                         {% get_current_language as CURRENT_LANGUAGE %}
                         {% if 'ar' == CURRENT_LANGUAGE %}
@@ -259,7 +259,7 @@
                                 {% for included in trip.not_included.all %}
                                     {% if included.thumbnail_ar %}
                                         <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                             style="float: right; margin-top: 20px; padding: unset">
+                                             style="float: right; margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timelin included-image"
                                                  src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_ar }}"
                                                  alt="destination thumb"
@@ -281,7 +281,7 @@
                                 {% for included in trip.not_included.all %}
                                     {% if included.thumbnail_en %}
                                         <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                             style="margin-top: 20px; padding: unset">
+                                             style="margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_en }}"
                                                  alt="destination thumb"

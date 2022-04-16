@@ -206,6 +206,24 @@
     margin-bottom: 0;
 }
 
+.footer-crown img{
+    max-width: 40%;
+    margin: auto;
+}
+
+.footer-crown-note img {
+    max-width: 75% !important;
+    margin: auto;
+}
+
+.footer-crown-note-ar img {
+    float: right;
+}
+
+.footer-crown-note-en img {
+    float: left;
+}
+
 @media only screen and (max-width: 575px) {
     .single-timeline-area .single-timeline-content {
         padding: 20px;

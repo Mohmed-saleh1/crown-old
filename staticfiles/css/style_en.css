@@ -2651,3 +2651,7 @@ h1 {
      border-top: 5px solid #008794 !important;
 }
 
+.feature-left {
+    text-align: left;
+}
+

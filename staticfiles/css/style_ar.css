@@ -2652,3 +2652,7 @@ h1 {
 .trip-table tbody tr:first-child td{
      border-top: 5px solid #008794 !important;
 }
+
+.feature-left {
+    text-align: right;
+}

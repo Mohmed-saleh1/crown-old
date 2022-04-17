@@ -20,6 +20,10 @@
             font-size: 16px !important;
             margin-bottom: 0;
         }
+
+        .extra-section td, .extra-section th {
+            font-size: 14px;
+        }
     </style>
 </head>
 <body style="">
@@ -101,10 +105,10 @@
                                 {% for room_type in room_types %}
                                     <th>سعر الشخص بالغرفه&nbsp; {{ room_type.name_ar }}</th>
                                 {% endfor %}
-                                <th style="width: 4%"> عدد الليالي</th>
+                                <th style="width: 6%"> عدد الليالي</th>
                                 <th>تصنيف الغرف</th>
                                 <th>الوجبات</th>
-                                <th style="width: 4%">فئة الفندق</th>
+                                <th style="width: 5%">فئة الفندق</th>
                                 <th> المنطقة</th>
                                 <th>المدينة</th>
                                 <th style="width: 25%">اسم الفندق</th>
@@ -204,17 +208,17 @@
                     </div>
                 </div>
             {% endif %}
-            <div class="row footer">
+            <div class="row">
                 <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown-note">
                     <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style="margin-top: 10px">
                         <img class="img-responsive destination-image-timeline footer-crown-note-en"
-                             src="{% static "/images/trip/footer-note-en.png" %}"
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer-note-en.png"
                              alt="destination thumb"
                         >
                     </div>
                     <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style="margin-top: 10px">
                         <img class="img-responsive destination-image-timeline footer-crown-note-ar"
-                             src="{% static "/images/trip/footer-note-ar.png" %}"
+                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer-note-ar.png"
                              alt="destination thumb"
                         >
                     </div>

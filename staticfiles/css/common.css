@@ -1,3 +1,6 @@
+* {
+            font-family: 'Crown', sans-serif !important;
+}
 @font-face {
             font-family: 'Crown';
             src: local('Crown');

@@ -125,3 +125,7 @@ table, .footer, .hotels-section {
     font-size: 20px !important;
     margin-bottom: 0;
 }
+
+.timeline_trip * {
+    font-family: 'Hanimation', sans-serif !important;
+}

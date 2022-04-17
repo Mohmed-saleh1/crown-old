@@ -224,7 +224,7 @@
                                 {% for included in trip.included.all %}
                                     {% if included.thumbnail_en %}
                                         <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                             style="margin-top: 20px; padding: unset">
+                                             style="margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{% value_from_settings "PROJECT_URL" %}/media/{{ included.thumbnail_en }}"
                                                  alt="destination thumb"

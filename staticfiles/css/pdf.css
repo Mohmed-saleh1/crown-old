@@ -30,7 +30,7 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-table, .footer, .hotels-section {
+table, .footer, .hotels-section, .included-row {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;

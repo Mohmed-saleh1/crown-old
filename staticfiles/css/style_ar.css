@@ -1067,7 +1067,7 @@ div.cs-select span {
 .feature-left .icon i {
     display: table-cell;
     vertical-align: middle;
-    font-size: 40px;
+    font-size: 50px;
     color: #008794;
 }
 
@@ -1444,7 +1444,7 @@ div.cs-select span {
 #crown-features .feature-left .icon {
     float: right;
     text-align: center;
-    width: 15%;
+    width: 20%;
 }
 
 @media screen and (max-width: 992px) {

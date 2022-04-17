@@ -15,19 +15,15 @@ def html_to_pdf(template, context=None):
     template = loader.get_template(template)
     temp_file = render_to_temporary_file(template, context=context, dir="temp")
 
-    pdf_output = wkhtmltopdf(pages=[temp_file.name], page_size='A4', margin_top='0in',
-                             margin_right='0in',
-                             margin_bottom='0in',
-                             margin_left='0in')
-    # try:
-    #     pdf_output = wkhtmltopdf(pages=[temp_file.name], page_size='A4', margin_top='0in',
-    #                              margin_right='0in',
-    #                              margin_bottom='0in',
-    #                              margin_left='0in')
-    # except:
-    #     pdf_output = None
-    # finally:
-    #     temp_file.close()
+    try:
+        pdf_output = wkhtmltopdf(pages=[temp_file.name], page_size='A4', margin_top='0in',
+                                 margin_right='0in',
+                                 margin_bottom='0in',
+                                 margin_left='0in')
+    except:
+        pdf_output = None
+    finally:
+        temp_file.close()
 
     if pdf_output:
         response = HttpResponse(pdf_output, content_type='application/pdf')

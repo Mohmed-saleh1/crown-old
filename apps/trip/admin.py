@@ -123,6 +123,7 @@ class TripHotelInline(NestedTabularInline):
     formset = TripHotelInlineFormset
     model = TripHotel
     extra = 0
+    autocomplete_fields = ['hotel']
 
 
 class TripHotelGroupInline(NestedTabularInline):

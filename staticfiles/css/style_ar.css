@@ -1060,7 +1060,7 @@ div.cs-select span {
 
 @media screen and (max-width: 768px) {
     .feature-left .icon {
-        width: 15%;
+        width: 20%;
     }
 }
 
@@ -1455,7 +1455,7 @@ div.cs-select span {
 
 @media screen and (max-width: 768px) {
     #crown-features .feature-left .icon {
-        width: 15%;
+        width: 20%;
     }
 }
 
@@ -2022,7 +2022,7 @@ div.cs-select span {
 
 #offcanvas-menu ul li > .crown-sub-menu {
     margin-top: 9px;
-    padding-left: 20px;
+    padding-right: 20px;
 }
 
 #offcanvas-menu ul li.active > a {

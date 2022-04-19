@@ -146,7 +146,7 @@ class Destination(models.Model):
 
     def __str__(self):
         return '%s|%s%s%s | %s%s' % (
-        self.place.city.name_en,self.place.city.country.name_en, "-" * (30 - len(self.place.city.name_en) - len(self.place.city.country.name_en)), self.title_en, self.title_ar,
+        self.place.city.name_en,self.place.city.country.name_en, "-" * (40 - len(self.place.city.name_en) - len(self.place.city.country.name_en)), self.title_en, self.title_ar,
         " (optional | اختياري)" if self.optional else "")
 
 

@@ -83,6 +83,8 @@ admin.site.register(Included, IncludedAdmin)
 class TripIncludedInline(NestedTabularInline):
     model = TripIncluded
     extra = 1
+    list_display = ('country',)
+    list_filter = ('country',)
 
 
 class TripNotIncludedInline(NestedTabularInline):
@@ -142,7 +144,6 @@ class TripAdmin(NestedModelAdmin):
     list_filter = ("status",)
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
-    aw_id_fields = ('destinations'),
     inlines = [
         TripIncludedInline,
         TripNotIncludedInline,

@@ -165,7 +165,7 @@ class TripType(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['name_en']
 
     def __str__(self):
         return '%s | %s' % (self.name_en, self.name_ar)
@@ -186,7 +186,7 @@ class TripHotel(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['rank']
 
     def __str__(self):
         return self.hotel.__str__()
@@ -202,7 +202,7 @@ class TripHotelGroup(models.Model):
     rank = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['-created_on']
+        ordering = ['rank']
 
     def __str__(self):
         return "Group {}".format(self.id)

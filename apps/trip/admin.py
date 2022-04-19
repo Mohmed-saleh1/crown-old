@@ -25,6 +25,7 @@ class CityAdmin(admin.ModelAdmin):
     list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
+    autocomplete_fields = ['country']
 
 
 admin.site.register(City, CityAdmin)
@@ -35,6 +36,7 @@ class AreaAdmin(admin.ModelAdmin):
     list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
+    autocomplete_fields = ['city']
 
 
 admin.site.register(Area, AreaAdmin)
@@ -45,6 +47,7 @@ class PlaceAdmin(admin.ModelAdmin):
     list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
+    autocomplete_fields = ['city']
 
 
 admin.site.register(Place, PlaceAdmin)
@@ -55,6 +58,7 @@ class DestinationAdmin(admin.ModelAdmin):
     list_filter = ()
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
+    autocomplete_fields = ['place']
 
 
 admin.site.register(Destination, DestinationAdmin)

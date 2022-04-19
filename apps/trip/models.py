@@ -178,6 +178,8 @@ class TripHotel(models.Model):
 
     nights = models.ManyToManyField(Night, blank=True, )
 
+    rank = models.IntegerField(default=0)
+
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
@@ -194,6 +196,8 @@ class TripHotelGroup(models.Model):
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
+
+    rank = models.IntegerField(default=0)
 
     class Meta:
         ordering = ['-created_on']

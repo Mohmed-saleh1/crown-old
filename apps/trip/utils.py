@@ -33,7 +33,7 @@ def html_to_pdf(template, context=None):
 
 
 def get_trip_table(trip):
-    groups = TripHotelGroup.objects.filter(trip=trip).order_by('id').all()
+    groups = TripHotelGroup.objects.filter(trip=trip).order_by('rank').all()
 
     result = list()
     room_types = list()
@@ -52,7 +52,7 @@ def get_trip_table(trip):
 
 
 def get_trip_group(trip, group):
-    trip_hotels = TripHotel.objects.filter(group=group).order_by('hotel__area__city').all()
+    trip_hotels = TripHotel.objects.filter(group=group).order_by('rank').all()
 
     room_types = []
 

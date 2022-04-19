@@ -2,6 +2,7 @@ from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
 from django.http import HttpResponseRedirect
+from nested_admin.forms import SortableHiddenMixin
 from nested_admin.nested import NestedStackedInline, NestedModelAdmin, NestedTabularInline
 
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
@@ -124,6 +125,7 @@ class TripHotelInline(NestedTabularInline):
     model = TripHotel
     extra = 0
     autocomplete_fields = ['hotel']
+    sortable_field_name = 'rank'
 
 
 class TripHotelGroupInline(NestedTabularInline):
@@ -132,6 +134,7 @@ class TripHotelGroupInline(NestedTabularInline):
     inlines = [
         TripHotelInline,
     ]
+    sortable_field_name = 'rank'
 
 
 class TripAdmin(NestedModelAdmin):

@@ -2281,6 +2281,8 @@ div.cs-select span {
 
 #crown-features .animate-box {
     float: right;
+    height: 250px;
+    overflow: hidden;
 }
 
 .form-control {

@@ -13,7 +13,7 @@
 
 {% block metadata %}
     {% get_current_language as CURRENT_LANGUAGE %}
-    <meta property="og:image" content="{% value_from_settings "SITE_URL" %}{% static post.thumbnail %}"/>
+    <meta property="og:image" content="{% image_url post.thumbnail %}"/>
     <meta name="keywords" content="crown,travel,agency"/>
     {% if 'ar' == CURRENT_LANGUAGE %}
         <meta name="description" content="{{ post.description_ar }}"/>
@@ -30,7 +30,7 @@
     <div class="crown-hero">
         <div class="crown-overlay"></div>
         <div class="crown-cover" data-stellar-background-ratio="0.5"
-             style="background-image: url({% static post.thumbnail %});">
+             style="background-image: url({% image_url post.thumbnail %});">
             <div class="desc">
                 <div class="container">
                     <div class="row">

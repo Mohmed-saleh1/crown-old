@@ -53,7 +53,8 @@ INSTALLED_APPS = [
     'django_social_share',
     'apps.hotel',
     'django_admin_listfilter_dropdown',
-    'nested_admin'
+    'nested_admin',
+    'storages'
 ]
 
 MIDDLEWARE = [
@@ -161,9 +162,6 @@ STATICFILES_FINDERS = (
 COMPRESS_ENABLED = True
 COMPRESS_OFFLINE = False
 
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
-MEDIA_URL = '/media/'
-
 CKEDITOR_UPLOAD_PATH = 'uploads/'
 CKEDITOR_BASEPATH = "/staticfiles/ckeditor/ckeditor/"
 CKEDITOR_ALLOW_NONIMAGE_FILES = False
@@ -216,3 +214,13 @@ else:
 
 SITE_URL = 'http://crown-tourism.com'
 SITE_NAME = 'crown-tourism.com'
+
+# AWS
+AWS_ACCESS_KEY_ID = env('AWS_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = env('AWS_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = env('AWS_STORAGE_BUCKET_NAME')
+DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+AWS_S3_REGION_NAME = 'us-east-1'
+
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+MEDIA_URL = '//s3.amazonaws.com/%s/media/' % AWS_STORAGE_BUCKET_NAME

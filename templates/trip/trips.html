@@ -7,7 +7,7 @@
     <div class="crown-hero crown-hero-trip">
         <div class="crown-overlay crown-overlay-trip"></div>
         <div class="crown-cover crown-cover-trip" data-stellar-background-ratio="0.5"
-             style="background-image: url({% static trips.0.thumbnail %});">
+             style="background-image: url({{ trips.0.thumbnail.url }});">
             <div class="desc">
                 <div class="container">
                     <div class="row">
@@ -46,7 +46,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static trip.thumbnail %}" alt="trip thumb"
+                                    <img class="img-responsive" src="{{ trip.thumbnail.url }}" alt="trip thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">
@@ -66,7 +66,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static trip.thumbnail %}" alt="trip thumb"
+                                    <img class="img-responsive" src="{{ trip.thumbnail.url }}" alt="trip thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">

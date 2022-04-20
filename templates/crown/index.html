@@ -85,7 +85,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                    <img class="img-responsive" src="{{ post.thumbnail.url }}" alt="post thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">
@@ -106,7 +106,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static post.thumbnail %}" alt="post thumb"
+                                    <img class="img-responsive" src="{{ post.thumbnail.url }}" alt="post thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">

@@ -12,7 +12,7 @@
     <div class="crown-hero">
         <div class="crown-overlay"></div>
         <div class="crown-cover" data-stellar-background-ratio="0.5"
-             style="background-image: url({% static country.thumbnail %});">
+             style="background-image: url({{ country.thumbnail.url }});">
             <div class="desc">
                 <div class="container">
                     <div class="row">
@@ -49,7 +49,7 @@
                                                 {% if trip.thumbnail %}
                                                     <img
                                                             class="img-responsive faded-image"
-                                                            src="{% static trip.thumbnail %}"
+                                                            src="{{ trip.thumbnail.url }}"
                                                             alt="trip thumb"
                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                                 {% endif %}
@@ -106,7 +106,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static city.thumbnail %}" alt="city thumb"
+                                    <img class="img-responsive" src="{{ city.thumbnail.url }}" alt="city thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">
@@ -126,7 +126,7 @@
                         <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
                             <div class="crown-blog animate-box">
                                 <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% static city.thumbnail %}" alt="city thumb"
+                                    <img class="img-responsive" src="{{ city.thumbnail.url }}" alt="city thumb"
                                          onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                 </div>
                                 <div class="blog-text blog-text-sub">

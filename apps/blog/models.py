@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import User
 from ckeditor_uploader.fields import RichTextUploadingField
 
+from apps.blog.utils_image import validate_image
+
 STATUS = (
     (0, "Draft"),
     (1, "Publish")
@@ -13,7 +15,7 @@ class Post(models.Model):
     title_ar = models.CharField(max_length=200)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False, validators=[validate_image])
 
     author_en = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blog_posts_en')
     author_ar = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blog_posts_ar')

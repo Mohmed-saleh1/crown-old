@@ -1,9 +1,9 @@
 from ckeditor_uploader.fields import RichTextUploadingField
-from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from sortedm2m.fields import SortedManyToManyField
 
 from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal
+from apps.trip.utils_image import validate_image
 
 STATUS_PUBLISH = (
     (0, "Draft"),
@@ -26,7 +26,8 @@ class Country(models.Model):
     name_ar = models.CharField(max_length=200)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False,
+                                  validators=[validate_image])
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
@@ -53,7 +54,8 @@ class City(models.Model):
     country = models.ForeignKey(Country, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=False, null=False,
+                                  validators=[validate_image])
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
@@ -100,7 +102,7 @@ class Place(models.Model):
     city = models.ForeignKey(City, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False, validators=[validate_image])
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
@@ -127,7 +129,7 @@ class Destination(models.Model):
     place = models.ForeignKey(Place, on_delete=models.CASCADE)
 
     slug = models.SlugField(max_length=200, unique=True)
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False, validators=[validate_image])
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
@@ -146,8 +148,10 @@ class Destination(models.Model):
 
     def __str__(self):
         return '%s|%s%s%s | %s%s' % (
-        self.place.city.name_en,self.place.city.country.name_en, "-" * (40 - len(self.place.city.name_en) - len(self.place.city.country.name_en)), self.title_en, self.title_ar,
-        " (optional | اختياري)" if self.optional else "")
+            self.place.city.name_en, self.place.city.country.name_en,
+            "-" * (40 - len(self.place.city.name_en) - len(self.place.city.country.name_en)), self.title_en,
+            self.title_ar,
+            " (optional | اختياري)" if self.optional else "")
 
 
 class TripType(models.Model):
@@ -214,8 +218,10 @@ class Included(models.Model):
 
     slug = models.SlugField(max_length=200, unique=True)
 
-    thumbnail_ar = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
-    thumbnail_en = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
+    thumbnail_ar = models.ImageField(upload_to='media/uploads/images', blank=True, null=False,
+                                     validators=[validate_image])
+    thumbnail_en = models.ImageField(upload_to='media/uploads/images', blank=True, null=False,
+                                     validators=[validate_image])
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
@@ -251,7 +257,7 @@ class Trip(models.Model):
 
     type = models.ForeignKey(TripType, on_delete=models.CASCADE)
 
-    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False)
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False, validators=[validate_image])
 
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)

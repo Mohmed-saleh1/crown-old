@@ -1,5 +1,6 @@
 import math
 
+from django.core.exceptions import ValidationError
 from django.http import HttpResponse
 from django.template import loader
 from wkhtmltopdf import render_to_temporary_file, wkhtmltopdf

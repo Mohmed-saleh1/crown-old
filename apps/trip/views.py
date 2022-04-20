@@ -51,7 +51,8 @@ class CountryDetails(generic.DetailView):
         context['cities'] = City.objects.filter(status=1, country=context.get('country')).order_by(sort_index).all()
 
         context['trips'] = Trip.objects.filter(status=1,
-                                               destinations__place__city__country=context.get('country')).order_by(
+                                               destinations__place__city__country=context.get('country'),
+                                               destinations__status=1).order_by(
             '-created_on').distinct().all()[:4]
         return context
 
@@ -65,7 +66,8 @@ class CityDetails(generic.DetailView):
         sort_index = 'name_ar' if self.request.LANGUAGE_CODE == 'ar' else 'name_en'
         context['places'] = Place.objects.filter(status=1, city=context.get('city')).order_by(sort_index).all()
         context['trips'] = Trip.objects.filter(status=1,
-                                               destinations__place__city=context.get('city')).order_by(
+                                               destinations__place__city=context.get('city'),
+                                               destinations__status=1).order_by(
             '-created_on').distinct().all()[:4]
         return context
 
@@ -77,6 +79,7 @@ class PlaceDetails(generic.DetailView):
     def get_context_data(self, **kwargs):
         context = super(PlaceDetails, self).get_context_data(**kwargs)
         context['trips'] = Trip.objects.filter(status=1,
-                                               destinations__place=context.get('place')).order_by(
+                                               destinations__place=context.get('place'),
+                                               destinations__status=1).order_by(
             '-created_on').distinct().all()[:4]
         return context

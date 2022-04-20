@@ -99,10 +99,10 @@
                                     {% for room_type in room_types %}
                                         <th>سعر الشخص بالغرفه&nbsp; {{ room_type.name_ar }}</th>
                                     {% endfor %}
-                                    <th style="width: 4%"> عدد الليالي</th>
+                                    <th style="width: 7%"> عدد الليالي</th>
                                     <th>تصنيف الغرف</th>
                                     <th>الوجبات</th>
-                                    <th style="width: 4%">فئة الفندق</th>
+                                    <th style="width: 10%">فئة الفندق</th>
                                     <th> المنطقة</th>
                                     <th>المدينة</th>
                                     <th style="width: 25%">اسم الفندق</th>
@@ -142,10 +142,10 @@
                                     <th style="width: 25%">Hotel Name</th>
                                     <th>City</th>
                                     <th>Area</th>
-                                    <th style="width: 6%">Hotel Category</th>
+                                    <th style="width: 10%">Hotel Category</th>
                                     <th>Meals</th>
                                     <th>Room Category</th>
-                                    <th style="width: 4%">Nights</th>
+                                    <th style="width: 7%">Nights</th>
                                     {% for room_type in room_types %}
                                         <th>{{ room_type.name_en }}&nbsp;P.P</th>
                                     {% endfor %}
@@ -201,7 +201,7 @@
                             <div class="row">
                                 {% for included in trip.included.all %}
                                     {% if included.thumbnail_ar %}
-                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2"
                                              style="float: right; margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{{ included.thumbnail_ar.url }}"
@@ -223,7 +223,7 @@
                             <div class="row">
                                 {% for included in trip.included.all %}
                                     {% if included.thumbnail_en %}
-                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2"
                                              style="margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{{ included.thumbnail_en.url }}"
@@ -253,7 +253,7 @@
                             <div class="row">
                                 {% for included in trip.not_included.all %}
                                     {% if included.thumbnail_ar %}
-                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2"
                                              style="float: right; margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timelin included-image"
                                                  src="{{ included.thumbnail_ar.url }}"
@@ -275,7 +275,7 @@
                             <div class="row">
                                 {% for included in trip.not_included.all %}
                                     {% if included.thumbnail_en %}
-                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2"
                                              style="margin-top: 5px; padding: unset">
                                             <img class="img-responsive destination-image-timeline included-image"
                                                  src="{{ included.thumbnail_en.url }}"

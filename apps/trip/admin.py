@@ -131,7 +131,7 @@ class TripHotelInline(NestedTabularInline):
     model = TripHotel
     extra = 0
     autocomplete_fields = ['hotel']
-    sortable_field_name = 'rank'
+    readonly_fields = ['ordering']
 
 
 class TripHotelGroupInline(NestedTabularInline):
@@ -140,7 +140,7 @@ class TripHotelGroupInline(NestedTabularInline):
     inlines = [
         TripHotelInline,
     ]
-    sortable_field_name = 'rank'
+    readonly_fields = ['ordering']
 
 
 class TripAdmin(NestedModelAdmin):

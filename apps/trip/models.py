@@ -1,3 +1,5 @@
+import math
+
 from ckeditor_uploader.fields import RichTextUploadingField
 from django.db import models
 from sortedm2m.fields import SortedManyToManyField
@@ -184,16 +186,30 @@ class TripHotel(models.Model):
 
     nights = models.ManyToManyField(Night, blank=True, )
 
-    rank = models.IntegerField(default=0)
+    ordering = models.IntegerField(default=0)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['rank']
+        ordering = ['ordering', 'hotel__name_en']
 
     def __str__(self):
         return self.hotel.__str__()
+
+    def save(self, *args, **kwargs):
+        total_rooms_cost = 0
+        count = 0
+        for room in self.hotel.room_set.all():
+            price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
+            total_rooms_cost = total_rooms_cost + price_per_person
+            count = count + 1
+
+        if count > 0:
+            total_rooms_cost = math.ceil(total_rooms_cost / count)
+
+        self.ordering = total_rooms_cost
+        super(TripHotel, self).save(*args, **kwargs)
 
 
 class TripHotelGroup(models.Model):
@@ -203,13 +219,28 @@ class TripHotelGroup(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
-    rank = models.IntegerField(default=0)
+    ordering = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['rank']
+        ordering = ['ordering', 'id']
 
     def __str__(self):
         return "Group {}".format(self.id)
+
+    def save(self, *args, **kwargs):
+        group_order = 0
+        count = 0
+        for hotel in self.hotel_group.all():
+            hotel.save()
+            group_order = group_order + hotel.ordering
+            count = count + 1
+
+        if count > 0:
+            group_order = math.ceil(group_order/count)
+
+        self.ordering = group_order
+        super(TripHotelGroup, self).save(*args, **kwargs)
+
 
 
 class Included(models.Model):
@@ -286,3 +317,11 @@ class Trip(models.Model):
 
     def __str__(self):
         return '%s | %s' % (self.title_en, self.title_ar)
+
+
+    def save(self, *args, **kwargs):
+        super(Trip, self).save(*args, **kwargs)
+
+        for group in TripHotelGroup.objects.filter(trip=self).all():
+            group.save()
+

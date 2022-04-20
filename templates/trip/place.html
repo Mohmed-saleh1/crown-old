@@ -12,7 +12,7 @@
     <div class="crown-hero">
         <div class="crown-overlay"></div>
         <div class="crown-cover" data-stellar-background-ratio="0.5"
-             style="background-image: url({{ place.thumbnail.url }});">
+             style="background-image: url({% image_url place.thumbnail %});">
             <div class="desc">
                 <div class="container">
                     <div class="row">
@@ -49,7 +49,7 @@
                                                 {% if trip.thumbnail %}
                                                     <img
                                                             class="img-responsive faded-image"
-                                                            src="{{ trip.thumbnail.url }}"
+                                                            src="{% image_url trip.thumbnail %}"
                                                             alt="trip thumb"
                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
                                                 {% endif %}

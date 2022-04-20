@@ -98,7 +98,7 @@
                                             <div>
                                                 {% if  destination.thumbnail %}
                                                     <img class="img-responsive destination-image-timeline"
-                                                         src="{{ destination.thumbnail.url }}"
+                                                         src="{% image_url destination.thumbnail %}"
                                                          alt="destination thumb"
                                                          onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
                                                 {% else %}

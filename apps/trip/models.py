@@ -207,7 +207,7 @@ class TripHotel(models.Model):
     def compute_ordering(self):
         total_rooms_cost = 0
         count = 0
-        for room in self.hotel.room_set.all():
+        for room in self.hotel.room_set.filter(type__in=self.types.all(), category__in=self.categories.all()).all():
             price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
             total_rooms_cost = total_rooms_cost + price_per_person
             count = count + 1
@@ -338,3 +338,10 @@ class Trip(models.Model):
 @receiver(models.signals.post_save, sender=TripHotel)
 def compute_ordering_hotel(sender, instance, created, **kwargs):
     instance.group.trip.compute_ordering()
+
+
+@receiver(models.signals.post_save, sender=Hotel)
+def compute_ordering_hotel(sender, instance, created, **kwargs):
+    hotels = TripHotel.objects.filter(hotel=instance).all()
+    for hotel in hotels:
+        hotel.save()

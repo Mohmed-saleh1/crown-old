@@ -1,25 +1,19 @@
 {% extends 'admin/change_form.html' %}
+{% load compress %}
 
 {% load static %}
 
 {% load i18n %}
 {% load clever_selects_extras %}
 
-{% block branding %}
-    <h1 id="site-name">{% trans 'Crown' %}</h1>
-    <input id="selected_area" type="hidden" value="{{ adminform.form.instance.area.id }}">
+{% block submit_buttons_bottom %}
+    {{ block.super }}
+    <<input id="selected_area" type="hidden" value="{{ adminform.form.instance.area.id }}">
     <input id="selected_city" type="hidden" value="{{ adminform.form.instance.area.city.id }}">
 {% endblock %}
 
-{% block submit_buttons_bottom %}
-    {{ block.super }}
-    <div class="submit-row">
-        <input type="submit" value="تنزيل" name="_download_ar" style="min-width: 150px;">
-        <input type="submit" value="Download" name="_download_en" style="min-width: 150px;">
-    </div>
-{% endblock %}
-
 {% block footer %}
+    {% compress js %}
     <script type="text/javascript">
         function loadChildChoicesWithDefault(parentField, child, value) {
             var valueField = child;
@@ -163,4 +157,5 @@
             });
         });
     </script>
+    {% endcompress %}
 {% endblock %}

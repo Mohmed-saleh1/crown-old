@@ -17,3 +17,4 @@ django-admin-list-filter-dropdown
 django-nested-admin
 django-storages
 boto3
+django-clever-selects

@@ -2,6 +2,7 @@ import math
 
 from ckeditor_uploader.fields import RichTextUploadingField
 from django.db import models
+from django.dispatch import receiver
 from sortedm2m.fields import SortedManyToManyField
 
 from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal
@@ -198,18 +199,10 @@ class TripHotel(models.Model):
         return self.hotel.__str__()
 
     def save(self, *args, **kwargs):
-        total_rooms_cost = 0
-        count = 0
-        for room in self.hotel.room_set.all():
-            price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
-            total_rooms_cost = total_rooms_cost + price_per_person
-            count = count + 1
-
-        if count > 0:
-            total_rooms_cost = math.ceil(total_rooms_cost / count)
-
-        self.ordering = total_rooms_cost
-        super(TripHotel, self).save(*args, **kwargs)
+        try:
+            super(TripHotel, self).save(*args, **kwargs)
+        except:
+            pass
 
 
 class TripHotelGroup(models.Model):
@@ -228,19 +221,10 @@ class TripHotelGroup(models.Model):
         return "Group {}".format(self.id)
 
     def save(self, *args, **kwargs):
-        group_order = 0
-        count = 0
-        for hotel in self.hotel_group.all():
-            hotel.save()
-            group_order = group_order + hotel.ordering
-            count = count + 1
-
-        if count > 0:
-            group_order = math.ceil(group_order/count)
-
-        self.ordering = group_order
-        super(TripHotelGroup, self).save(*args, **kwargs)
-
+        try:
+            super(TripHotelGroup, self).save(*args, **kwargs)
+        except:
+            pass
 
 
 class Included(models.Model):
@@ -319,9 +303,28 @@ class Trip(models.Model):
         return '%s | %s' % (self.title_en, self.title_ar)
 
 
-    def save(self, *args, **kwargs):
-        super(Trip, self).save(*args, **kwargs)
+@receiver(models.signals.post_save, sender=TripHotel)
+def compute_ordering(sender, instance, created, **kwargs):
+    total_rooms_cost = 0
+    count = 0
+    for room in instance.hotel.room_set.all():
+        price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
+        total_rooms_cost = total_rooms_cost + price_per_person
+        count = count + 1
 
-        for group in TripHotelGroup.objects.filter(trip=self).all():
-            group.save()
+    if count > 0:
+        total_rooms_cost = math.ceil(total_rooms_cost / count)
 
+    TripHotel.objects.filter(id=instance.id).update(ordering=total_rooms_cost)
+
+    group_order = 0
+    count = 0
+    for hotel in instance.group.hotel_group.all():
+        group_order = group_order + hotel.ordering
+        count = count + 1
+
+    if count > 0:
+        group_order = math.ceil(group_order / count)
+
+    instance.group.ordering = group_order
+    TripHotelGroup.objects.filter(id=instance.group.id).update(ordering=group_order)

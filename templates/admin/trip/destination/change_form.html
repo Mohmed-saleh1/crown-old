@@ -1,5 +1,5 @@
 {% extends 'admin/change_form.html' %}
-
+{% load compress %}
 {% load static %}
 
 {% load i18n %}
@@ -20,6 +20,7 @@
 {% endblock %}
 
 {% block footer %}
+    {% compress js %}
     <script type="text/javascript">
         function loadChildChoicesWithDefault(parentField, child, value) {
             var valueField = child;
@@ -163,4 +164,5 @@
             });
         });
     </script>
+    {% endcompress %}
 {% endblock %}

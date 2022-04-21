@@ -200,7 +200,7 @@ class TripHotel(models.Model):
     def save(self, *args, **kwargs):
         total_rooms_cost = 0
         count = 0
-        for room in self.hotel.room_set.filter(category__in=self.categories.all(), type__in=self.types.all()):
+        for room in self.hotel.room_set.all():
             price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
             total_rooms_cost = total_rooms_cost + price_per_person
             count = count + 1

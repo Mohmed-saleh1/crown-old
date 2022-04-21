@@ -204,6 +204,20 @@ class TripHotel(models.Model):
         except:
             pass
 
+    def compute_ordering(self):
+        total_rooms_cost = 0
+        count = 0
+        for room in self.hotel.room_set.all():
+            price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
+            total_rooms_cost = total_rooms_cost + price_per_person
+            count = count + 1
+
+        if count > 0:
+            total_rooms_cost = math.ceil(total_rooms_cost / count)
+
+        TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
+        return total_rooms_cost
+
 
 class TripHotelGroup(models.Model):
     trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_group')
@@ -225,6 +239,20 @@ class TripHotelGroup(models.Model):
             super(TripHotelGroup, self).save(*args, **kwargs)
         except:
             pass
+
+    def compute_ordering(self):
+        group_order = 0
+        count = 0
+        for hotel in self.hotel_group.all():
+            group_order = group_order + hotel.compute_ordering()
+            count = count + 1
+
+        if count > 0:
+            group_order = math.ceil(group_order / count)
+
+        self.ordering = group_order
+        TripHotelGroup.objects.filter(id=self.id).update(ordering=group_order)
+        return group_order
 
 
 class Included(models.Model):
@@ -302,29 +330,11 @@ class Trip(models.Model):
     def __str__(self):
         return '%s | %s' % (self.title_en, self.title_ar)
 
+    def compute_ordering(self):
+        for group in self.trip_group.all():
+            group.compute_ordering()
+
 
 @receiver(models.signals.post_save, sender=TripHotel)
-def compute_ordering(sender, instance, created, **kwargs):
-    total_rooms_cost = 0
-    count = 0
-    for room in instance.hotel.room_set.all():
-        price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
-        total_rooms_cost = total_rooms_cost + price_per_person
-        count = count + 1
-
-    if count > 0:
-        total_rooms_cost = math.ceil(total_rooms_cost / count)
-
-    TripHotel.objects.filter(id=instance.id).update(ordering=total_rooms_cost)
-
-    group_order = 0
-    count = 0
-    for hotel in instance.group.hotel_group.all():
-        group_order = group_order + hotel.ordering
-        count = count + 1
-
-    if count > 0:
-        group_order = math.ceil(group_order / count)
-
-    instance.group.ordering = group_order
-    TripHotelGroup.objects.filter(id=instance.group.id).update(ordering=group_order)
+def compute_ordering_hotel(sender, instance, created, **kwargs):
+    instance.group.trip.compute_ordering()

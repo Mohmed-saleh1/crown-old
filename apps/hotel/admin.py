@@ -1,11 +1,14 @@
+from clever_selects.form_fields import ChainedModelChoiceField
 from django import forms
 from django.contrib import admin
 from django.contrib.admin import display
 from django.core.exceptions import ValidationError
+from django.forms import ModelChoiceField
+from django.urls import reverse_lazy
 from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
 from apps.hotel.models import Room, RoomType, Hotel, RoomCategory, Night, Meal, HotelRate
-from apps.trip.models import City, Area
+from apps.trip.models import City, Area, Country
 
 
 class RoomTypeAdmin(admin.ModelAdmin):
@@ -112,7 +115,27 @@ class HotelRateAdmin(admin.ModelAdmin):
 admin.site.register(HotelRate, HotelRateAdmin)
 
 
+class HotelForm(forms.ModelForm):
+    country = ModelChoiceField(queryset=Country.objects.all())
+    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
+    area = ChainedModelChoiceField(model=Area, parent_field='city', ajax_url=reverse_lazy('ajax_chained_view'))
+
+    def __init__(self, *args, **kwargs):
+        instance = kwargs.get('instance', None)
+        if instance and instance.area and instance.area.city and instance.area.city.country:
+            kwargs.update({
+                "initial": {'area': instance.area.id, 'city': instance.area.city.id,
+                            'country': instance.area.city.country.id}
+            })
+        super(HotelForm, self).__init__(*args, **kwargs)
+
+    class Meta:
+        model = Hotel
+        exclude = []
+
+
 class HotelAdmin(admin.ModelAdmin):
+    form = HotelForm
     list_display = ('name_en', 'name_ar', 'slug', 'get_country', 'get_city', 'rate')
     list_filter = (('rate', RelatedDropdownFilter), ('area__city__country', RelatedDropdownFilter), CityListFilter)
     search_fields = ['slug', 'name_en', 'name_ar']
@@ -126,6 +149,21 @@ class HotelAdmin(admin.ModelAdmin):
     @display(ordering='city', description='city')
     def get_city(self, hotel):
         return hotel.area.city
+
+    def get_fields(self, request, obj=None, **kwargs):
+        fields = super().get_fields(request, obj)
+        fields.remove('city')
+        fields.insert(fields.index('area'), 'city')
+
+        fields.remove('country')
+        fields.insert(fields.index('city'), 'country')
+
+        return fields
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+        )
 
 
 admin.site.register(Hotel, HotelAdmin)

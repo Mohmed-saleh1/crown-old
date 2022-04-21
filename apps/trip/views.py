@@ -1,6 +1,7 @@
+from clever_selects.views import ChainedSelectChoicesView
 from django.views import generic
 
-from apps.trip.models import Trip, TripType, Country, City, Place
+from apps.trip.models import Trip, TripType, Country, City, Place, Area
 from apps.trip.utils import get_trip_table
 
 
@@ -83,3 +84,19 @@ class PlaceDetails(generic.DetailView):
                                                destinations__status=1).order_by(
             '-created_on').distinct().all()[:4]
         return context
+
+
+class AjaxChainedView(ChainedSelectChoicesView):
+    def get_child_set(self):
+        parent_values = []
+        if self.parent_value:
+            parent_values = self.parent_value.split(",")
+
+        if self.field == 'city' or self.field == 'cities':
+            return City.objects.filter(country_id__in=parent_values)
+        elif self.field == 'place':
+            return Place.objects.filter(city_id__in=parent_values)
+        elif self.field == 'area':
+            return Area.objects.filter(city_id__in=parent_values)
+        else:
+            pass

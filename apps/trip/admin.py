@@ -1,9 +1,11 @@
+from clever_selects.form_fields import ChainedModelChoiceField, ChainedModelMultipleChoiceField
 from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
+from django.forms import ModelChoiceField, ModelMultipleChoiceField
 from django.http import HttpResponseRedirect
-from nested_admin.forms import SortableHiddenMixin
-from nested_admin.nested import NestedStackedInline, NestedModelAdmin, NestedTabularInline
+from django.urls import reverse_lazy
+from nested_admin.nested import NestedModelAdmin, NestedTabularInline
 
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
     TripNotIncluded, Included, TripType, TripHotelGroup, Area
@@ -42,23 +44,88 @@ class AreaAdmin(admin.ModelAdmin):
 admin.site.register(Area, AreaAdmin)
 
 
+class PlaceForm(forms.ModelForm):
+    country = ModelChoiceField(queryset=Country.objects.all())
+    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
+
+    def __init__(self, *args, **kwargs):
+        instance = kwargs.get('instance', None)
+        if instance and instance.city and instance.city.country:
+            kwargs.update({
+                "initial": {'country': instance.city.country.id, 'city': instance.city.id}
+            })
+        super(PlaceForm, self).__init__(*args, **kwargs)
+
+    class Meta:
+        model = Place
+        exclude = []
+
+
 class PlaceAdmin(admin.ModelAdmin):
+    form = PlaceForm
     list_display = ('slug', 'name_en', 'name_ar', 'created_on')
     list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
     autocomplete_fields = ['city']
 
+    def get_fields(self, request, obj=None, **kwargs):
+        fields = super().get_fields(request, obj)
+        fields.remove('country')
+        fields.insert(fields.index('city'), 'country')
+
+        return fields
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+        )
+
 
 admin.site.register(Place, PlaceAdmin)
 
 
+class DestinationForm(forms.ModelForm):
+    country = ModelChoiceField(queryset=Country.objects.all())
+    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
+    place = ChainedModelChoiceField(model=Place, parent_field='city', ajax_url=reverse_lazy('ajax_chained_view'))
+
+    def __init__(self, *args, **kwargs):
+        instance = kwargs.get('instance', None)
+        if instance and instance.place and instance.place.city and instance.place.city.country:
+            kwargs.update({
+                "initial": {'place': instance.place.id, 'city': instance.place.city.id,
+                            'country': instance.place.city.country.id}
+            })
+        super(DestinationForm, self).__init__(*args, **kwargs)
+
+    class Meta:
+        model = Destination
+        exclude = []
+
+
 class DestinationAdmin(admin.ModelAdmin):
+    form = DestinationForm
     list_display = ('slug', 'title_en', 'title_ar', 'created_on')
     list_filter = ()
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
     autocomplete_fields = ['place']
+
+    def get_fields(self, request, obj=None, **kwargs):
+        fields = super().get_fields(request, obj)
+        fields.remove('city')
+        fields.insert(fields.index('place'), 'city')
+
+        fields.remove('country')
+        fields.insert(fields.index('city'), 'country')
+
+        return fields
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+        )
 
 
 admin.site.register(Destination, DestinationAdmin)
@@ -133,13 +200,13 @@ class TripHotelInline(NestedTabularInline):
     autocomplete_fields = ['hotel']
     readonly_fields = ['ordering']
 
-
 class TripHotelGroupInline(NestedTabularInline):
     model = TripHotelGroup
     extra = 0
     inlines = [
         TripHotelInline,
     ]
+    list_filter = ("hotel__area__city",)
     readonly_fields = ['ordering']
 
 
@@ -162,7 +229,7 @@ class TripAdmin(NestedModelAdmin):
 
                 days_count = len(trip.destinations.all())
                 days = list()
-                for i in range(days_count+1):
+                for i in range(days_count + 1):
                     days.append("Day {}".format(i))
 
                 if trip:
@@ -186,7 +253,7 @@ class TripAdmin(NestedModelAdmin):
 
                 days_count = len(trip.destinations.all())
                 days = list()
-                for i in range(days_count+1):
+                for i in range(days_count + 1):
                     days.append("اليوم {}".format(i))
 
                 if trip:

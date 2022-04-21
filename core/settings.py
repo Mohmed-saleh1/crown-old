@@ -54,7 +54,8 @@ INSTALLED_APPS = [
     'apps.hotel',
     'django_admin_listfilter_dropdown',
     'nested_admin',
-    'storages'
+    'storages',
+    'clever_selects'
 ]
 
 MIDDLEWARE = [

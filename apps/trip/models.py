@@ -2,6 +2,7 @@ import math
 
 from ckeditor_uploader.fields import RichTextUploadingField
 from django.db import models
+from django.dispatch import receiver
 from sortedm2m.fields import SortedManyToManyField
 
 from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal
@@ -198,6 +199,12 @@ class TripHotel(models.Model):
         return self.hotel.__str__()
 
     def save(self, *args, **kwargs):
+        try:
+            super(TripHotel, self).save(*args, **kwargs)
+        except:
+            pass
+
+    def compute_ordering(self):
         total_rooms_cost = 0
         count = 0
         for room in self.hotel.room_set.all():
@@ -208,8 +215,8 @@ class TripHotel(models.Model):
         if count > 0:
             total_rooms_cost = math.ceil(total_rooms_cost / count)
 
-        self.ordering = total_rooms_cost
-        super(TripHotel, self).save(*args, **kwargs)
+        TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
+        return total_rooms_cost
 
 
 class TripHotelGroup(models.Model):
@@ -228,19 +235,24 @@ class TripHotelGroup(models.Model):
         return "Group {}".format(self.id)
 
     def save(self, *args, **kwargs):
+        try:
+            super(TripHotelGroup, self).save(*args, **kwargs)
+        except:
+            pass
+
+    def compute_ordering(self):
         group_order = 0
         count = 0
         for hotel in self.hotel_group.all():
-            hotel.save()
-            group_order = group_order + hotel.ordering
+            group_order = group_order + hotel.compute_ordering()
             count = count + 1
 
         if count > 0:
-            group_order = math.ceil(group_order/count)
+            group_order = math.ceil(group_order / count)
 
         self.ordering = group_order
-        super(TripHotelGroup, self).save(*args, **kwargs)
-
+        TripHotelGroup.objects.filter(id=self.id).update(ordering=group_order)
+        return group_order
 
 
 class Included(models.Model):
@@ -318,10 +330,11 @@ class Trip(models.Model):
     def __str__(self):
         return '%s | %s' % (self.title_en, self.title_ar)
 
+    def compute_ordering(self):
+        for group in self.trip_group.all():
+            group.compute_ordering()
 
-    def save(self, *args, **kwargs):
-        super(Trip, self).save(*args, **kwargs)
 
-        for group in TripHotelGroup.objects.filter(trip=self).all():
-            group.save()
-
+@receiver(models.signals.post_save, sender=TripHotel)
+def compute_ordering_hotel(sender, instance, created, **kwargs):
+    instance.group.trip.compute_ordering()

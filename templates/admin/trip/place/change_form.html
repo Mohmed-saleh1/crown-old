@@ -5,17 +5,9 @@
 {% load i18n %}
 {% load clever_selects_extras %}
 
-{% block branding %}
-    <h1 id="site-name">{% trans 'Crown' %}</h1>
-    <input id="selected_city" type="hidden" value="{{ adminform.form.instance.city.id }}">
-{% endblock %}
-
 {% block submit_buttons_bottom %}
     {{ block.super }}
-    <div class="submit-row">
-        <input type="submit" value="تنزيل" name="_download_ar" style="min-width: 150px;">
-        <input type="submit" value="Download" name="_download_en" style="min-width: 150px;">
-    </div>
+    <input id="selected_city" type="hidden" value="{{ adminform.form.instance.city.id }}">
 {% endblock %}
 
 {% block footer %}

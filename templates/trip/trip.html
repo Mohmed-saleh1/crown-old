@@ -2,7 +2,7 @@
 
 {% load static %}
 {% load i18n %}
-
+{% load social_share %}
 {% load tags %}
 
 {% block metadata %}
@@ -391,6 +391,21 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="post-story-tags clearfix">
+                                        <div class="share_post clearfix">
+                                            <div class="txt1">Share Post:</div>
+                                            <div class="social4_wrapper">
+                                                <ul class="social4 clearfix">
+                                                    <li>{% post_to_facebook object_or_url " " "fa fa-facebook" %}</li>
+                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                        <li>{% post_to_twitter post.title_ar object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% else %}
+                                                        <li>{% post_to_twitter post.title_en object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% endif %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
                     </div>
                 </div>
             </div>

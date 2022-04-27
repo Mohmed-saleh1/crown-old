@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('blog', '0004_alter_post_content_ar_alter_post_content_en'),
     ]
@@ -14,6 +13,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='post',
             name='thumbnail',
-            field=models.ImageField(upload_to='media/uploads/images', validators=[apps.blog.utils_image.validate_image]),
+            field=models.ImageField(upload_to='media/uploads/images',
+                                    validators=[apps.blog.utils_image.validate_image]),
         ),
     ]

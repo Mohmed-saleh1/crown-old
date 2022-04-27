@@ -7,12 +7,14 @@ from django.shortcuts import render
 from apps.blog.models import Post
 from apps.crown.models import SubscribedUser
 from apps.crown.utils import FacebookUtils, EmailUtils
+from apps.trip.models import Trip
 
 
 def homepage(request):
-    facebook_ratings = FacebookUtils.get_facebook_ratings()
     post_list = Post.objects.filter(status=1).order_by('-created_on').all()[:3]
-    return render(request, 'crown/index.html', context={'facebook_ratings': facebook_ratings, 'post_list': post_list})
+    latest_trips = Trip.objects.filter(status=1).order_by('-created_on').all()[:4]
+    return render(request, 'crown/index.html',
+                  context={'post_list': post_list, 'latest_trips': latest_trips})
 
 
 def contactus(request):

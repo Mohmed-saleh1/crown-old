@@ -5,9 +5,9 @@ import DjangoFormset from './jquery.djangoformset';
 
 DJNesting.DjangoFormset = DjangoFormset;
 
-$(document).ready(function() {
+$(document).ready(function () {
     // Remove the border on any empty fieldsets
-    $('fieldset.grp-module, fieldset.module').filter(function(i, element) {
+    $('fieldset.grp-module, fieldset.module').filter(function (i, element) {
         return element.childNodes.length == 0;
     }).css('border-width', '0');
 
@@ -19,7 +19,7 @@ $(document).ready(function() {
         var $items = $inline.find('> .djn-items, > .tabular > .module > .djn-items');
         var $rows = $items.children('.djn-tbody');
         $rows.removeClass('row1 row2');
-        $rows.each(function(i, row) {
+        $rows.each(function (i, row) {
             var n = 1 + (i % 2);
             $(row).addClass('row' + n);
         });
@@ -27,12 +27,12 @@ $(document).ready(function() {
 
     // Register the nested formset on top level djnesting-stacked elements.
     // It will handle recursing down the nested inlines.
-    $('.djn-group-root').each(function(i, rootGroup) {
+    $('.djn-group-root').each(function (i, rootGroup) {
         $(rootGroup).djangoFormset();
     });
 
-    $('form').on('submit.djnesting', function(e) {
-        $('.djn-group').each(function() {
+    $('form').on('submit.djnesting', function (e) {
+        $('.djn-group').each(function () {
             DJNesting.updatePositions($(this).djangoFormsetPrefix());
             $(document).trigger('djnesting:mutate', [$(this).djangoFormset().$inline]);
         });

@@ -1,149 +1,149 @@
 {% extends "main_layout.html" %}
 
-{% load tags %}
 {% load static %}
 {% load i18n %}
+{% load social_share %}
+{% load tags %}
 
-{% block extracss %}
-    <link rel="stylesheet" href="{% static 'css/carousel.css' %}">
+{% get_current_language as CURRENT_LANGUAGE %}
+{% block metadata %}
+    <meta name="description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ city.description_ar }}{% else %}{{ city.description_en }}{% endif %}"/>
+    <meta name="keywords" content="crown,travel,agency,blog"/>
+
+    <meta property="og:title"
+          content="{% if CURRENT_LANGUAGE == 'ar' %}{{ city.name_ar }}{% else %}{{ city.name_en }}{% endif %}"/>
+    <meta property="og:image" content="{% image_url city.thumbnail %}"/>
+    <meta property="og:description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ city.description_ar }}{% else %}{{ city.description_en }}{% endif %}"/>
 {% endblock %}
 
 {% block content %}
-    <div class="crown-hero">
-        <div class="crown-overlay"></div>
-        <div class="crown-cover" data-stellar-background-ratio="0.5"
-             style="background-image: url({% image_url city.thumbnail %});">
-            <div class="desc">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-5 col-md-5"></div>
-                        <div class="desc2 animate-box">
-                            <div class="col-sm-12 col-md-12">
-                                {% get_current_language as CURRENT_LANGUAGE %}
-                                {% if 'ar' == CURRENT_LANGUAGE %}
-                                    <h2>{{ city.name_ar }}</h2>
-                                    <h3>{{ city.description_ar }}</h3>
-                                {% else %}
-                                    <h2>{{ city.name_en }}</h2>
-                                    <h3>{{ city.description_en }}</h3>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="not-front page-blog page-country">
+        <div class="page_banner">
+            <div class="parallax">
+                <div class="overlay"></div>
+                <img class="img-responsive"
+                     src="{% image_url city.thumbnail %}"
+                     alt="trip thumb"
+                     onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
             </div>
         </div>
-    </div>
-    <div id="crown-blog-section" class="crown-section-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-centered">
-                    <div id="carousel" class="carousel slide" data-ride="carousel" data-type="multi"
-                         data-interval="0">
-                        <div class="carousel-inner">
-                            {% for trip in trips %}
-                                <div class="item {{ trips|activate_first_item:forloop.counter }}">
-                                    <div class="carousel-col">
-                                        <div class="block">
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
-                                                {% if trip.thumbnail %}
-                                                    <img
-                                                            class="img-responsive faded-image"
-                                                            src="{{% image_url trip.thumbnail %}"
-                                                            alt="trip thumb"
-                                                            onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                                {% endif %}
-                                                {% if 'ar' == CURRENT_LANGUAGE %}
-                                                    <div class="centered image-overlay-text">{{ trip.title_ar | linebreaks }}</div>
-                                                {% else %}
-                                                    <div class="centered image-overlay-text">{{ trip.title_en | linebreaks }}</div>
-                                                {% endif %}
-                                            </a>
+        <div id="content">
+            <div class="container">
+                <br>
+                <div class="row">
+                    <div class="col-sm-9">
+                        <div class="blog_content">
+                            <div class="post post-short">
+                                <div class="post-header">
+                                    <div class="post-slide">
+                                        <div id="sl1">
+                                            <a class="sl1_prev" href="#"></a>
+                                            <a class="sl1_next" href="#"></a>
+                                            <div class="sl1_pagination"></div>
+                                            <div class="carousel-box">
+                                                <div class="inner">
+                                                    <div class="carousel main">
+                                                        <ul id="parallax1">
+                                                            {% for trip in trips %}
+                                                                <li class="parallax">
+                                                                    <div class="overlay">
+                                                                        <div class="txt1"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                            {{ trip.title_ar }}{% else %}
+                                                                            {{ trip.title_en }}{% endif %}</span></div>
+                                                                        <div class="txt2"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                            {{ trip.description_ar }}{% else %}
+                                                                            {{ trip.description_en }}{% endif %}</span>
+                                                                        </div>
+                                                                        <div class="txt3"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                            {{ trip.price_ar }}{% else %}
+                                                                            {{ trip.price_en }}{% endif %}</span></div>
+                                                                    </div>
+                                                                    <div class="sl1">
+                                                                        <div class="sl1_inner">
+                                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
+                                                                                <img src="{% image_url trip.thumbnail %}"
+                                                                                     alt=""
+                                                                                     class="img-responsive">
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            {% endfor %}
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            {% endfor %}
-                        </div>
+                                <div class="post-story">
+                                    <h2>
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            {{ city.name_ar }}
+                                        {% else %}
+                                            {{ city.name_en }}
+                                        {% endif %}
+                                    </h2>
 
-                        <!-- Controls -->
-                        <div class="left carousel-control">
-                            <a href="#carousel" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
-                                <span class="sr-only">Previous</span>
-                            </a>
-                        </div>
-                        <div class="right carousel-control">
-                            <a href="#carousel" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
-                                <span class="sr-only">Next</span>
-                            </a>
+                                    <div class="post-story-info">
+                                        <p>
+                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                {{ city.description_ar }}
+                                            {% else %}
+                                                {{ city.description_en }}
+                                            {% endif %}
+                                        </p>
+                                    </div>
+
+                                    <div class="post-story-body clearfix">
+                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                        {% if 'ar' == CURRENT_LANGUAGE %}
+                                            <div class="prod-title">
+                                                {{ city.article_ar | safe }}
+                                            </div>
+                                        {% else %}
+                                            <div class="prod-title">
+                                                {{ city.article_en | safe }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="post-story-tags clearfix">
+                                        <div class="share_post clearfix">
+                                            <div class="txt1">Share Post:</div>
+                                            <div class="social4_wrapper">
+                                                <ul class="social4 clearfix">
+                                                    <li>{% post_to_facebook object_or_url " " "fa fa-facebook" %}</li>
+                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                        <li>{% post_to_twitter post.title_ar object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% else %}
+                                                        <li>{% post_to_twitter post.title_en object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% endif %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-
+                    <div class="col-sm-3">
+                        <div class="blog_sidebar">
+                            <h5>{% translate 'Places' %}</h5>
+                            <ul class="ul4">
+                                {% for place in places %}
+                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">
+                                        {% if CURRENT_LANGUAGE == 'ar' %}{{ place.name_ar }}{% else %}
+                                            {{ place.name_en }}{% endif %}
+                                    </a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <br>
-        <br>
-        <div class="container">
-            <div class="row row-bottom-padded-md">
-                {% get_current_language as CURRENT_LANGUAGE %}
-                {% if 'ar' == CURRENT_LANGUAGE %}
-                    <div class="prod-title">
-                        {{ city.article_ar | safe }}
-                    </div>
-                {% else %}
-                    <div class="prod-title">
-                        {{ city.article_en | safe }}
-                    </div>
-                {% endif %}
-            </div>
-            <div class="row row-bottom-padded-md">
-                {% for place in places %}
-                    <div class="clearfix visible-sm-block"></div>
-                    {% get_current_language as CURRENT_LANGUAGE %}
-                    {% if 'ar' == CURRENT_LANGUAGE %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url place.thumbnail %}" alt="place thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">{{ place.name_ar }}</a>
-                                        </h3>
-                                        <p>{{ place.description_ar }}</p>
-                                        <p>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">{% trans "Learn more" %}</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url place.thumbnail %}" alt="place thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">{{ place.name_en }}</a>
-                                        </h3>
-                                        <p>{{ place.description_en }}</p>
-                                        <p>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">{% trans "Learn more" %}</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
-                {% endfor %}
+
+
             </div>
         </div>
     </div>

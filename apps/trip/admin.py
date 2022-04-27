@@ -9,7 +9,7 @@ from nested_admin.nested import NestedModelAdmin, NestedTabularInline
 
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
     TripNotIncluded, Included, TripType, TripHotelGroup, Area
-from apps.trip.utils import html_to_pdf, get_trip_table
+from apps.trip.utils import html_to_pdf
 
 
 class CountryAdmin(admin.ModelAdmin):
@@ -200,6 +200,7 @@ class TripHotelInline(NestedTabularInline):
     autocomplete_fields = ['hotel']
     readonly_fields = ['ordering']
 
+
 class TripHotelGroupInline(NestedTabularInline):
     model = TripHotelGroup
     extra = 0
@@ -273,7 +274,7 @@ class TripAdmin(NestedModelAdmin):
         return super().response_change(request, obj)
 
     def get_hotels_list(self, trip):
-        return get_trip_table(trip)
+        return trip.get_trip_table()
 
 
 admin.site.register(Trip, TripAdmin)

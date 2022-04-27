@@ -1,0 +1,43 @@
+#popular .popular {
+    text-align: left;
+}
+
+.left_side {
+    float: left !important;
+}
+
+.right_side {
+    float: right !important;
+}
+
+.parallax {
+    text-align: left;
+}
+
+.happy1 {
+    text-align: left;
+}
+
+.distance1 .bg .animated-distance span {
+    right: -10px;
+}
+
+.navbar_ .nav > li {
+    float: left !important;
+    padding-right: 25px;
+    padding-left: 0px;
+    margin-left: 50px;
+    margin-right: 0px;
+}
+
+#team1 {
+    text-align: center;
+}
+
+.post-story-link {
+    text-align: right;
+}
+
+.note-section h3 {
+    text-align: left;
+}

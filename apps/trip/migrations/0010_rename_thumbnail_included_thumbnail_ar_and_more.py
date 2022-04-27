@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0009_included_thumbnail_alter_trip_included_and_more'),
     ]

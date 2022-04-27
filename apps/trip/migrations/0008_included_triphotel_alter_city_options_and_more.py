@@ -6,7 +6,6 @@ import sortedm2m.fields
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('hotel', '0001_initial'),
         ('trip', '0007_alter_city_article_ar_alter_city_article_en_and_more'),
@@ -91,7 +90,9 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('not_includes', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='trip.included')),
-                ('trip', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_not_included', to='trip.trip')),
+                ('trip',
+                 models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_not_included',
+                                   to='trip.trip')),
             ],
         ),
         migrations.CreateModel(
@@ -99,7 +100,8 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('includes', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='trip.included')),
-                ('trip', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_included', to='trip.trip')),
+                ('trip', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_included',
+                                           to='trip.trip')),
             ],
         ),
         migrations.CreateModel(
@@ -108,8 +110,11 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('created_on', models.DateTimeField(auto_now_add=True)),
                 ('updated_on', models.DateTimeField(auto_now=True)),
-                ('hotels', models.ManyToManyField(blank=True, null=True, related_name='hotel_group', through='trip.TripHotel', to='hotel.hotel')),
-                ('trip', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_group', to='trip.trip')),
+                ('hotels',
+                 models.ManyToManyField(blank=True, null=True, related_name='hotel_group', through='trip.TripHotel',
+                                        to='hotel.hotel')),
+                ('trip', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='trip_group',
+                                           to='trip.trip')),
             ],
             options={
                 'ordering': ['-created_on'],
@@ -118,7 +123,8 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='triphotel',
             name='group',
-            field=models.ForeignKey(default=1, on_delete=django.db.models.deletion.CASCADE, related_name='hotel_group', to='trip.triphotelgroup'),
+            field=models.ForeignKey(default=1, on_delete=django.db.models.deletion.CASCADE, related_name='hotel_group',
+                                    to='trip.triphotelgroup'),
         ),
         migrations.AddField(
             model_name='triphotel',
@@ -154,11 +160,13 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='trip',
             name='included',
-            field=models.ManyToManyField(blank=True, null=True, related_name='trip_included', through='trip.TripIncluded', to='trip.included'),
+            field=models.ManyToManyField(blank=True, null=True, related_name='trip_included',
+                                         through='trip.TripIncluded', to='trip.included'),
         ),
         migrations.AddField(
             model_name='trip',
             name='not_included',
-            field=models.ManyToManyField(blank=True, null=True, related_name='trip_not_included', through='trip.TripNotIncluded', to='trip.included'),
+            field=models.ManyToManyField(blank=True, null=True, related_name='trip_not_included',
+                                         through='trip.TripNotIncluded', to='trip.included'),
         ),
     ]

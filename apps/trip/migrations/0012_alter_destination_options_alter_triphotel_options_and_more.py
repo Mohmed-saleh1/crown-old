@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0011_triphotel_rank_triphotelgroup_rank'),
     ]
@@ -40,36 +39,43 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='city',
             name='thumbnail',
-            field=models.ImageField(upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='country',
             name='thumbnail',
-            field=models.ImageField(upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='destination',
             name='thumbnail',
-            field=models.ImageField(blank=True, upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(blank=True, upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='included',
             name='thumbnail_ar',
-            field=models.ImageField(blank=True, upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(blank=True, upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='included',
             name='thumbnail_en',
-            field=models.ImageField(blank=True, upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(blank=True, upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='place',
             name='thumbnail',
-            field=models.ImageField(blank=True, upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(blank=True, upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
         migrations.AlterField(
             model_name='trip',
             name='thumbnail',
-            field=models.ImageField(blank=True, upload_to='media/uploads/images', validators=[apps.trip.utils_image.validate_image]),
+            field=models.ImageField(blank=True, upload_to='media/uploads/images',
+                                    validators=[apps.trip.utils_image.validate_image]),
         ),
     ]

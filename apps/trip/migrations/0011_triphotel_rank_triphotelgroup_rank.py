@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0010_rename_thumbnail_included_thumbnail_ar_and_more'),
     ]

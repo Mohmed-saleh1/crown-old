@@ -6,7 +6,6 @@ import django.db.models.deletion
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -32,7 +31,9 @@ class Migration(migrations.Migration):
             name='HotelRate',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('rate', models.PositiveIntegerField(default=5, validators=[django.core.validators.MinValueValidator(0), django.core.validators.MaxValueValidator(5)])),
+                ('rate', models.PositiveIntegerField(default=5, validators=[django.core.validators.MinValueValidator(0),
+                                                                            django.core.validators.MaxValueValidator(
+                                                                                5)])),
                 ('profit', models.FloatField()),
                 ('created_on', models.DateTimeField(auto_now_add=True)),
                 ('updated_on', models.DateTimeField(auto_now=True)),
@@ -59,7 +60,9 @@ class Migration(migrations.Migration):
             name='Night',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nights', models.PositiveIntegerField(default=1, unique=True, validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(12)])),
+                ('nights', models.PositiveIntegerField(default=1, unique=True,
+                                                       validators=[django.core.validators.MinValueValidator(1),
+                                                                   django.core.validators.MaxValueValidator(12)])),
                 ('created_on', models.DateTimeField(auto_now_add=True)),
                 ('updated_on', models.DateTimeField(auto_now=True)),
             ],
@@ -88,7 +91,8 @@ class Migration(migrations.Migration):
                 ('name_en', models.CharField(max_length=200)),
                 ('name_ar', models.CharField(max_length=200)),
                 ('slug', models.SlugField(max_length=200, unique=True)),
-                ('persons', models.PositiveIntegerField(default=1, validators=[django.core.validators.MinValueValidator(1)])),
+                ('persons',
+                 models.PositiveIntegerField(default=1, validators=[django.core.validators.MinValueValidator(1)])),
                 ('created_on', models.DateTimeField(auto_now_add=True)),
                 ('updated_on', models.DateTimeField(auto_now=True)),
             ],

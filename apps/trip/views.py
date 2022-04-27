@@ -2,7 +2,6 @@ from clever_selects.views import ChainedSelectChoicesView
 from django.views import generic
 
 from apps.trip.models import Trip, TripType, Country, City, Place, Area
-from apps.trip.utils import get_trip_table
 
 
 class Trips(generic.DetailView):
@@ -38,7 +37,7 @@ class TripDetail(generic.DetailView):
     def get_hotels_list(self, **kwargs):
         context = super(TripDetail, self).get_context_data(**kwargs)
         trip = context.get('trip')
-        return get_trip_table(trip)
+        return trip.get_trip_table()
 
 
 class CountryDetails(generic.DetailView):

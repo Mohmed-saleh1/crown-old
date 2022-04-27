@@ -2,293 +2,299 @@
 {% load static %}
 {% load i18n %}
 {% load tawkto_tags %}
-{% load social_share %}
 {% load tags %}
 
+{% get_available_languages as AVAILABLE_LANGUAGES %}
+{% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
 <!DOCTYPE html>
-<!--[if lt IE 7]>
-<html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>
-<html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>
-<html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!-->
-<html class="no-js"> <!--<![endif]-->
+<html lang="en">
 <head>
-    {% block title %}
-        {% with request.resolver_match.url_name as url_name %}
-            <title>Crown - {{ url_name }}</title>
-        {% endwith %}
+    <title>{% block title %} Crown - Home {% endblock %}</title>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="crown,travel,agency,tourism">
+    <meta name="author" content="tmousa">
+
+    <meta name="referrer" content="no-referrer-when-downgrade">
+
+    <meta property="og:site_name" content="{% value_from_settings "SITE_NAME" %}"/>
+    <meta property="og:url" content="{{ request.build_absolute_uri }}"/>
+    <meta property="og:image:width" content="300"/>
+    <meta property="og:image:height" content="300"/>
+
+    {% block metadata %}
+        <meta name="description" content="Crown"/>
+        <meta name="keywords" content="crown,travel,agency"/>
+
+        <meta property="og:title" content="Crown"/>
+        <meta property="og:image" content="{% static "/images/crown/logo.png" %}"/>
+        <meta property="og:description" content="Crown"/>
     {% endblock %}
 
-    {% block head %}
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-        <meta name="referrer" content="no-referrer-when-downgrade">
-
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="author" content="tmousa"/>
-        <meta property="og:site_name" content="{% value_from_settings "SITE_NAME" %}"/>
-        <meta property="og:url" content="{{ request.build_absolute_uri }}"/>
-        <meta property="og:image:width" content="300"/>
-        <meta property="og:image:height" content="300"/>
-        {% block metadata %}
-            <meta name="description" content="Crown"/>
-            <meta name="keywords" content="crown,travel,agency"/>
-
-            <meta property="og:title" content="Crown"/>
-            <meta property="og:image" content="{% static "/images/crown-logo.png" %}"/>
-            <meta property="og:description" content="Crown"/>
-        {% endblock %}
-
-        <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700,300' rel='stylesheet' type='text/css'>
-        <link rel="stylesheet"
-              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        {% compress css %}
-            <link rel="stylesheet" href="{% static 'css/animate.css' %}">
-            <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
-            <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
-            <link rel="stylesheet" href="{% static 'css/superfish.css' %}">
-            <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
-            <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.min.css' %}">
-            <link rel="stylesheet" href="{% static 'css/cs-select.css' %}">
-            <link rel="stylesheet" href="{% static 'css/cs-skin-border.css' %}">
-            <link rel="stylesheet" href="{% static 'css/common.css' %}">
-        {% endcompress %}
-
-        {% get_current_language as CURRENT_LANGUAGE %}
-        {% if 'ar' == CURRENT_LANGUAGE %}
-            {% compress css %}
-                <link rel="stylesheet" href="{% static "css/style_ar.css" %}">
-            {% endcompress %}
+    {% compress css %}
+        <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+        <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+        <link href="{% static 'css/animate.css' %}" rel="stylesheet">
+        <link href="{% static 'css/select2.css' %}" rel="stylesheet">
+        <link href="{% static 'css/smoothness/jquery-ui-1.10.0.custom.css' %}" rel="stylesheet">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <link href="{% static 'css/crown.css' %}" rel="stylesheet">
+        {% if CURRENT_LANGUAGE == 'ar' %}
+            <link href="{% static 'css/crown_ar.css' %}" rel="stylesheet">
         {% else %}
-            {% compress css %}
-                <link rel="stylesheet" href="{% static "css/style_en.css" %}">
-            {% endcompress %}
+            <link href="{% static 'css/crown_en.css' %}" rel="stylesheet">
         {% endif %}
+    {% endcompress %}
 
-        {% compress css %}
-            {% block extracss %}
-            {% endblock %}
-        {% endcompress %}
-
-        {% compress js %}
-            <script src="{% static 'js/modernizr-2.6.2.min.js' %}"></script>
-            <!-- FOR IE9 below -->
-            <!--[if lt IE 9]>
-        <script src="{% static 'js/respond.min.js' %}"></script>
-        <![endif]-->
-            <script src="{% static 'js/jquery.min.js' %}"></script>
-            <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
-            <script src="{% static 'js/bootstrap.min.js' %}"></script>
-            <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
-            <script src="{% static 'js/sticky.js' %}"></script>
-            <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
-            <script src="{% static 'js/hoverIntent.js' %}"></script>
-            <script src="{% static 'js/superfish.js' %}"></script>
-            <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
-            <script src="{% static 'js/magnific-popup-options.js' %}"></script>
-            <script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
-            <script src="{% static 'js/classie.js' %}"></script>
-            <script src="{% static 'js/selectFx.js' %}"></script>
-            <script src="{% static 'js/main.js' %}"></script>
-            <script src="{% static 'js/common.js' %}"></script>
-            {% block extrajs %}
-            {% endblock %}
-        {% endcompress %}
-    {% endblock %}
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
 </head>
-<body style="
-        -webkit-user-select: none;
-        -webkit-touch-callout: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-">
-{% block body %}
-    <div id="crown-wrapper">
-        <div id="crown-page">
-            {% block header %}
-                <header id="crown-header-section" class="sticky-banner">
-                    <div class="language-switch row">
-                        {% get_available_languages as AVAILABLE_LANGUAGES %}
-                        {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
-                        {% get_current_language as CURRENT_LANGUAGE %}
-                        {% if 'ar' == CURRENT_LANGUAGE %}
-                            <input id="lang" type="hidden" value="ar">
-                        {% else %}
-                            <input id="lang" type="hidden" value="en">
-                        {% endif %}
-                        <div class="btn-group btn-toggle">
+<body class="front">
+<div id="main">
+    <div class="top1_wrapper">
+        {% if 'ar' == CURRENT_LANGUAGE %}
+            <input id="lang" type="hidden" value="ar">
+        {% else %}
+            <input id="lang" type="hidden" value="en">
+        {% endif %}
+        <div class="container">
+            <div class="top1 clearfix">
+                <div class="email1"><a href="mailto:info@crown-tourism.com">info@crown-tourism.com</a></div>
+                <div class="phone1"><a href="tel:00962790303111">00962790303111</a></div>
+                <div class="social_wrapper">
+                    <ul class="social clearfix">
+                        <li><a href="https://www.facebook.com/Crown.Travel2022/"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="https://twitter.com/crown_tourism"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="https://www.linkedin.com/company/crowntourism"><i class="fa fa-linkedin"></i></a>
+                        </li>
+                        <li><a href="https://www.instagram.com/crowntourism/"><i class="fa fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+                <div class="lang1">
+                    <div class="dropdown">
+                        <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1"
+                                data-toggle="dropdown" aria-haspopup="true"
+                                aria-expanded="true">{% translate CURRENT_LANGUAGE %}<span
+                                class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
                             {% for language in languages %}
-                                <a href="/{{ language.code }}/"
-                                   class="btn btn-xs {% if language.code == CURRENT_LANGUAGE %} btn-primary active {% else %} btn-default {% endif %}">{% trans language.code %}</a>
+                                <li><a href="/{{ language.code }}/">{% trans language.code %}</a></li>
                             {% endfor %}
-                        </div>
+                        </ul>
                     </div>
-                    <div class="container">
-                        <div class="nav-header">
-                            <a href="#" class="js-crown-nav-toggle crown-nav-toggle dark"><i></i></a>
-                            <div id="crown-logo">
-                                <a href="/">
-                                    <img class="crown-main-logo" src='{% static "/images/crown-logo.png" %}'
-                                         alt="post thumb"
-                                         onerror="this.src='{% static "/images/crown-logo.png" %}';this.onerror='';">
-                                </a>
-                            </div>
-                            <!-- START #crown-menu-wrap -->
-                            <nav id="crown-menu-wrap" role="navigation">
-                                {% with request.resolver_match.url_name as url_name %}
-                                    <ul class="sf-menu" id="crown-primary-menu">
-                                        {% get_current_language as CURRENT_LANGUAGE %}
-                                        <li class="{% if url_name == 'Home' %}active{% endif %}"><a
-                                                href="/{{ CURRENT_LANGUAGE }}">{% trans "Home Page" %}</a></li>
-                                        <li>
-                                            <a href="#" class="crown-sub-ddown">{% trans "Tourist trip" %}</a>
-                                            {% get_current_language as CURRENT_LANGUAGE %}
-                                            {% if 'ar' == CURRENT_LANGUAGE %}
-                                                <ul class="crown-sub-menu">
-                                                    {% for tripType in tripTypes %}
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_ar }}</a>
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            {% else %}
-                                                <ul class="crown-sub-menu">
-                                                    {% for tripType in tripTypes %}
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_en }}</a>
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            {% endif %}
-                                            {#                                                <li><a href="#">{% trans "Diverse trip" %}</a></li>#}
-                                            {#                                                <li><a href="#">{% trans "Group trip" %}</a></li>#}
-                                            {#                                                <li><a href="#">{% trans "Honeymoon trip" %}</a></li>#}
-                                            {#                                                <li><a href="#">{% trans "Turkey trip" %}</a></li>#}
-                                            {#                                                <li><a href="#">{% trans "Maldives trip" %}</a></li>#}
-                                        </li>
-                                        <li>
-                                            <a href="#" class="crown-sub-ddown">{% trans "Destinations" %}</a>
-                                            {% get_current_language as CURRENT_LANGUAGE %}
-                                            {% if 'ar' == CURRENT_LANGUAGE %}
-                                                <ul class="crown-sub-menu">
-                                                    {% for country in countries %}
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_ar }}</a>
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            {% else %}
-                                                <ul class="crown-sub-menu">
-                                                    {% for country in countries %}
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_en }}</a>
-                                                        </li>
-                                                    {% endfor %}
-                                                </ul>
-                                            {% endif %}
-                                        </li>
-                                        {% get_available_languages as AVAILABLE_LANGUAGES %}
-                                        {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
-                                        {% get_current_language as CURRENT_LANGUAGE %}
-                                        <li class="{% if url_name == 'Blogs' or url_name == 'Blog details' %}active{% endif %}">
-                                            <a href="/{{ CURRENT_LANGUAGE }}/blogs">{% trans "Blogs" %}</a></li>
-                                        <li class="{% if url_name == 'About-us' or url_name == 'Contact-us' or url_name == 'Why-us' %}active{% endif %}">
-                                            <a href="#" class="crown-sub-ddown">{% trans "Contact us" %}</a>
-                                            <ul class="crown-sub-menu">
-                                                {% for language in languages %}
-                                                    {% if language.code == CURRENT_LANGUAGE %}
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/contactus">{% trans "Contact us" %}</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/aboutus">{% trans "Who we are" %}</a>
-                                                        </li>
-                                                        <li>
-                                                            <a href="/{{ CURRENT_LANGUAGE }}/whyus">{% trans "Why Crown" %}</a>
-                                                        </li>
-                                                    {% endif %}
-                                                {% endfor %}
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                {% endwith %}
-                            </nav>
-                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="top2_wrapper">
+        <div class="container">
+            <div class="top2 clearfix">
+                <header>
+                    <div class="logo_wrapper">
+                        <a href="/" class="logo">
+                            <img src='{% static "images/crown/logo.png" %}' alt="" class="crown-logo img-responsive">
+                        </a>
                     </div>
                 </header>
-            {% endblock %}
-
-            <div id="content-div">
-                {% block content %}
-                {% endblock %}
+                <div class="navbar navbar_ navbar-default">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                            data-target=".navbar-collapse">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <div class="navbar-collapse navbar-collapse_ collapse">
+                        {% with request.resolver_match.url_name as url_name %}
+                            <ul class="nav navbar-nav sf-menu clearfix">
+                                <li class="{% if url_name == 'Home' %}active{% endif %}"><a
+                                        href="/{{ CURRENT_LANGUAGE }}">{% trans "Home Page" %}</a></li>
+                                <li class="{% if url_name == 'About-us' %}active{% endif %}"><a
+                                        href="/{{ CURRENT_LANGUAGE }}/aboutus">{% trans "Who we are" %}</a></li>
+                                <li class="sub-menu sub-menu-1 {% if url_name == 'Trip' or url_name == 'Trip details' %}active{% endif %}">
+                                    <a href="#">{% trans "Tourist trip" %}<em></em></a>
+                                    {% if 'ar' == CURRENT_LANGUAGE %}
+                                        <ul>
+                                            {% for tripType in tripTypes %}
+                                                <li>
+                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_ar }}</a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <ul>
+                                            {% for tripType in tripTypes %}
+                                                <li>
+                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">{{ tripType.name_en }}</a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </li>
+                                <li class="sub-menu sub-menu-1 {% if url_name == 'Country' or url_name == 'City' or url_name == 'place' %}active{% endif %}">
+                                    <a href="#">{% trans "Destinations" %}<em></em></a>
+                                    {% if 'ar' == CURRENT_LANGUAGE %}
+                                        <ul>
+                                            {% for country in countries %}
+                                                <li>
+                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_ar }}</a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <ul>
+                                            {% for country in countries %}
+                                                <li>
+                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/country/{{ country.slug }}">{{ country.name_en }}</a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </li>
+                                <li class="{% if url_name == 'Blogs' or url_name == 'Blog details' %}active{% endif %}">
+                                    <a href="/{{ CURRENT_LANGUAGE }}/blogs">{% trans "Blogs" %}</a></li>
+                                <li><a href="/{{ CURRENT_LANGUAGE }}/contactus">{% trans "Contact us" %}</a></li>
+                            </ul>
+                        {% endwith %}
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
 
-            {% block footer %}
-                <footer>
-                    {% block newsletter %}
-                        <div class="row d-flex justify-content-center align-items-center">
-                            <div class="col-md-12">
-                                <div class="card">
-                                    <div class="row newsletter-container">
-                                        <small class="error" style="color: red"></small>
-                                        <div class="input-group newsletter-input-group col-md-8">
-                                            {% csrf_token %}
-                                            <span class="newsletter-label">{% trans "subscribe_to_newsletter" %}</span>
-                                            <input type="text"
-                                                   name="email"
-                                                   id="newsletter-email"
-                                                   class="form-control newsletter-email"
-                                                   placeholder="{% trans "enter_email" %}"
-                                                   aria-label="Recipient's username"
-                                                   aria-describedby="button-addon2"
-                                            >
-                                            <button class="btn btn-success border-rad newsletter-btn" type="button"
-                                                    id="submit-newsletter"><i id="subscribe-loader"
-                                                                              class="fa fa-spinner fa-spin hidden"></i>
-                                                {% trans "subscribe" %}
-                                            </button>
-                                        </div>
-                                        <small class="success" style="color: green"></small>
+    {% block content %}
+    {% endblock %}
+
+    <div class="bot1_wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="logo2_wrapper">
+                        <a href="/" class="logo2">
+                            <img src='{% static "images/crown/logo_white.png" %}' alt="" class="img-responsive">
+                        </a>
+                    </div>
+                    <p>{% translate 'who_we_are_summary' %}</p>
+                    <div class="phone2"><a href="tel:00962790303111">00962790303111</a></div>
+                    <div class="support1"><a href="mailto:info@crown-tourism.com">info@crown-tourism.com</a></div>
+                    <div class="social2_wrapper">
+                        <ul class="social2 clearfix">
+                            <li class="nav1"><a href="https://www.facebook.com/Crown.Travel2022/"></a></li>
+                            <li class="nav3"><a href="https://www.linkedin.com/company/crowntourism"></a></li>
+                            <li class="nav5"><a href="https://twitter.com/crown_tourism"></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="bot1_title">Our Facebook</div>
+                    {% if facebook_ratings %}
+                        <div class="row">
+                            <div class="twits1">
+                                {% for rating in facebook_ratings %}
+                                    <div class="twit1">
+                                        <p>
+                                            {{ rating.review_text }}
+                                        </p>
+                                        <div class="date">Reviewer, Facebook</div>
                                     </div>
-                                </div>
+                                {% endfor %}
                             </div>
                         </div>
-                    {% endblock %}
-                    <div id="footer">
-                        <div class="container">
-                            <div class="row row-bottom-padded-md">
-                                <div class="col-md-12 col-sm-12 col-xs-12 crown-footer-link">
-                                    <h3>{% trans "Who we are" %}</h3>
-                                    <p>
-                                        {% trans "who_we_are_summary" %}
-                                    </p>
-                                </div>
+                    {% else %}
+                        <div class="twits1">
+                            <div class="twit1">
+                                <p>
+                                    تجربة رائعة في جزر المالديف تم تنظيمها من قبل شركة كروان . إحترافية في التعامل، دقة
+                                    في
+                                    المواعيد، شرح مفصل لمتطلبات الرحلة، وأسعار منافسة جداً. شكر خاص للمدير العام احمد
+                                    الجعبري أيضاً على تعامله الراقي ومتابعته المستمرة معنا طوال فترة السفر.
+                                    أمنياتي بالتوفيق الدائم لكم
+                                </p>
+                                <div class="date">Reviewer, Facebook</div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-6 col-md-offset-3 text-center">
-                                    <p class="crown-social-icons">
-                                        <a href="https://twitter.com/crown_tourism"><i class="icon-twitter2"></i></a>
-                                        <a href="https://www.facebook.com/Crown.Travel2022/"><i
-                                                class="icon-facebook2"></i></a>
-                                        <a href="https://www.instagram.com/crowntourism/"><i class="icon-instagram"></i></a>
-                                        <a href="https://www.linkedin.com/company/crowntourism"><i
-                                                class="icon-linkedin2"></i></a>
-                                    </p>
-                                </div>
+                            <div class="twit1">
+                                <p>
+                                    A very respectable travel agency one of the best dealt with , very professional and
+                                    skilled and
+                                    committed all the best of success
+                                </p>
+                                <div class="date">Reviewer, Facebook</div>
                             </div>
+                            <div class="twit1">
+                                <p>
+                                    تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال الرحلة قبل الذهاب و عند رجوعنا من
+                                    الرحلة
+                                    صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم هذا ميزهم كثيرا عن المكاتب السياحية
+                                    الاخرى
+                                    شكرا كثيرا
+                                </p>
+                                <div class="date">Reviewer, Facebook</div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="col-sm-3">
+                    <div class="bot1_title">Newsletter</div>
+                    <div class="newsletter_block">
+                        <div class="txt1">Inspiration, ideas, news and your feedback.</div>
+                        <div class="newsletter-wrapper clearfix">
+                            <form class="newsletter" action="javascript:;">
+                                {% csrf_token %}
+                                <input type="text"
+                                       name="email"
+                                       id="newsletter-email"
+                                       placeholder="Email Address"
+                                       value='Email Address'
+                                       onBlur="if(this.value=='') this.value='Email Address'"
+                                       onFocus="if(this.value =='Email Address' ) this.value=''">
+                                <small class="success" style="color: green"></small>
+                                <small class="error" style="color: red"></small>
+                                <a id="submit-newsletter" href="#" class="btn-default btn3">{% trans "subscribe" %}&nbsp;
+                                    <i id="subscribe-loader" class="fa fa-spinner fa-spin hidden"></i></a>
+                            </form>
                         </div>
                     </div>
-                </footer>
-            {% endblock %}
+                </div>
+            </div>
         </div>
-        <!-- END crown-page -->
     </div>
-    <!-- END crown-wrapper -->
-{% endblock %}
+    <div class="bot2_wrapper">
+        <div class="container">
+            <div class="left_side">
+                <span>|</span> <a href="#">Privacy Policy</a> <span>|</span>
+                <a href="#">About Us</a> <span>|</span> <a href="#">Contact Support</a> <span>|</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% compress js %}
+    <script src="{% static 'js/jquery.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/jquery-ui.js' %}"></script>
+    <script src="{% static 'js/jquery-migrate-1.2.1.min.js' %}"></script>
+    <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+    <script src="{% static 'js/superfish.js' %}"></script>
+    <script src="{% static 'js/select2.js' %}"></script>
+    <script src="{% static 'js/jquery.parallax-1.1.3.resize.js' %}"></script>
+    <script src="{% static 'js/jquery.appear.js' %}"></script>
+    <script src="{% static 'js/jquery.caroufredsel.js' %}"></script>
+    <script src="{% static 'js/jquery.touchSwipe.min.js' %}"></script>
+    <script src="{% static 'js/jquery.ui.totop.js' %}"></script>
+    <script src="{% static 'js/SmoothScroll.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/crown.js' %}"></script>
+{% endcompress %}
 {% tawkto_script %}
 </body>
 </html>

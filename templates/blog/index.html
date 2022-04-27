@@ -5,55 +5,200 @@
 
 {% load tags %}
 
+{% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
-    <div id="crown-blog-section" class="crown-section-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                    <h3>{% trans "Blogs" %}</h3>
+    <div class="not-front page-blog">
+
+        <div id="parallax2" class="parallax">
+            <div class="bg2 parallax-bg"></div>
+            <div class="overlay"></div>
+            <div class="parallax-content">
+                <div class="container">
                 </div>
             </div>
         </div>
-        <div class="container">
-            <div class="row row-bottom-padded-md">
-                {% for post in post_list %}
-                    <div class="clearfix visible-sm-block"></div>
-                    {% get_current_language as CURRENT_LANGUAGE %}
-                    {% if 'ar' == CURRENT_LANGUAGE %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url post.thumbnail %}" alt="post thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3><a href="{{ post.slug }}">{{ post.title_ar }}</a></h3>
-                                        <p>{{ post.description_ar }}</p>
-                                        <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url post.thumbnail %}" alt="post thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3><a href="{{ post.slug }}">{{ post.title_en }}</a></h3>
-                                        <p>{{ post.description_en }}</p>
-                                        <p><a href="{{ post.slug }}">{% trans "Learn more" %}</a></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
-                {% endfor %}
+
+        <div class="breadcrumbs1_wrapper">
+            <div class="container">
+                <div class="breadcrumbs1"><a href="index.html">Home</a><span>/</span>Blog</div>
             </div>
         </div>
+
+        <div id="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9">
+                        {% for latest_post in latest_posts %}
+                            <div class="blog_content">
+                                <div class="post post-short">
+                                    <div class="post-header">
+                                        <div class="post-slide">
+                                            <div id="sl1">
+                                                <a class="sl1_prev" href="#"></a>
+                                                <a class="sl1_next" href="#"></a>
+                                                <div class="sl1_pagination"></div>
+                                                <div class="carousel-box">
+                                                    <div class="inner">
+                                                        <div class="carousel main">
+                                                            <ul>
+                                                                <li>
+                                                                    <div class="sl1">
+                                                                        <div class="sl1_inner">
+                                                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ latest_post.slug }}">
+                                                                                <img src="{% image_url latest_post.thumbnail %}"
+                                                                                     alt=""
+                                                                                     class="img-responsive">
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="post-story">
+                                        <h2>
+                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                {{ latest_post.title_ar }}
+                                            {% else %}
+                                                {{ latest_post.title_en }}
+                                            {% endif %}
+                                        </h2>
+
+                                        <div class="post-story-info">
+                                            <div class="date1">{{ latest_post.created_on }}</div>
+                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                <div class="by"><a
+                                                        href="#">{{ latest_post.author_en }}</a> {% translate "Posted by" %}<a
+                                                        href="#"></a></div>
+                                            {% else %}
+                                                <div class="by">{% translate "Posted by" %} <a
+                                                        href="#">{{ latest_post.author_en }}</a><a href="#"></a></div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="post-story-body clearfix">
+                                            <div class="big_letter">
+                                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                                    {{ latest_post.description_ar.0 }}
+                                                {% else %}
+                                                    {{ latest_post.description_en.0 }}
+                                                {% endif %}
+                                            </div>
+                                            <p>
+                                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                                    {{ latest_post.description_ar }}
+                                                {% else %}
+                                                    {{ latest_post.description_en }}
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                        <div class="post-story-link">
+                                            <a href="{{ latest_post.slug }}"
+                                               class="btn-default btn4">{% translate "View Blog" %}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <br>
+                        {% endfor %}
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="blog_sidebar">
+                            <h5>{% translate 'Customer Reviews' %}</h5>
+                            <div class="sm_slider sm_slider1">
+                                <a class="sm_slider_prev" href="#"></a>
+                                <a class="sm_slider_next" href="#"></a>
+                                <div class="">
+                                    <div class="carousel-box customer_reviews">
+                                        <div class="inner">
+                                            <div class="carousel main">
+                                                <ul>
+                                                    {% if facebook_ratings %}
+                                                        {% for rating in facebook_ratings %}
+                                                            <li>
+                                                                <div class="sm_slider_inner">
+                                                                    <div class="txt1">
+                                                                        {{ rating.review_text }}
+                                                                    </div>
+                                                                    <div class="txt2">Reviewer, Facebook</div>
+                                                                </div>
+                                                            </li>
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        A very respectable travel agency one of the best
+                                                                        dealt with , very professional and
+                                                                        skilled and
+                                                                        committed all the best of success
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        A very respectable travel agency one of the best
+                                                                        dealt with , very professional and
+                                                                        skilled and
+                                                                        committed all the best of success
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال
+                                                                        الرحلة قبل الذهاب و عند رجوعنا من
+                                                                        الرحلة
+                                                                        صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم
+                                                                        هذا ميزهم كثيرا عن المكاتب السياحية
+                                                                        الاخرى
+                                                                        شكرا كثيرا
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                    {% endif %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5>{% translate 'Blogs' %}</h5>
+                            <ul class="ul4">
+                                {% for post in post_list %}
+                                    <li><a href="{{ post.slug }}">
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            {{ post.title_ar }}
+                                        {% else %}
+                                            {{ post.title_en }}
+                                        {% endif %}
+                                    </a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/bootstrap.min.js"></script>
+
+
     </div>
 {% endblock %}

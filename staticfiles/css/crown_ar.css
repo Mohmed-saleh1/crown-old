@@ -1,0 +1,137 @@
+#popular .popular {
+    text-align: right;
+}
+
+.left_side {
+    float: right !important;
+}
+
+.right_side {
+    float: left !important;
+}
+
+.parallax {
+    text-align: right;
+}
+
+.slider {
+    text-align: right;
+}
+
+#happy1 {
+    text-align: right;
+}
+
+#happy1 .txt {
+    text-align: left;
+}
+
+.distance1 .bg .animated-distance span {
+    left: -10px;
+}
+
+.navbar_ .nav > li {
+    float: right !important;
+    padding-left: 25px;
+    padding-right: 0px;
+    margin-left: 0px;
+    margin-right: 50px;
+}
+
+.sub-menu li a {
+    text-align: right;
+}
+
+.newsletter_block .success, .newsletter_block .error {
+    float: right;
+}
+
+.contact_us .content-col {
+    float: right;
+    text-align: right;
+}
+
+.contact_us h4, .contact_us h3 {
+    text-align: right;
+}
+
+.social3 li {
+    float: right;
+}
+
+#team1 {
+    text-align: center;
+}
+
+.page-trips .txt1 {
+    text-align: right;
+}
+
+.tabs_tabs {
+    text-align: right;
+}
+
+.blog_sidebar {
+    text-align: right;
+}
+
+.blog_sidebar h5 {
+    text-align: right;
+    padding: 20px 20px 20px;
+}
+
+.post-story {
+    text-align: right;
+}
+
+.post .post-story h2 {
+    text-align: right;
+}
+
+.ul3 {
+    text-align: right;
+}
+
+.ul3 > li a {
+    padding: 15px 15px 15px 30px;
+}
+
+.big_letter {
+    float: right;
+    margin-left: 20px;
+}
+
+.post-story-link {
+    text-align: left;
+}
+
+.post-story-info .date1 {
+    float: right;
+    margin-left: 20px;
+}
+
+.trip-card .txt2 {
+    text-align: right;
+}
+
+.included-image {
+    float: right;
+}
+
+.trip-timeline {
+    text-align: right;
+}
+
+.trip-timeline h3 {
+    text-align: right;
+}
+
+.note-section h3 {
+    text-align: right;
+}
+
+@media only screen and (max-width: 575px) {
+    .sub-menu li a {
+        text-align: center;
+    }
+}

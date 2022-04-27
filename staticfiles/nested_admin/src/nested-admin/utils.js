@@ -1,12 +1,12 @@
 /* globals SelectFilter, DateTimeShortcuts */
 import $ from 'jquery';
 import './jquery.djnutils';
-import { createSortable, updatePositions } from "./sortable";
+import {createSortable, updatePositions} from "./sortable";
 import regexQuote from "./regexquote";
 import grp$ from "./grp$";
 
 var DJNesting = (typeof window.DJNesting != 'undefined')
-               ? window.DJNesting : {};
+    ? window.DJNesting : {};
 
 DJNesting.regexQuote = regexQuote;
 DJNesting.createSortable = createSortable;
@@ -15,7 +15,7 @@ DJNesting.updatePositions = updatePositions;
 /**
  * Update attributes based on a regular expression
  */
-DJNesting.updateFormAttributes = function($elem, search, replace, selector) {
+DJNesting.updateFormAttributes = function ($elem, search, replace, selector) {
     if (!selector) {
         selector = [
             ':input', 'span', 'table', 'iframe', 'label', 'a', 'ul', 'p',
@@ -23,11 +23,11 @@ DJNesting.updateFormAttributes = function($elem, search, replace, selector) {
             '.dal-forward-conf'].join(',');
     }
     var addBackMethod = ($.fn.addBack) ? 'addBack' : 'andSelf';
-    $elem.find(selector)[addBackMethod]().each(function() {
+    $elem.find(selector)[addBackMethod]().each(function () {
         var $node = $(this),
             attrs = ['id', 'name', 'for', 'href', 'class', 'onclick', 'data-inline-formset'];
 
-        $.each(attrs, function(i, attrName) {
+        $.each(attrs, function (i, attrName) {
             var attrVal = $node.attr(attrName);
             if (attrVal) {
                 $node.attr(attrName, attrVal.replace(search, replace));
@@ -38,16 +38,16 @@ DJNesting.updateFormAttributes = function($elem, search, replace, selector) {
         });
     });
     // update prepopulate ids for function initPrepopulatedFields
-    $elem.find('.prepopulated_field').each(function() {
+    $elem.find('.prepopulated_field').each(function () {
         var $node = grp$(this);
         var dependencyIds = $.makeArray($node.data('dependency_ids') || []);
-        $node.data('dependency_ids', $.map(dependencyIds, function(id) {
+        $node.data('dependency_ids', $.map(dependencyIds, function (id) {
             return id.replace(search, replace);
         }));
     });
 };
 
-DJNesting.createContainerElement = function() {
+DJNesting.createContainerElement = function () {
     return;
 };
 
@@ -64,7 +64,7 @@ DJNesting.createContainerElement = function() {
 
 // The second parameter (groupData) is optional, and only exists to prevent
 // redundant calls to jQuery() and jQuery.fn.data() in the calling context
-DJNesting.initRelatedFields = function(prefix, groupData) {
+DJNesting.initRelatedFields = function (prefix, groupData) {
     if (typeof DJNesting.LOOKUP_URLS != 'object' || !DJNesting.LOOKUP_URLS.related) {
         return;
     }
@@ -76,20 +76,20 @@ DJNesting.initRelatedFields = function(prefix, groupData) {
     }
     var lookupFields = groupData.lookupRelated;
 
-    $inline.djangoFormsetForms().each(function(i, form) {
-        $.each(lookupFields.fk || [], function(i, fk) {
-            $(form).djangoFormField(fk).each(function() {
+    $inline.djangoFormsetForms().each(function (i, form) {
+        $.each(lookupFields.fk || [], function (i, fk) {
+            $(form).djangoFormField(fk).each(function () {
                 grp$(this).grp_related_fk({lookup_url: lookupUrls.related});
             });
         });
-        $.each(lookupFields.m2m || [], function(i, m2m) {
-            $(form).djangoFormField(m2m).each(function() {
+        $.each(lookupFields.m2m || [], function (i, m2m) {
+            $(form).djangoFormField(m2m).each(function () {
                 grp$(this).grp_related_m2m({lookup_url: lookupUrls.m2m});
             });
         });
-        $.each(lookupFields.generic || [], function() {
+        $.each(lookupFields.generic || [], function () {
             var [contentType, objectId] = this;
-            $(form).djangoFormField(objectId).each(function() {
+            $(form).djangoFormField(objectId).each(function () {
                 var $this = $(this);
                 var index = $this.djangoFormIndex();
                 if ($this.hasClass('grp-has-related-lookup')) {
@@ -106,7 +106,7 @@ DJNesting.initRelatedFields = function(prefix, groupData) {
     });
 };
 
-DJNesting.initAutocompleteFields = function(prefix, groupData) {
+DJNesting.initAutocompleteFields = function (prefix, groupData) {
     if (typeof DJNesting.LOOKUP_URLS != 'object' || !DJNesting.LOOKUP_URLS.related) {
         return;
     }
@@ -119,9 +119,9 @@ DJNesting.initAutocompleteFields = function(prefix, groupData) {
     }
     var lookupFields = groupData.lookupAutocomplete;
 
-    $inline.djangoFormsetForms().each(function(i, form) {
-        $.each(lookupFields.fk || [], function(i, fk) {
-            $(form).djangoFormField(fk).each(function() {
+    $inline.djangoFormsetForms().each(function (i, form) {
+        $.each(lookupFields.fk || [], function (i, fk) {
+            $(form).djangoFormField(fk).each(function () {
                 var $this = $(this), id = $this.attr('id');
                 // An autocomplete widget has already been initialized, return
                 if ($('#' + id + '-autocomplete').length) {
@@ -133,8 +133,8 @@ DJNesting.initAutocompleteFields = function(prefix, groupData) {
                 });
             });
         });
-        $.each(lookupFields.m2m || [], function(i, m2m) {
-            $(form).djangoFormField(m2m).each(function() {
+        $.each(lookupFields.m2m || [], function (i, m2m) {
+            $(form).djangoFormField(m2m).each(function () {
                 var $this = $(this), id = $this.attr('id');
                 // An autocomplete widget has already been initialized, return
                 if ($('#' + id + '-autocomplete').length) {
@@ -146,9 +146,9 @@ DJNesting.initAutocompleteFields = function(prefix, groupData) {
                 });
             });
         });
-        $.each(lookupFields.generic || [], function() {
+        $.each(lookupFields.generic || [], function () {
             var [contentType, objectId] = this;
-            $(form).djangoFormField(objectId).each(function() {
+            $(form).djangoFormField(objectId).each(function () {
                 var $this = $(this);
                 var index = $this.djangoFormIndex();
                 // An autocomplete widget has already been initialized, return
@@ -169,8 +169,8 @@ DJNesting.initAutocompleteFields = function(prefix, groupData) {
 // I very much regret that these are basically copy-pasted from django's
 // inlines.js, but they're hidden in closure scope so I don't have much choice.
 DJNesting.DjangoInlines = {
-    initPrepopulatedFields: function(row) {
-        row.find('.prepopulated_field').each(function() {
+    initPrepopulatedFields: function (row) {
+        row.find('.prepopulated_field').each(function () {
             var field = $(this),
                 input = (field.is(':input') ? field : field.find(':input')),
                 $input = grp$(input),
@@ -180,7 +180,7 @@ DJNesting.DjangoInlines = {
             if (!formPrefix || formPrefix.match(/__prefix__/)) {
                 return;
             }
-            $.each(dependencyList, function(i, fieldName) {
+            $.each(dependencyList, function (i, fieldName) {
                 dependencies.push('#id_' + formPrefix + fieldName);
             });
             if (dependencies.length) {
@@ -188,22 +188,22 @@ DJNesting.DjangoInlines = {
             }
         });
     },
-    reinitDateTimeShortCuts: function() {
+    reinitDateTimeShortCuts: function () {
         // Reinitialize the calendar and clock widgets by force
         if (typeof window.DateTimeShortcuts !== 'undefined') {
             $('.datetimeshortcuts').remove();
             DateTimeShortcuts.init();
         }
     },
-    updateSelectFilter: function($form) {
+    updateSelectFilter: function ($form) {
         // If any SelectFilter widgets are a part of the new form,
         // instantiate a new SelectFilter instance for it.
         if (typeof window.SelectFilter !== 'undefined') {
-            $form.find('.selectfilter').each(function(index, value) {
+            $form.find('.selectfilter').each(function (index, value) {
                 var namearr = value.name.split('-');
                 SelectFilter.init(value.id, namearr[namearr.length - 1], false);
             });
-            $form.find('.selectfilterstacked').each(function(index, value) {
+            $form.find('.selectfilterstacked').each(function (index, value) {
                 var namearr = value.name.split('-');
                 SelectFilter.init(value.id, namearr[namearr.length - 1], true);
             });
@@ -212,7 +212,7 @@ DJNesting.DjangoInlines = {
 };
 
 function patchSelectFilter() {
-    window.SelectFilter.init = (function(oldFn) {
+    window.SelectFilter.init = (function (oldFn) {
         return function init(field_id, field_name, is_stacked) {
             if (field_id.match(/\-empty\-/)) {
                 return;
@@ -226,7 +226,7 @@ function patchSelectFilter() {
 if (typeof window.SelectFilter !== 'undefined') {
     patchSelectFilter();
 } else {
-    setTimeout(function() {
+    setTimeout(function () {
         if (typeof window.SelectFilter !== 'undefined') {
             patchSelectFilter();
         }
@@ -243,12 +243,12 @@ djangoFuncs.forEach((funcName) => {
         if (typeof $.fn[funcName] === 'undefined') {
             return setTimeout(() => patchDjangoFunction(callCount++), 12);
         }
-        $.fn[funcName] = (function(oldFn) {
-            return function django_fn_patch()  {
+        $.fn[funcName] = (function (oldFn) {
+            return function django_fn_patch() {
                 return oldFn.apply(
                     this.filter(
                         ':not([id*="-empty-"]):not([id$="-empty"]):not([id*="__prefix__"])'),
-                        arguments);
+                    arguments);
             }
         }($.fn[funcName]));
     }(0));
@@ -268,12 +268,12 @@ grpFuncs.forEach((funcName) => {
         if (typeof window.grp === 'undefined' || typeof window.grp.jQuery.fn[funcName] === 'undefined') {
             return setTimeout(() => patchGrpFunction(callCount++), 12);
         }
-        window.grp.jQuery.fn[funcName] = (function(oldFn) {
-            return function grp_fn_patch()  {
+        window.grp.jQuery.fn[funcName] = (function (oldFn) {
+            return function grp_fn_patch() {
                 return oldFn.apply(
                     this.filter(
                         ':not([id*="-empty-"]):not([id$="-empty"]):not([id*="__prefix__"])'),
-                        arguments);
+                    arguments);
             }
         }(window.grp.jQuery.fn[funcName]));
     }(0));

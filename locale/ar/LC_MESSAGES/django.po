@@ -27,7 +27,7 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: templates/crown/main_layout.html:88
+#: templates/main_layout.html:88
 msgid "Home Page"
 msgstr "الصفحة الرئيسية"
 
@@ -58,78 +58,9 @@ msgstr "المدونات"
 msgid "Destinations"
 msgstr "الوجهات"
 
-msgid "who_we_are_summary"
-msgstr "العلامة التجارية البارزة في السياحه والسفر والتي جاءت لتلبي احتياجات المسافرين في الاردن وخارجها"
 
-
-#: templates/crown/index.html:88
-msgid "Exclusive offer for a limited time"
-msgstr "عرض حصري لفترة محدودة"
-
-msgid "Travel to Amman"
-msgstr "سافر إلى عمان"
-
-msgid "$100"
-msgstr "$١٠٠"
-
-msgid "Diverse trip"
-msgstr "رحلات متنوعه"
-
-msgid "Group trip"
-msgstr "رحلات المجموعات"
-
-msgid "Honeymoon trip"
-msgstr "رحلات شهر العسل"
-
-msgid "Turkey trip"
-msgstr "رحلات تركيا"
-
-msgid "Maldives trip"
-msgstr "رحلات المالديف"
-
-msgid "All"
-msgstr "الكل"
-
-msgid "Learn more"
-msgstr "اعرف اكثر"
-
-msgid "dummy_text"
+msgid "dummy_short_text"
 msgstr "لوريم ايبسوم دولار سيت أميت ,كونسيكتيتور أدايبا يسكينج أليايت,سيت دو أيوسمود تيمبور"
-
-msgid "Blog"
-msgstr "مدونه"
-
-msgid "Reviews"
-msgstr "تقييم العملاء"
-
-msgid "Jordan"
-msgstr "الاردن"
-
-msgid "Malaysia"
-msgstr "مالزيا"
-
-msgid "Turkey"
-msgstr "تركيا"
-
-#: templates/crown/contact_us.html:88
-msgid "Our address"
-msgstr "عنواننا"
-
-#: templates/crown/about_us.html:88
-msgid "aboutus_1"
-msgstr "العلامة التجارية البارزة في السياحه والسفر والتي جاءت لتلبي احتياجات المسافرين في الاردن وخارجها"
-
-msgid "aboutus_2"
-msgstr "تأسست الشركة في الاردن ، تقدم الشركة لعملائها السهولة والراحة التامة والحلول المتعددة لإجراء حجوزات الفنادق مع أكثر من 1.5 مليون فندق حول العالم ورحلات طيران إلى آلاف الوجهات مع أكثر من 450 من خطوط الطيران، بالإضافة إلى باقات عطلات متكاملة"
-
-msgid "aboutus_3"
-msgstr "كراون هي بوابتك لعالم السفر ووجهتك الأولى للتخطيط لرحلة تفوق التوقعات"
-
-msgid "aboutus_4"
-msgstr "فروعنا"
-
-msgid "aboutus_5"
-msgstr "الاردن ، مالزيا ، تركيا"
 
 msgid "subscribe_to_newsletter"
 msgstr "اشترك في نشرتنا الإخبارية"
@@ -155,47 +86,85 @@ msgstr "شكرا. تم الاشتراك بنجاح"
 msgid "invalid_request"
 msgstr "طلب غير صالح"
 
-msgid "Our Branches"
+#: templates/crown/index.html:88
+msgid "why_crown"
+msgstr "لماذا شركه كروان"
+
+msgid "who_we_are_summary"
+msgstr "العلامة التجارية البارزة في السياحه والسفر والتي جاءت لتلبي احتياجات المسافرين في الاردن وخارجها"
+
+msgid "amazing_travel"
+msgstr "تجربة سفر مذهلة"
+
+msgid "discover"
+msgstr "اكتشاف"
+
+msgid "book_your_trip"
+msgstr "احجز رحلتك"
+
+msgid "nice_support"
+msgstr "دعم ممتاز"
+
+msgid "tourist_trips"
+msgstr "الرحلات السياحيه"
+
+msgid "learn_ more"
+msgstr "اعرف اكثر"
+
+msgid "aboutus_1"
+msgstr "العلامة التجارية البارزة في السياحه والسفر والتي جاءت لتلبي احتياجات المسافرين في الاردن وخارجها"
+
+msgid "aboutus_2"
+msgstr "تأسست الشركة في الاردن ، تقدم الشركة لعملائها السهولة والراحة التامة والحلول المتعددة لإجراء حجوزات الفنادق مع أكثر من 1.5 مليون فندق حول العالم ورحلات طيران إلى آلاف الوجهات مع أكثر من 450 من خطوط الطيران، بالإضافة إلى باقات عطلات متكاملة"
+
+msgid "aboutus_3"
+msgstr "كراون هي بوابتك لعالم السفر ووجهتك الأولى للتخطيط لرحلة تفوق التوقعات"
+
+msgid "aboutus_4"
 msgstr "فروعنا"
 
-msgid "Our Trips"
-msgstr "رحلاتنا"
+msgid "aboutus_5"
+msgstr "الاردن ، مالزيا ، تركيا"
 
-msgid "Experience"
-msgstr "خبرة"
+msgid "crown"
+msgstr "كراون"
 
-msgid "Dynamic Product Inventory"
-msgstr "جرد المنتج الديناميكي"
+#: templates/crown/contact.html:88
+msgid "OUR ADDRESS"
+msgstr "عنواننا"
 
-msgid "Professional Team"
-msgstr "فريق فني"
+msgid "ADDRESS"
+msgstr "العنوان"
 
-msgid "Flexible Payment Methods"
-msgstr "طرق سداد مرنة"
+msgid "PHONE"
+msgstr "الهاتف"
 
-msgid "experience_text"
-msgstr "نحن نقدم منتجات للعلامات التجارية الرائدة في العالم. علاقاتنا مبنية على الثقة والموثوقية. نحن نقدم قاعدة تشغيل قانونية منخفضة المخاطر في جميع أنحاء العالم."
+msgid "EMAIL"
+msgstr "البريد الإلكتروني"
 
-msgid "productivity_text"
-msgstr "لدينا منتجات مبتكرة تديرها فرقنا ذات الخبرة في الوجهة ، مما يوفر دعم العملاء المحليين."
+#: templates/crown/contact.html:88
+msgid "OUR TEAM"
+msgstr "فريقنا"
 
-msgid "professional_text"
-msgstr "يتمتع فريقنا بمعرفة عالمية وخبرة محلية لتقديم أفضل المنتجات ذات المعايير الدولية."
+#: templates/trip/trips.html:88
+msgid "Details"
+msgstr "التفاصيل"
 
-msgid "payment_text"
-msgstr "اعتمادًا على خصائص واحتياجات عملك ، نقدم طرقًا وخططًا مختلفة للدفع."
+msgid "Cities"
+msgstr "المدن"
 
-msgid "HOTELS GLOBAL INVENTORY"
-msgstr "الجرد العالمي للفنادق"
+msgid "Places"
+msgstr "الأماكن السياحية"
 
-msgid "DISTRIBUTORS"
-msgstr "الموزعون"
+#: templates/blog/index.html:88
+msgid "Customer Reviews"
+msgstr "آراء العملاء"
 
-msgid "DESTINATIONS"
-msgstr "الأماكن"
+msgid "View Blog"
+msgstr "مشاهدة المدونة"
 
-msgid "DIRECTLY CONTRACTED HOTELS"
-msgstr "الفنادق المتعاقد عليها مباشرة"
+msgid "Posted by"
+msgstr "منشور من"
 
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"

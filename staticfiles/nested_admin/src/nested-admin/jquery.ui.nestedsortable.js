@@ -18,9 +18,9 @@ if (typeof $.fn.nearest != 'function') {
      * shortest distance from the search context element (in otherwords,
      * $.fn.closest(), in reverse).
      */
-    $.fn.nearest = function(selector) {
+    $.fn.nearest = function (selector) {
         var nearest = [], node = this, distance = 10000;
-        node.find(selector).each(function(){
+        node.find(selector).each(function () {
             var d = $(this).parentsUntil(node).length;
             if (d < distance) {
                 distance = d;
@@ -36,7 +36,7 @@ if (typeof $.fn.nearest != 'function') {
 var counter = 0;
 var expando = "djn" + ("" + Math.random()).replace(/\D/g, "");
 
-var createChildNestedSortable = function(parent, childContainer) {
+var createChildNestedSortable = function (parent, childContainer) {
     // Don't continue if the new element is the same as the old
     if (parent && parent.element && parent.element[0] == childContainer) {
         return;
@@ -81,7 +81,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
          *      new element will be inserted.
          * @return DOMElement - The new element.
          */
-        createContainerElement: function(parent) {
+        createContainerElement: function (parent) {
             return $(document.createElement('ol'));
         },
         // Selector which matches all container elements in the nestedSortable
@@ -101,8 +101,10 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         showErrorDiv: true,
         // if true only allows you to rearrange within its parent container
         keepInParent: false,
-        isAllowed: function(item, parent) { return true; },
-        canConnectWith: function(container1, container2, instance) {
+        isAllowed: function (item, parent) {
+            return true;
+        },
+        canConnectWith: function (container1, container2, instance) {
             var model1 = container1.data('inlineModel');
             var model2 = container2.data('inlineModel');
             if (model1 !== model2) {
@@ -120,8 +122,8 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
     },
 
-    _createWidget: function(options, element) {
-        var $element = $( element || this.defaultElement || this ),
+    _createWidget: function (options, element) {
+        var $element = $(element || this.defaultElement || this),
             dataOptions = $element.data('djnsortableOptions');
         element = $element[0];
         if (dataOptions) {
@@ -130,7 +132,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         return $.ui.djnsortable.prototype._createWidget.call(this, options, element);
     },
 
-    _create: function() {
+    _create: function () {
         if (this.element.data('uiNestedSortable')) {
             this.element.data('nestedSortable', this.element.data('uiNestedSortable'));
         }
@@ -156,9 +158,9 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             $document = $(document);
 
         var originalConnectWith = o.connectWith;
-        if (!originalConnectWith || typeof(originalConnectWith) == 'string') {
+        if (!originalConnectWith || typeof (originalConnectWith) == 'string') {
             this.options.connectWith = [];
-            if (typeof(originalConnectWith) == 'string') {
+            if (typeof (originalConnectWith) == 'string') {
                 var connected = this._connectWith();
                 for (var i = 0; i < connected.length; i++) {
                     this.addToConnectWith($(connected[i]));
@@ -166,10 +168,10 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             }
 
             // HACK!! FIX!! (django-specific logic)
-            $document.on('djnesting:init.nestedSortable', o.containerElementSelector, function(event) {
+            $document.on('djnesting:init.nestedSortable', o.containerElementSelector, function (event) {
                 createChildNestedSortable(self, this);
             });
-            this.element.find(o.containerElementSelector+':not(.subarticle-wrapper)').each(function(i, el) {
+            this.element.find(o.containerElementSelector + ':not(.subarticle-wrapper)').each(function (i, el) {
                 if ($(el).closest('[data-inline-formset]').attr('id').indexOf('-empty') > -1) {
                     return;
                 }
@@ -177,19 +179,19 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             });
         }
         $document.trigger('nestedSortable:created', [this]);
-        $document.on('nestedSortable:created.nestedSortable', function(e, instance) {
+        $document.on('nestedSortable:created.nestedSortable', function (e, instance) {
             instance.addToConnectWith(self.element);
             self.addToConnectWith(instance.element);
         });
     },
 
-    addToConnectWith: function(element) {
+    addToConnectWith: function (element) {
         var self = this,
-            $element = (typeof(element.selector) != 'undefined') ? element : $(element),
+            $element = (typeof (element.selector) != 'undefined') ? element : $(element),
             uniqueId;
 
         if ($element.length > 1) {
-            $element.each(function(i, el) {
+            $element.each(function (i, el) {
                 self.addToConnectWith($(el));
             });
             return;
@@ -208,7 +210,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         this._connectWithMap[uniqueId] = 1;
     },
 
-    _destroy: function() {
+    _destroy: function () {
         this.element
             .removeData("nestedSortable")
             .unbind(".nestedSortable");
@@ -241,8 +243,8 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
         var $itemElement = $(itemElement);
 
-        if (o.fixedNestingDepth && this._getLevel(this.currentItem) === 1+this._getLevel($itemElement)) {
-            $itemElement = (function() {
+        if (o.fixedNestingDepth && this._getLevel(this.currentItem) === 1 + this._getLevel($itemElement)) {
+            $itemElement = (function () {
                 var containerSel = o.containerElementSelector;
                 var $childItems = $itemElement.find('.djn-item');
                 if ($childItems.length != 1) {
@@ -265,12 +267,12 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
 
         if (itemElement != this.currentItem[0] //cannot intersect with itself
-            &&  this.placeholder[intersection == 1 ? "next" : "prev"]()[0] != itemElement //no useless actions that have been done before
-            &&  !$.contains(this.placeholder[0], itemElement) //no action if the item moved is the parent of the item checked
+            && this.placeholder[intersection == 1 ? "next" : "prev"]()[0] != itemElement //no useless actions that have been done before
+            && !$.contains(this.placeholder[0], itemElement) //no action if the item moved is the parent of the item checked
             && (this.options.type == 'semi-dynamic' ? !$.contains(this.element[0], itemElement) : true)
             && (!o.keepInParent || itemElement.parentNode == this.placeholder[0].parentNode) //only rearrange items within the same container
-                && (!o.fixedNestingDepth || (this._getLevel(this.currentItem) === this._getLevel($itemElement))) //maintain the nesting level of node
-                && (o.showErrorDiv || o.isAllowed.call(this, this.currentItem[0], itemElement.parentNode, this.placeholder))
+            && (!o.fixedNestingDepth || (this._getLevel(this.currentItem) === this._getLevel($itemElement))) //maintain the nesting level of node
+            && (o.showErrorDiv || o.isAllowed.call(this, this.currentItem[0], itemElement.parentNode, this.placeholder))
         ) {
             this.lastItemElement = itemElement;
             return intersection;
@@ -289,12 +291,12 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
 
 
         var o = this.options,
-        _parentItem = this.placeholder.closest(o.listItemSelector),
-        parentItem = (_parentItem.length && _parentItem.closest('.ui-sortable').length)
-                   ? _parentItem
-                   : null,
-        level = this._getLevel(this.placeholder),
-        childLevels = this._getChildLevels(this.helper);
+            _parentItem = this.placeholder.closest(o.listItemSelector),
+            parentItem = (_parentItem.length && _parentItem.closest('.ui-sortable').length)
+                ? _parentItem
+                : null,
+            level = this._getLevel(this.placeholder),
+            childLevels = this._getChildLevels(this.helper);
 
         var placeholderClassName = this.placeholder.attr('class');
         var phClassSearch = " " + placeholderClassName + " ";
@@ -347,7 +349,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
 
         // If the item is moved to the left, send it to its parent's level unless there are siblings below it.
         if (!o.fixedNestingDepth && parentItem != null && nextItem == null &&
-                (o.rtl && (this.positionAbs.left + this.helper.outerWidth() > parentItem.offset().left + parentItem.outerWidth()) ||
+            (o.rtl && (this.positionAbs.left + this.helper.outerWidth() > parentItem.offset().left + parentItem.outerWidth()) ||
                 !o.rtl && (this.positionAbs.left < parentItem.offset().left))) {
             parentItem.after(this.placeholder[0]);
             containerInstance = parentItem.closest(o.containerElementSelector).data(this.widgetName) || containerInstance;
@@ -357,9 +359,9 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
         // If the item is below a sibling and is moved to the right, make it a child of that sibling.
         else if (!o.fixedNestingDepth && previousItem != null && !previousItem.is('.djn-no-drag,.djn-thead') &&
-                    (o.rtl && (this.positionAbs.left + this.helper.outerWidth() < previousItem.offset().left + previousItem.outerWidth() - o.tabSize) ||
-                    !o.rtl && (this.positionAbs.left > previousItem.offset().left + o.tabSize))) {
-            this._isAllowed(previousItem, level, level+childLevels);
+            (o.rtl && (this.positionAbs.left + this.helper.outerWidth() < previousItem.offset().left + previousItem.outerWidth() - o.tabSize) ||
+                !o.rtl && (this.positionAbs.left > previousItem.offset().left + o.tabSize))) {
+            this._isAllowed(previousItem, level, level + childLevels);
 
             if (this.beyondMaxLevels > 0) {
                 return $.ui.djnsortable.prototype._contactContainers.apply(this, arguments);
@@ -380,9 +382,8 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
                 this.refreshPositions();
             }
             this._trigger("change", event, this._uiHash());
-        }
-        else {
-            this._isAllowed(parentItem, level, level+childLevels);
+        } else {
+            this._isAllowed(parentItem, level, level + childLevels);
         }
 
         $.ui.djnsortable.prototype._contactContainers.call(this, event);
@@ -394,13 +395,13 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         if (item && typeof item == 'object' && item.item) {
             this.lastRearrangedElement = item.item[0];
         }
-        if (item && typeof(item) == 'object' && item.item && this.placeholder.closest(o.nestedContainerSelector).length) {
+        if (item && typeof (item) == 'object' && item.item && this.placeholder.closest(o.nestedContainerSelector).length) {
             // This means we have been dropped into a nested container down a level
             // from the parent.
             var placeholderParentItem = this.placeholder.closest(o.listItemSelector);
             var comparisonElement = (this.direction == 'down')
-                                  ? placeholderParentItem.next(o.nestedContainerSelector)
-                                  : placeholderParentItem;
+                ? placeholderParentItem.next(o.nestedContainerSelector)
+                : placeholderParentItem;
             if (comparisonElement.length && comparisonElement[0] == item.item[0]) {
                 //Various things done here to improve the performance:
                 // 1. we create a setTimeout, that calls refreshPositions
@@ -410,8 +411,8 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
                 this.counter = this.counter ? ++this.counter : 1;
                 var counter = this.counter;
 
-                this._delay(function() {
-                    if(counter == this.counter) this.refreshPositions(!hardRefresh); //Precompute after each DOM insertion, NOT on mousemove
+                this._delay(function () {
+                    if (counter == this.counter) this.refreshPositions(!hardRefresh); //Precompute after each DOM insertion, NOT on mousemove
                 });
                 // The super method will pop the container out of its nested container,
                 // which we don't want.
@@ -421,13 +422,13 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         $.ui.djnsortable.prototype._rearrange.apply(this, arguments);
     },
 
-    _convertPositionTo: function(d, pos) {
+    _convertPositionTo: function (d, pos) {
         // Cache the top offset before rearrangement
         this.previousTopOffset = this.placeholder.offset().top;
         return $.ui.djnsortable.prototype._convertPositionTo.apply(this, arguments);
     },
 
-    _clear: function() {
+    _clear: function () {
         $.ui.djnsortable.prototype._clear.apply(this, arguments);
         // If lastRearrangedElement exists and is still attached to the document
         // (i.e., hasn't been removed)
@@ -459,7 +460,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         $.ui.djnsortable.prototype._mouseStop.apply(this, arguments);
     },
 
-    toArray: function(o) {
+    toArray: function (o) {
 
         o = $.extend(true, {}, this.options, o || {});
 
@@ -475,7 +476,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             "right": ($(o.listItemSelector, this.element).length + 1) * 2
         });
 
-        var _recursiveArray = function(item, depth, left) {
+        var _recursiveArray = function (item, depth, left) {
             var right = left + 1,
                 id,
                 pid;
@@ -483,11 +484,11 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             var $childItems = $(item).children(o.containerElementSelector).find(o.items);
 
             if ($childItems.length > 0) {
-                depth ++;
+                depth++;
                 $childItems.each(function () {
                     right = _recursiveArray($(this), depth, right);
                 });
-                depth --;
+                depth--;
             }
 
             id = ($(item).attr(o.attribute || 'id')).match(o.expression || (/(.+)[-=_](.+)/));
@@ -514,22 +515,24 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             left = _recursiveArray(this, sDepth + 1, left);
         });
 
-        ret = ret.sort(function(a,b){ return (a.left - b.left); });
+        ret = ret.sort(function (a, b) {
+            return (a.left - b.left);
+        });
 
         return ret;
     },
 
-    _clearEmpty: function(item) {
+    _clearEmpty: function (item) {
         if (this.options.doNotClear) {
             return;
         }
         var $item = $(item);
         var childContainers = $item.nearest(this.options.containerElementSelector);
-        childContainers.each(function(i, childContainer) {
+        childContainers.each(function (i, childContainer) {
             var $childContainer = $(childContainer);
             if (!$childContainer.children().length) {
                 var instance = $childContainer.data(this.widgetName);
-                if (typeof(instance) == 'object' && instance.destroy) {
+                if (typeof (instance) == 'object' && instance.destroy) {
                     instance.destroy();
                 }
                 $childContainer.remove();
@@ -540,7 +543,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
     },
 
-    _getLevel: function(item) {
+    _getLevel: function (item) {
 
         var level = 1,
             o = this.options, list;
@@ -558,10 +561,10 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         return level;
     },
 
-    _getChildLevels: function(parent, depth) {
+    _getChildLevels: function (parent, depth) {
         var self = this,
-        o = this.options,
-        result = 0;
+            o = this.options,
+            result = 0;
         depth = depth || 0;
 
         $(parent).nearest(o.containerElementSelector).first().find(o.items).each(function (index, child) {
@@ -584,19 +587,19 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         // Is the root protected?
         // Are we trying to nest under a no-nest?
         // Are we nesting too deep?
-        if (parentItem && typeof(parentItem) == 'object' && typeof(parentItem.selector) == 'undefined') {
+        if (parentItem && typeof (parentItem) == 'object' && typeof (parentItem.selector) == 'undefined') {
             parentItem = $(parentItem);
         }
 
         if (!o.isAllowed.call(this, this.currentItem, parentItem, this.placeholder) ||
             parentItem && parentItem.hasClass(o.disableNesting) ||
             o.protectRoot && (parentItem == null && !isRoot || isRoot && level > 1)) {
-                this.placeholder.addClass(o.errorClass);
-                if (maxLevels < levels && maxLevels != 0) {
-                    this.beyondMaxLevels = levels - maxLevels;
-                } else {
-                    this.beyondMaxLevels = 1;
-                }
+            this.placeholder.addClass(o.errorClass);
+            if (maxLevels < levels && maxLevels != 0) {
+                this.beyondMaxLevels = levels - maxLevels;
+            } else {
+                this.beyondMaxLevels = 1;
+            }
         } else {
             if (maxLevels < levels && maxLevels != 0) {
                 this.placeholder.addClass(o.errorClass);
@@ -614,7 +617,7 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         var self = this;
         for (var i = 0; i < origConnectWith.length; i++) {
             var $elements = $(origConnectWith[i]);
-            $elements.each(function(j, el) {
+            $elements.each(function (j, el) {
                 if (el == self.element[0]) {
                     return;
                 }
@@ -626,10 +629,10 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
         }
         return connectWith;
     },
-    _removeCurrentsFromItems: function() {
+    _removeCurrentsFromItems: function () {
         var list = this.currentItem.find(":data(sortable-item)");
-        for (var i=0; i < this.items.length; i++) {
-            for (var j=0; j < list.length; j++) {
+        for (var i = 0; i < this.items.length; i++) {
+            for (var j = 0; j < list.length; j++) {
                 if (list[j] == this.items[i].item[0]) {
                     this.items.splice(i, 1);
                     if (i >= this.items.length) {
@@ -639,10 +642,10 @@ $.widget("ui.nestedSortable", $.ui.djnsortable, {
             }
         }
     },
-    createContainerElement: function(parent) {
+    createContainerElement: function (parent) {
         if (!parent.childNodes) {
             throw new Error("Invalid element 'parent' passed to " +
-                            "createContainerElement.");
+                "createContainerElement.");
         }
         var newContainer = this.options.createContainerElement.apply(this, arguments);
         parent.appendChild(newContainer[0]);

@@ -494,6 +494,10 @@ th {
     padding: 0px;
 }
 
+.page_banner {
+    height: 600px;
+}
+
 @media only screen and (max-width: 575px) {
     #crown-features {
         padding: 2em 0;
@@ -606,6 +610,14 @@ th {
     .note-section h3 {
         font-size: small;
     }
+
+    .form1 {
+        display: none;
+    }
+
+    .page_banner {
+        height: 400px;
+    }
 }
 
 @media only screen and (min-width: 576px) {
@@ -618,6 +630,10 @@ th {
         .navbar_ .nav > li {
             padding-right: 0px !important;
             width: 9%;
+        }
+
+        .page_banner {
+            height: 400px;
         }
     }
 }

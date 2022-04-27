@@ -5,32 +5,66 @@
 
 {% load tags %}
 
+{% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
-    <div id="crown-contact" class="crown-section-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                    <h3>{% trans "Contact us" %}</h3>
+    <div class="not-front page-contacts">
+        <div id="google_map_wrapper" style="height: 300px;overflow: hidden;">
+            <div id="google_map" style="margin-top: -65px;">
+                <div class="map-frame row">
+                    <div class="col-md-12 text-center heading-section animate-box">
+                        <iframe src="https://www.google.com/maps/d/embed?mid=1Q8-hpTAsdXOi9ph2vYOgzEcVSFtjW65W&ehbc=2E312F"
+                                width="100%" height="480" style="pointer-events:none"></iframe>
+                    </div>
                 </div>
             </div>
-            <form action="#">
-                <div class="row animate-box">
-                    <div class="col-md-6">
-                        <img class="img-responsive" src="{% static 'images/globe.png' %}" alt="">
-                        <br><br>
+        </div>
+
+        <div id="content" class="contact_us">
+            <div class="container">
+
+                <div class="row">
+                    <div class="content-col col-sm-6">
+                        <h3>{% trans "OUR ADDRESS" %}</h3>
+                        <br>
+
+                        <h4>{% trans "ADDRESS" %}</h4>
+                        <p>
+                            <a class="link" style="text-decoration: none" href="https://goo.gl/maps/AJRF8bBtj9JHT1ZC6">Amman
+                                Jordan - 7th Circle Princess Sumaya Street</a>
+                        </p>
+
+                        <h4>{% trans "PHONE" %}</h4>
+                        <p>
+                            <a class="link" style="text-decoration: none" href="tel:1235-2355-98">00962790303111</a>
+                        </p>
+
+                        <h4>{% trans "EMAIL" %}</h4>
+                        <p>
+                            <a class="link" style="text-decoration: none" href="mailto: info@yoursite.com">info@crown-tourism.com</a>
+                        </p>
+
+                        <div class="social3_wrapper">
+                            <ul class="social3 clearfix">
+                                <li><a href="https://www.facebook.com/Crown.Travel2022/"><i class="fa fa-facebook"></i></a>
+                                </li>
+                                <li><a href="https://twitter.com/crown_tourism"><i class="fa fa-twitter"></i></a></li>
+                                <li><a href="https://www.linkedin.com/company/crowntourism"><i
+                                        class="fa fa-linkedin"></i></a></li>
+                                <li><a href="https://www.instagram.com/crowntourism/"><i
+                                        class="fa fa-instagram"></i></a>
+                                </li>
+                            </ul>
+                        </div>
+
+
                     </div>
-                    <div class="col-md-6">
-                        <h3 class="section-title">{% trans "Our address" %}</h3>
-                        <ul class="contact-info">
-                            <li><i class="icon-location-pin"></i><a href="https://goo.gl/maps/AJRF8bBtj9JHT1ZC6">Amman
-                                Jordan - 7th Circle Princess Sumaya Street</a></li>
-                            <li><i class="icon-phone2"></i><a href="tel:1235-2355-98">00962790303111</a></li>
-                            <li><i class="icon-mail"></i><a href="mailto: info@yoursite.com">info@crown-tourism.com<i
-                                    class="icon-mail"></i></a></li>
-                        </ul>
+                    <div class="content-col col-sm-6">
+                        <img src='{% static "images/people.png" %}' alt="" class="img1 img-responsive">
                     </div>
                 </div>
-            </form>
+
+
+            </div>
         </div>
     </div>
 {% endblock %}

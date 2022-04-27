@@ -2,7 +2,7 @@ import $ from 'jquery';
 
 var prefixCache = {};
 
-$.fn.djnData = function(name) {
+$.fn.djnData = function (name) {
     var inlineFormsetData = $(this).data('inlineFormset') || {},
         nestedOptions = inlineFormsetData.nestedOptions || {};
     if (!name) {
@@ -12,7 +12,7 @@ $.fn.djnData = function(name) {
     }
 };
 
-$.fn.djangoPrefixIndex = function() {
+$.fn.djangoPrefixIndex = function () {
     var $this = (this.length > 1) ? this.first() : this;
     var id = $this.attr('id'),
         name = $this.attr('name'),
@@ -60,7 +60,7 @@ $.fn.djangoPrefixIndex = function() {
     return [prefix, index];
 };
 
-$.fn.djangoFormPrefix = function() {
+$.fn.djangoFormPrefix = function () {
     var prefixIndex = this.djangoPrefixIndex();
     if (!prefixIndex || !prefixIndex[1]) {
         return null;
@@ -68,30 +68,32 @@ $.fn.djangoFormPrefix = function() {
     return prefixIndex[0] + '-' + prefixIndex[1] + '-';
 };
 
-$.fn.djangoFormIndex = function() {
+$.fn.djangoFormIndex = function () {
     var prefixIndex = this.djangoPrefixIndex();
     return (!prefixIndex || !prefixIndex[1]) ? null : parseInt(prefixIndex[1], 10);
 };
 
-$.fn.djangoFormsetPrefix = function() {
+$.fn.djangoFormsetPrefix = function () {
     var prefixIndex = this.djangoPrefixIndex();
     return (!prefixIndex) ? null : prefixIndex[0];
 };
 
-var filterDjangoFormsetForms = function(form, $group, formsetPrefix) {
+var filterDjangoFormsetForms = function (form, $group, formsetPrefix) {
     var formId = form.getAttribute('id'),
         formIndex = formId.substr(formsetPrefix.length + 1);
 
     // Check if form id matches /{prefix}-\d+/
-    if (formId.indexOf(formsetPrefix) !== 0) { return false; }
+    if (formId.indexOf(formsetPrefix) !== 0) {
+        return false;
+    }
     return (!formIndex.match(/\D/));
 };
 
 // Selects all initial forms within the same formset as the
 // element the method is being called on.
-$.fn.djangoFormsetForms = function() {
+$.fn.djangoFormsetForms = function () {
     var forms = [];
-    this.each(function() {
+    this.each(function () {
         var $this = $(this),
             formsetPrefix = $this.djangoFormsetPrefix(),
             $group = (formsetPrefix) ? $('#' + formsetPrefix + '-group') : null,
@@ -99,10 +101,10 @@ $.fn.djangoFormsetForms = function() {
 
         if (!formsetPrefix || !$group.length) return;
 
-        $forms = $group.find('.djn-inline-form').filter(function() {
+        $forms = $group.find('.djn-inline-form').filter(function () {
             return filterDjangoFormsetForms(this, $group, formsetPrefix);
         });
-        var sortedForms = $forms.toArray().sort(function(a, b) {
+        var sortedForms = $forms.toArray().sort(function (a, b) {
             return $(a).djangoFormIndex() - $(b).djangoFormIndex;
         });
         Array.prototype.push.apply(forms, sortedForms);
@@ -110,8 +112,8 @@ $.fn.djangoFormsetForms = function() {
     return this.pushStack(forms);
 };
 
-if (typeof($.djangoFormField) != 'function') {
-    $.djangoFormField = function(fieldName, prefix, index) {
+if (typeof ($.djangoFormField) != 'function') {
+    $.djangoFormField = function (fieldName, prefix, index) {
         var $empty = $([]), matches;
         if (matches = prefix.match(/^(.+)\-(\d+)\-$/)) {
             prefix = matches[1];
@@ -123,7 +125,7 @@ if (typeof($.djangoFormField) != 'function') {
         }
         var namePrefix = prefix + '-' + index + '-';
         if (fieldName == '*') {
-            return $('*[name^="' + namePrefix + '"]').filter(function() {
+            return $('*[name^="' + namePrefix + '"]').filter(function () {
                 var fieldPart = $(this).attr('name').substring(namePrefix.length);
                 return (fieldPart.indexOf('-') === -1);
             });
@@ -133,14 +135,16 @@ if (typeof($.djangoFormField) != 'function') {
             var $group = $('#' + prefix + '-group'),
                 fieldNameData = $group.djnData('fieldNames') || {};
             fieldName = fieldNameData[fieldName];
-            if (!fieldName) { return $empty; }
+            if (!fieldName) {
+                return $empty;
+            }
             $field = $('#id_' + namePrefix + fieldName);
         }
         return $field;
     };
 }
 
-if (typeof($.fn.djangoFormField) != 'function') {
+if (typeof ($.fn.djangoFormField) != 'function') {
     /**
      * Given a django model's field name, and the forms index in the
      * formset, returns the field's input element, or an empty jQuery
@@ -152,16 +156,16 @@ if (typeof($.fn.djangoFormField) != 'function') {
      * @return jQuery object containing the field's input element, or
      *         an empty jQuery object on failure
      */
-    $.fn.djangoFormField = function(fieldName, index) {
+    $.fn.djangoFormField = function (fieldName, index) {
         var prefixAndIndex = this.djangoPrefixIndex();
         var $empty = $([]);
         if (!prefixAndIndex) {
             return $empty;
         }
         var prefix = prefixAndIndex[0];
-        if (typeof(index) == 'undefined') {
+        if (typeof (index) == 'undefined') {
             index = prefixAndIndex[1];
-            if (typeof(index) == 'undefined') {
+            if (typeof (index) == 'undefined') {
                 return $empty;
             }
         }
@@ -169,9 +173,9 @@ if (typeof($.fn.djangoFormField) != 'function') {
     };
 }
 
-if (typeof($.fn.filterDjangoField) != 'function') {
+if (typeof ($.fn.filterDjangoField) != 'function') {
     var djRegexCache = {};
-    $.fn.filterDjangoField = function(prefix, fieldName, index) {
+    $.fn.filterDjangoField = function (prefix, fieldName, index) {
         var $field, fieldNameData;
         if (typeof index != 'undefined') {
             if (typeof index == 'string') {
@@ -182,19 +186,19 @@ if (typeof($.fn.filterDjangoField) != 'function') {
                 $field = $('#' + fieldId);
             }
         } else {
-            if (typeof(djRegexCache[prefix]) != 'object') {
+            if (typeof (djRegexCache[prefix]) != 'object') {
                 djRegexCache[prefix] = {};
             }
-            if (typeof(djRegexCache[prefix][fieldName]) == 'undefined') {
+            if (typeof (djRegexCache[prefix][fieldName]) == 'undefined') {
                 djRegexCache[prefix][fieldName] = new RegExp('^' + prefix + '-\\d+-' + fieldName + '$');
-            }            
-            $field = this.find('input[name$="' + fieldName + '"]').filter(function() {
+            }
+            $field = this.find('input[name$="' + fieldName + '"]').filter(function () {
                 return this.getAttribute('name').match(djRegexCache[prefix][fieldName]);
-            });          
+            });
         }
         if (!$field.length && (fieldName == 'pk' || fieldName == 'position')) {
             fieldNameData = $('#' + prefix + '-group').djnData('fieldNames') || {};
-            if (typeof(fieldNameData[fieldName]) && fieldNameData[fieldName] != fieldName) {
+            if (typeof (fieldNameData[fieldName]) && fieldNameData[fieldName] != fieldName) {
                 $field = $(this).filterDjangoField(prefix, fieldNameData[fieldName], index);
             }
         }

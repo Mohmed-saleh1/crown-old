@@ -26,12 +26,12 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: templates/crown/main_layout.html:88
+#: templates/main_layout.html:88
 msgid "Home Page"
 msgstr "Home Page"
 
 msgid "Tourist trip"
-msgstr ""
+msgstr "Tourist trip"
 
 msgid "en"
 msgstr "en"
@@ -57,77 +57,8 @@ msgstr "Blogs"
 msgid "Destinations"
 msgstr "Destinations"
 
-msgid "who_we_are_summary"
-msgstr "The prominent brand in tourism and travel, which came to meet the needs of travelers in Jordan and abroad"
-
-#: templates/crown/index.html:88
-msgid "Exclusive offer for a limited time"
-msgstr "Exclusive offer for a limited time"
-
-msgid "Travel to Amman"
-msgstr "Travel to Amman"
-
-msgid "$100"
-msgstr "$100"
-
-msgid "Diverse trip"
-msgstr "Diverse trip"
-
-msgid "Group trip"
-msgstr "Group trip"
-
-msgid "Honeymoon trip"
-msgstr "Honeymoon trip"
-
-msgid "Turkey trip"
-msgstr "Turkey Tours"
-
-msgid "Maldives trip"
-msgstr "Maldives flights"
-
-msgid "All"
-msgstr "All"
-
-msgid "Learn more"
-msgstr "Learn more"
-
-msgid "dummy_text"
-msgstr "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras faucibus lorem sed fermentum cursus. Fusce aliquet eros luctus ligula cursus"
-
-msgid "Blog"
-msgstr "Blog"
-
-msgid "Reviews"
-msgstr "Reviews"
-
-msgid "Jordan"
-msgstr "Jordan"
-
-msgid "Malaysia"
-msgstr "Malaysia"
-
-msgid "Turkey"
-msgstr "Turkey"
-
-#: templates/crown/contact_us.html:88
-msgid "Our address"
-msgstr "Our address"
-
-#: templates/crown/about_us.html:88
-msgid "aboutus_1"
-msgstr "The prominent brand in tourism and travel, which came to meet the needs of travelers in Jordan and abroad"
-
-msgid "aboutus_2"
-msgstr "The company was established in Jordan, the company offers its customers complete ease, comfort and multiple solutions to make hotel reservations with more than 1.5 million hotels around the world and flights to thousands of destinations with more than 450 airlines, in addition to integrated holiday packages"
-
-msgid "aboutus_3"
-msgstr "Crown is your gateway to the world of travel and your first destination to plan a trip that exceeds expectations"
-
-msgid "aboutus_4"
-msgstr "Our branches"
-
-msgid "aboutus_5"
-msgstr "Jordan, Malaysia, Turkey"
+msgid "dummy_short_text"
+msgstr "Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim."
 
 msgid "subscribe_to_newsletter"
 msgstr "Subscribe to our newsletter"
@@ -153,47 +84,85 @@ msgstr "Thanks. Subscribed Successfully"
 msgid "invalid_request"
 msgstr "Invalid request"
 
-msgid "Our Branches"
-msgstr "Our Branches"
+#: templates/crown/index.html:88
+msgid "why_crown"
+msgstr "WHY CROWN"
 
-msgid "Our Trips"
-msgstr "Our Trips"
+msgid "who_we_are_summary"
+msgstr "The prominent brand in tourism and travel, which came to meet the needs of travelers in Jordan and abroad"
 
-msgid "Experience"
-msgstr "Experience"
+msgid "amazing_travel"
+msgstr "Amazing Travel"
 
-msgid "Dynamic Product Inventory"
-msgstr "Dynamic Product Inventory"
+msgid "discover"
+msgstr "Discover"
 
-msgid "Professional Team"
-msgstr "Professional Team"
+msgid "book_your_trip"
+msgstr "Book Your Trip"
 
-msgid "Flexible Payment Methods"
-msgstr "Flexible Payment Methods"
+msgid "nice_support"
+msgstr "Nice Support"
 
-msgid "experience_text"
-msgstr "We have been delivering products for the world’s leading brands. Our relationships are built on trust and reliability. We offer a low-risk, legal operating base worldwide."
+msgid "tourist_trips"
+msgstr "TOURIST TRIPS"
 
-msgid "productivity_text"
-msgstr "We have innovative products operated by our experienced teams in-destination, providing local customer support."
+msgid "learn_ more"
+msgstr "See All"
 
-msgid "professional_text"
-msgstr "We have innovative products operated by our experienced teams in-destination, providing local customer support."
+msgid "aboutus_1"
+msgstr "The prominent brand in tourism and travel, which came to meet the needs of travelers in Jordan and abroad"
 
-msgid "payment_text"
-msgstr "Depending on the characteristics and needs of your business, we offer various payments methods and plans."
+msgid "aboutus_2"
+msgstr "The company was established in Jordan, the company offers its customers complete ease, comfort and multiple solutions to make hotel reservations with more than 1.5 million hotels around the world and flights to thousands of destinations with more than 450 airlines, in addition to integrated holiday packages"
 
-msgid "HOTELS GLOBAL INVENTORY"
-msgstr "HOTELS GLOBAL INVENTORY"
+msgid "aboutus_3"
+msgstr "Crown is your gateway to the world of travel and your first destination to plan a trip that exceeds expectations"
 
-msgid "DISTRIBUTORS"
-msgstr "DISTRIBUTORS"
+msgid "aboutus_4"
+msgstr "Our branches"
 
-msgid "DESTINATIONS"
-msgstr "DESTINATIONS"
+msgid "aboutus_5"
+msgstr "Jordan, Malaysia, Turkey"
 
-msgid "DIRECTLY CONTRACTED HOTELS"
-msgstr "DIRECTLY CONTRACTED HOTELS"
+msgid "crown"
+msgstr "Crown"
+
+#: templates/crown/contact.html:88
+msgid "OUR ADDRESS"
+msgstr "OUR ADDRESS"
+
+msgid "ADDRESS"
+msgstr "ADDRESS"
+
+msgid "PHONE"
+msgstr "THE PHONE"
+
+msgid "EMAIL"
+msgstr "THE EMAIL"
+
+#: templates/crown/contact.html:88
+msgid "OUR TEAM"
+msgstr "OUR TEAM"
+
+#: templates/trip/trips.html:88
+msgid "Details"
+msgstr "Details"
+
+msgid "Cities"
+msgstr "Cities"
+
+msgid "Places"
+msgstr "Places"
+
+#: templates/blog/index.html:88
+msgid "Customer Reviews"
+msgstr "Customer Reviews"
+
+msgid "View Blog"
+msgstr "View Blog"
+
+msgid "Posted by"
+msgstr "Posted by"
 
 #: venv/lib/python3.8/site-packages/django/contrib/messages/apps.py:7
 msgid "Messages"

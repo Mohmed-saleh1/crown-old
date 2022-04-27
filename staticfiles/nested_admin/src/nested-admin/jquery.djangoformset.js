@@ -47,7 +47,7 @@ class DjangoFormset {
         this.$inline.find('.djn-items:not([id*="-empty"])').trigger('djnesting:init');
 
         // initialize nested formsets
-        this.$inline.find('.djn-group[id$="-group"][id^="' + this.prefix + '"][data-inline-formset]:not([id*="-empty"])').each(function() {
+        this.$inline.find('.djn-group[id$="-group"][id^="' + this.prefix + '"][data-inline-formset]:not([id*="-empty"])').each(function () {
             $(this)[pluginName]();
         });
 
@@ -57,6 +57,7 @@ class DjangoFormset {
 
         $(document).trigger('djnesting:initialized', [this.$inline, this]);
     }
+
     _setupPolymorphic() {
         if (!this.opts.childTypes) {
             throw Error('The polymorphic fieldset options.childTypes is not defined!');
@@ -81,6 +82,7 @@ class DjangoFormset {
             this._initializeForm('#' + this.prefix + '-' + i);
         }
     }
+
     _initializeForm(form) {
         var $form = $(form);
         var formPrefix = $form.djangoFormPrefix();
@@ -92,18 +94,19 @@ class DjangoFormset {
         var totalForms = this.mgmtVal('TOTAL_FORMS');
         var self = this;
         var hideRemoveButton = (totalForms <= minForms);
-        this.$inline.djangoFormsetForms().each(function() {
+        this.$inline.djangoFormsetForms().each(function () {
             var showHideMethod = (hideRemoveButton) ? 'hide' : 'show';
             $(this).find(self.opts.removeButtonSelector)[showHideMethod]();
         });
     }
+
     _bindEvents($el) {
         var self = this;
         if (typeof $el == 'undefined') {
             $el = this.$inline;
         }
         const $addButton = $el.find(this.opts.addButtonSelector);
-        $addButton.off('click.djnesting').on('click.djnesting', function(e) {
+        $addButton.off('click.djnesting').on('click.djnesting', function (e) {
             e.preventDefault();
             e.stopPropagation();
             const $menu = $(this).next('.polymorphic-type-menu');
@@ -115,13 +118,14 @@ class DjangoFormset {
                         $menu.hide();
                         $(document).off('click', hideMenu);
                     }
+
                     $(document).on('click', hideMenu);
                 }
                 $menu.show();
             }
         });
         const $menuButtons = $addButton.parent().find('> .polymorphic-type-menu a');
-        $menuButtons.off('click.djnesting').on('click.djnesting', function(e) {
+        $menuButtons.off('click.djnesting').on('click.djnesting', function (e) {
             e.preventDefault();
             e.stopPropagation();
             const polymorphicType = $(this).attr('data-type');
@@ -131,16 +135,16 @@ class DjangoFormset {
                 $menu.hide();
             }
         });
-        $el.find(this.opts.removeButtonSelector).filter(function() {
+        $el.find(this.opts.removeButtonSelector).filter(function () {
             return !$(this).closest('.djn-empty-form').length;
-        }).off('click.djnesting').on('click.djnesting', function(e) {
+        }).off('click.djnesting').on('click.djnesting', function (e) {
             e.preventDefault();
             e.stopPropagation();
             var $form = $(this).closest(self.opts.formClassSelector);
             self.remove($form);
         });
 
-        var deleteClickHandler = function(e) {
+        var deleteClickHandler = function (e) {
             e.preventDefault();
             e.stopImmediatePropagation();
             var $form = $(this).closest(self.opts.formClassSelector);
@@ -153,11 +157,14 @@ class DjangoFormset {
         };
 
         var $deleteButton = $el.find(this.opts.deleteButtonSelector)
-           .filter(function() { return !$(this).closest('.djn-empty-form').length; });
+            .filter(function () {
+                return !$(this).closest('.djn-empty-form').length;
+            });
 
         $deleteButton.off('click.djnesting').on('click.djnesting', deleteClickHandler);
         $deleteButton.find('[id$="-DELETE"]').on('mousedown.djnesting', deleteClickHandler);
     }
+
     remove(form) {
         var $form = $(form);
         var totalForms = this.mgmtVal('TOTAL_FORMS');
@@ -183,7 +190,7 @@ class DjangoFormset {
 
         var self = this;
         var hideRemoveButton = (totalForms <= minForms);
-        this.$inline.djangoFormsetForms().each(function() {
+        this.$inline.djangoFormsetForms().each(function () {
             var showHideMethod = (hideRemoveButton) ? 'hide' : 'show';
             $(this).find(self.opts.removeButtonSelector)[showHideMethod]();
         });
@@ -194,6 +201,7 @@ class DjangoFormset {
         // Also fire using the events that were added in Django 1.9
         $(document).trigger('formset:removed', [$form, this.prefix]);
     }
+
     delete(form) {
         var self = this,
             $form = $(form),
@@ -213,10 +221,10 @@ class DjangoFormset {
         }
         $form.addClass(this.opts.predeleteClass);
 
-        $form.find('.djn-group').each(function() {
+        $form.find('.djn-group').each(function () {
             var $childInline = $(this);
             var childFormset = $childInline.djangoFormset();
-            $childInline.djangoFormsetForms().each(function() {
+            $childInline.djangoFormsetForms().each(function () {
                 if ($(this).hasClass(self.opts.predeleteClass)) {
                     $(this).data('alreadyDeleted', true);
                 } else {
@@ -224,7 +232,7 @@ class DjangoFormset {
                 }
             });
         });
-        $form.find('.cropduster-form').each(function() {
+        $form.find('.cropduster-form').each(function () {
             var formPrefix = $(this).djangoFormsetPrefix() + '-0-';
             var $deleteInput = $('#id_' + formPrefix + 'DELETE');
             $deleteInput.attr('checked', 'checked');
@@ -236,6 +244,7 @@ class DjangoFormset {
         $(document).trigger('djnesting:mutate', [this.$inline]);
         $(document).trigger('formset:deleted', [$form, this.prefix]);
     }
+
     undelete(form) {
         var $form = $(form),
             formPrefix = $form.djangoFormPrefix(),
@@ -252,10 +261,10 @@ class DjangoFormset {
             $form.removeClass(this.opts.predeleteClass);
         }
         $form.data('alreadyDeleted', false);
-        $form.find('.djn-group').each(function() {
+        $form.find('.djn-group').each(function () {
             var $childInline = $(this);
             var childFormset = $childInline.djangoFormset();
-            $childInline.djangoFormsetForms().each(function() {
+            $childInline.djangoFormsetForms().each(function () {
                 if ($(this).data('alreadyDeleted')) {
                     $(this).data('alreadyDeleted', false);
                 } else {
@@ -263,7 +272,7 @@ class DjangoFormset {
                 }
             });
         });
-        $form.find('.cropduster-form').each(function() {
+        $form.find('.cropduster-form').each(function () {
             var formPrefix = $(this).djangoFormsetPrefix() + '-0-';
             var $deleteInput = $('#id_' + formPrefix + 'DELETE');
             $deleteInput.removeAttr('checked');
@@ -275,6 +284,7 @@ class DjangoFormset {
         $(document).trigger('djnesting:mutate', [this.$inline]);
         $(document).trigger('formset:undeleted', [$form, this.prefix]);
     }
+
     add(spliceIndex, ctype) {
         var self = this;
         const $template = (ctype) ? $(`#${this.prefix}-empty-${ctype}`) : this._$template;
@@ -283,10 +293,10 @@ class DjangoFormset {
         // For django-grappelli >= 2.14, where the grp.jQuery instance is not
         // the same as django.jQuery, we must copy any prepopulated_field
         // dependency data from grp.jQuery to the cloned nodes.
-        grp$($template).find(':data(dependency_ids)').each(function() {
-          const id = $(this).attr('id');
-          const $el = $form.find(`#${id}`);
-          grp$($el).data($.extend({}, $el.data(), grp$(this).data()));
+        grp$($template).find(':data(dependency_ids)').each(function () {
+            const id = $(this).attr('id');
+            const $el = $form.find(`#${id}`);
+            grp$($el).data($.extend({}, $el.data(), grp$(this).data()));
         });
 
         var index = this.mgmtVal('TOTAL_FORMS');
@@ -363,13 +373,13 @@ class DjangoFormset {
                 toggle_handler_slctr: '.grp-collapse-handler:first',
                 closed_css: 'closed grp-closed',
                 open_css: 'open grp-open',
-                on_toggle: function() {
+                on_toggle: function () {
                     $(document).trigger('djnesting:toggle', [self.$inline]);
                 }
             });
         }
         if (typeof $.fn.curated_content_type == 'function') {
-            $form.find('.curated-content-type-select').each(function() {
+            $form.find('.curated-content-type-select').each(function () {
                 $(this).curated_content_type();
             });
         }
@@ -378,15 +388,15 @@ class DjangoFormset {
         this._bindEvents($form);
 
         if (ctype) {
-          const formsetModelClassName = this.$inline.djnData('inlineModel');
-          const inlineModelClassName = $form.attr('data-inline-model');
-          const $buttons = $form.find(`.djn-model-${formsetModelClassName}`);
-          $buttons.addClass(`djn-model-${inlineModelClassName}`);
-          $form.addClass(`djn-dynamic-form-${inlineModelClassName}`);
+            const formsetModelClassName = this.$inline.djnData('inlineModel');
+            const inlineModelClassName = $form.attr('data-inline-model');
+            const $buttons = $form.find(`.djn-model-${formsetModelClassName}`);
+            $buttons.addClass(`djn-model-${inlineModelClassName}`);
+            $form.addClass(`djn-dynamic-form-${inlineModelClassName}`);
         }
 
         // find any nested formsets
-        $form.find('.djn-group[id$="-group"][id^="' + this.prefix + '"][data-inline-formset]:not([id*="-empty"])').each(function() {
+        $form.find('.djn-group[id$="-group"][id^="' + this.prefix + '"][data-inline-formset]:not([id*="-empty"])').each(function () {
             $(this)[pluginName]();
         });
 
@@ -399,12 +409,15 @@ class DjangoFormset {
 
         return $form;
     }
+
     _fillGap(index, isInitial) {
         var $initialForm, $newForm;
         var formsets = this.$inline.djangoFormsetForms().toArray();
         // Sort formsets in index order, so that we get the last indexed form for the swap.
-        formsets.sort(function(a, b) { return $(a).djangoFormIndex() - $(b).djangoFormIndex(); });
-        formsets.forEach(function(form) {
+        formsets.sort(function (a, b) {
+            return $(a).djangoFormIndex() - $(b).djangoFormIndex();
+        });
+        formsets.forEach(function (form) {
             var $form = $(form);
             var i = $form.djangoFormIndex();
             if (i <= index) {
@@ -427,7 +440,7 @@ class DjangoFormset {
         DJNesting.updateFormAttributes($form, oldFormPrefixRegex, '$1' + this.prefix + '-' + index);
 
         // Update prefixes on nested DjangoFormset objects
-        $form.find('.djn-group').each(function() {
+        $form.find('.djn-group').each(function () {
             var $childInline = $(this);
             var childFormset = $childInline.djangoFormset();
             childFormset.prefix = $childInline.djangoFormsetPrefix();
@@ -439,6 +452,7 @@ class DjangoFormset {
             this._fillGap(oldIndex, false);
         }
     }
+
     _makeRoomForInsert() {
         var initialFormCount = this.mgmtVal('INITIAL_FORMS'),
             totalFormCount = this.mgmtVal('TOTAL_FORMS'),
@@ -455,7 +469,7 @@ class DjangoFormset {
         DJNesting.updateFormAttributes($existingForm, oldFormPrefixRegex, '$1' + this.prefix + '-' + totalFormCount);
 
         // Update prefixes on nested DjangoFormset objects
-        $existingForm.find('.djn-group').each(function() {
+        $existingForm.find('.djn-group').each(function () {
             var $childInline = $(this);
             var childFormset = $childInline.djangoFormset();
             childFormset.prefix = $childInline.djangoFormsetPrefix();
@@ -463,6 +477,7 @@ class DjangoFormset {
 
         $(document).trigger('djnesting:attrchange', [this.$inline, $existingForm]);
     }
+
     /**
      * Splice a form into the current formset at new position `index`.
      */
@@ -509,9 +524,9 @@ class DjangoFormset {
                         $form.attr('data-is-initial', 'false');
                         isInitial = false;
                         // Set initial form counts to 0 on nested DjangoFormsets
-                        setTimeout(function() {
+                        setTimeout(function () {
                             $form.find('[name^="' + $form.djangoFormPrefix() + '"][name$="-INITIAL_FORMS"]')
-                                 .val('0').trigger('change');
+                                .val('0').trigger('change');
                         }, 0);
                     }
                 }
@@ -528,7 +543,7 @@ class DjangoFormset {
             DJNesting.updateFormAttributes($form, oldFormPrefixRegex, '$1' + newFormsetPrefix + '-' + newIndex);
 
             // Update prefixes on nested DjangoFormset objects
-            $form.find('.djn-group').each(function() {
+            $form.find('.djn-group').each(function () {
                 var $childInline = $(this);
                 var childFormset = $childInline.djangoFormset();
                 childFormset.prefix = $childInline.djangoFormsetPrefix();
@@ -550,6 +565,7 @@ class DjangoFormset {
             $(document).trigger('djnesting:mutate', [this.$inline]);
         }
     }
+
     mgmtVal(name, newValue) {
         var $field = this.$inline.find('#id_' + this.prefix + '-' + name);
         if (typeof newValue == 'undefined') {
@@ -560,7 +576,7 @@ class DjangoFormset {
     }
 }
 
-$.fn[pluginName] = function() {
+$.fn[pluginName] = function () {
     var options, fn, args;
     var $el = this.eq(0);
 

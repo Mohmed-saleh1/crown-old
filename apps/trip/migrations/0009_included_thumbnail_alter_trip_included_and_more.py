@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('hotel', '0003_alter_hotel_meals'),
         ('trip', '0008_included_triphotel_alter_city_options_and_more'),
@@ -19,12 +18,14 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='trip',
             name='included',
-            field=models.ManyToManyField(blank=True, related_name='trip_included', through='trip.TripIncluded', to='trip.included'),
+            field=models.ManyToManyField(blank=True, related_name='trip_included', through='trip.TripIncluded',
+                                         to='trip.included'),
         ),
         migrations.AlterField(
             model_name='trip',
             name='not_included',
-            field=models.ManyToManyField(blank=True, related_name='trip_not_included', through='trip.TripNotIncluded', to='trip.included'),
+            field=models.ManyToManyField(blank=True, related_name='trip_not_included', through='trip.TripNotIncluded',
+                                         to='trip.included'),
         ),
         migrations.AlterField(
             model_name='triphotel',
@@ -44,6 +45,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='triphotelgroup',
             name='hotels',
-            field=models.ManyToManyField(blank=True, related_name='hotel_group', through='trip.TripHotel', to='hotel.hotel'),
+            field=models.ManyToManyField(blank=True, related_name='hotel_group', through='trip.TripHotel',
+                                         to='hotel.hotel'),
         ),
     ]

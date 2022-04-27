@@ -4,7 +4,6 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('trip', '0012_alter_destination_options_alter_triphotel_options_and_more'),
     ]

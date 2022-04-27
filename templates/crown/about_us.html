@@ -5,42 +5,214 @@
 
 {% load tags %}
 
+{% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
-    <div id="crown-contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                    <h3>{% trans "Who we are" %}</h3>
-                </div>
-            </div>
-            <form class="row" action="#">
-                <div class="row animate-box" style="padding: 10px">
-                    <div class="col-md-6">
-                        <div class="col-md-12"><img class="img-responsive"
-                                                    src="{% static 'images/office-3.png' %}"
-                                                    alt=""></div>
-                        <br><br>
-                    </div>
-                    <div class="col-md-6">
-                        <h3 class="section-title">{% trans "Crown" %}</h3>
-                        <p>{% trans "aboutus_1" %}</p>
-                        <p>{% trans "aboutus_2" %}</p>
-                        <p>{% trans "aboutus_3" %}</p>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-    <div id="crown-branches">
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                <h3>{% trans "Our Branches" %}</h3>
+    <div class="page-about">
+        <div class="page_banner">
+            <div class="parallax">
+                <div class="overlay"></div>
             </div>
         </div>
-        <div class="map-frame row">
-            <div class="col-md-10  col-md-offset-1 text-center heading-section animate-box">
-                <iframe src="https://www.google.com/maps/d/embed?mid=1Q8-hpTAsdXOi9ph2vYOgzEcVSFtjW65W&ehbc=2E312F"
-                        width="100%" height="480"></iframe>
+
+        <div id="why1">
+            <div class="container">
+
+                <h2 class="animated">{% translate 'why_crown' %}</h2>
+
+                <div class="title1 animated">{% translate 'who_we_are_summary' %}</div>
+
+                <br><br>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="200">
+                            <div class="thumbnail clearfix">
+                                <a href="#">
+                                    <figure class="">
+                                        <img src='{% static "images/why1.png" %}' alt="" class="img1 img-responsive">
+                                        <img src='{% static "images/why1_hover.png" %}' alt=""
+                                             class="img2 img-responsive">
+                                    </figure>
+                                    <div class="caption">
+                                        <div class="txt1">{% translate 'amazing_travel' %}</div>
+                                        <div class="txt2">{% translate 'dummy_short_text' %}</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="300">
+                            <div class="thumbnail clearfix">
+                                <a href="#">
+                                    <figure class="">
+                                        <img src='{% static "images/why2.png" %}' alt="" class="img1 img-responsive">
+                                        <img src='{% static "images/why2_hover.png" %}' alt=""
+                                             class="img2 img-responsive">
+                                    </figure>
+                                    <div class="caption">
+                                        <div class="txt1">{% translate 'discover' %}</div>
+                                        <div class="txt2">{% translate 'dummy_short_text' %}</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="400">
+                            <div class="thumbnail clearfix">
+                                <a href="#">
+                                    <figure class="">
+                                        <img src='{% static "images/why3.png" %}' alt="" class="img1 img-responsive">
+                                        <img src='{% static "images/why3_hover.png" %}' alt=""
+                                             class="img2 img-responsive">
+                                    </figure>
+                                    <div class="caption">
+                                        <div class="txt1">{% translate 'book_your_trip' %}</div>
+                                        <div class="txt2">{% translate 'dummy_short_text' %}</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="500">
+                            <div class="thumbnail clearfix">
+                                <a href="#">
+                                    <figure class="">
+                                        <img src='{% static "images/why4.png" %}' alt="" class="img1 img-responsive">
+                                        <img src='{% static "images/why4_hover.png" %}' alt=""
+                                             class="img2 img-responsive">
+                                    </figure>
+                                    <div class="caption">
+                                        <div class="txt1">{% translate 'nice_support' %}</div>
+                                        <div class="txt2">{% translate 'dummy_short_text' %}</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="happy1">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-md-push-6">
+                        <div class="content">
+                            <div class="txt1 animated" data-animation="fadeIn"
+                                 data-animation-delay="100">{% translate 'crown' %}
+                            </div>
+                            <div class="txt2 animated" data-animation="fadeIn"
+                                 data-animation-delay="150">{% trans "aboutus_1" %}</div>
+                            <div class="txt3 animated" data-animation="fadeIn" data-animation-delay="200">
+                                <p>{% trans "aboutus_2" %}</p>
+                                <p>{% trans "aboutus_3" %}</p>
+                            </div>
+
+                            <div class="distance1 animated" data-animation="fadeInUp" data-animation-delay="0">
+                                <div class="txt">Flights | الرحلات الجوية</div>
+                                <div class="bg">
+                                    <div class="animated-distance" data-num="5000" data-duration="1300"
+                                         data-animation-delay="0"><span></span></div>
+                                </div>
+                            </div>
+
+                            <div class="distance1 animated" data-animation="fadeInUp" data-animation-delay="100">
+                                <div class="txt">Hotels | الفنادق</div>
+                                <div class="bg">
+                                    <div class="animated-distance" data-num="300" data-duration="1300"
+                                         data-animation-delay="100"><span></span></div>
+                                </div>
+                            </div>
+
+                            <div class="distance1 animated" data-animation="fadeInUp" data-animation-delay="200">
+                                <div class="txt">Countries | البلدان</div>
+                                <div class="bg">
+                                    <div class="animated-distance" data-num="20" data-duration="1300"
+                                         data-animation-delay="200"><span></span></div>
+                                </div>
+                            </div>
+
+                            <div class="distance1 animated" data-animation="fadeInUp" data-animation-delay="300">
+                                <div class="txt">Places | الأماكن السياحية</div>
+                                <div class="bg">
+                                    <div class="animated-distance" data-num="20" data-duration="1300"
+                                         data-animation-delay="200"><span></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-md-pull-6 animated" data-animation="fadeInLeft"
+                         data-animation-delay="200">
+                        <img src='{% static "images/plane.png" %}' alt="" class="img1 img-responsive">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="team1">
+            <div class="container">
+                <h2 class="animated">{% translate 'OUR TEAM' %}</h2>
+                <br>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="thumb3 animated" data-animation="flipInY" data-animation-delay="300">
+                            <div class="thumbnail clearfix">
+                                <figure class="">
+                                    <img src="http://via.placeholder.com/262x257" alt="" class="img-responsive">
+                                    <div class="over">Marketing Manager | مدير تسويق</div>
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">Jynda Martin | جيندا مارتن</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb3 animated" data-animation="flipInY" data-animation-delay="400">
+                            <div class="thumbnail clearfix">
+                                <figure class="">
+                                    <img src="http://via.placeholder.com/262x257" alt="" class="img-responsive">
+                                    <div class="over">Marketing Manager | مدير تسويق</div>
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">Jynda Martin | جيندا مارتن</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb3 animated" data-animation="flipInY" data-animation-delay="500">
+                            <div class="thumbnail clearfix">
+                                <figure class="">
+                                    <img src="http://via.placeholder.com/262x257" alt="" class="img-responsive">
+                                    <div class="over">Marketing Manager | مدير تسويق</div>
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">Jynda Martin | جيندا مارتن</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="thumb3 animated" data-animation="flipInY" data-animation-delay="600">
+                            <div class="thumbnail clearfix">
+                                <figure class="">
+                                    <img src="http://via.placeholder.com/262x257" alt="" class="img-responsive">
+                                    <div class="over">Marketing Manager | مدير تسويق</div>
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">Jynda Martin | جيندا مارتن</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
             </div>
         </div>
     </div>

@@ -25,11 +25,11 @@ function updatePositions(prefix) {
         parentPkVal = parentPkField.val();
     }
 
-    if (groupFkName && typeof(parentPkVal) != 'undefined') {
+    if (groupFkName && typeof (parentPkVal) != 'undefined') {
         $group.filterDjangoField(prefix, groupFkName).val(parentPkVal).trigger('change');
     }
 
-    $group.find('.djn-inline-form').each(function() {
+    $group.find('.djn-inline-form').each(function () {
         if (!this.id || this.id.substr(-6) == '-empty') {
             return true; // Same as continue
         }
@@ -61,7 +61,7 @@ function updatePositions(prefix) {
         // position is being updated if
         // a) the field has a value
         // b) if the field is not exluded with sortable_excludes (e.g. with default values)
-        $fields.each(function() {
+        $fields.each(function () {
             var $field = $(this);
             if (!$field.is(':input[type!=radio][type!=checkbox],input:checked')) {
                 return;
@@ -104,7 +104,7 @@ function createSortable($group) {
         items: '> .djn-item',
         forcePlaceholderSize: true,
         placeholder: {
-            element: function($currentItem) {
+            element: function ($currentItem) {
                 var el = $(document.createElement($currentItem[0].nodeName))
                     .addClass($currentItem[0].className + ' ui-sortable-placeholder')
                     .removeClass('ui-sortable-helper')[0];
@@ -117,7 +117,7 @@ function createSortable($group) {
                     var $originalTd = $originalTr.children('.djn-td').eq(0);
                     var tdTagName = $originalTd.prop('tagName').toLowerCase();
                     var numColumns = 0;
-                    $originalTr.children('.djn-td').each(function(i, td) {
+                    $originalTr.children('.djn-td').each(function (i, td) {
                         numColumns += parseInt($(td).attr('colspan'), 10) || 1;
                     });
                     $tr.append($(`<${tdTagName} colspan="${numColumns}" class="djn-td grp-td"></${tdTagName}>`));
@@ -126,7 +126,7 @@ function createSortable($group) {
 
                 return el;
             },
-            update: function(instance, $placeholder) {
+            update: function (instance, $placeholder) {
                 var $currItem = instance.currentItem;
                 if (!$currItem) {
                     return;
@@ -166,7 +166,7 @@ function createSortable($group) {
         connectWith: '.djn-items',
         tolerance: 'intersection',
         // Don't allow dragging beneath an inline that is marked for deletion
-        isAllowed: function(currentItem, parentItem) {
+        isAllowed: function (currentItem, parentItem) {
             if (parentItem && parentItem.hasClass('predelete')) {
                 return false;
             }
@@ -187,22 +187,22 @@ function createSortable($group) {
         containerElementSelector: '.djn-items',
         // The selector for ALL list items in the nested sortable.
         listItemSelector: '.djn-item',
-        start: function(event, ui) {
+        start: function (event, ui) {
             ui.item.addClass('djn-item-dragging');
             ui.item.show();
         },
-        stop: function(event, ui) {
+        stop: function (event, ui) {
             ui.item.removeClass('djn-item-dragging');
         },
         /**
          * Triggered when a sortable is dropped into a container
          */
-        receive: function(event, ui) {
+        receive: function (event, ui) {
             var $inline = $(this).closest('.djn-group');
             $inline.djangoFormset().spliceInto(ui.item);
             updatePositions(ui.item.djangoFormsetPrefix());
         },
-        update: function(event, ui) {
+        update: function (event, ui) {
             // Ensure that <div class='djn-item djn-no-drag'/>
             // is the first child of the djn-items. If there
             // is another <div class='djn-item'/> before the

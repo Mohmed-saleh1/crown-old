@@ -2,89 +2,113 @@
 
 {% load static %}
 {% load i18n %}
+
 {% load tags %}
 
+{% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
-    <div class="crown-hero crown-hero-trip">
-        <div class="crown-overlay crown-overlay-trip"></div>
-        <div class="crown-cover crown-cover-trip" data-stellar-background-ratio="0.5"
-             style="background-image: url({% image_url trips.0.thumbnail %});">
-            <div class="desc">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-5 col-md-5"></div>
-                        <div class="desc2 animate-box">
-                            <div class="col-sm-12 col-md-12">
-                                {% get_current_language as CURRENT_LANGUAGE %}
-                                {% if 'ar' == CURRENT_LANGUAGE %}
-                                    <h2>{{ triptype.name_ar }}</h2>
-                                    <h3>{{ triptype.description_ar }}</h3>
-                                {% else %}
-                                    <h2>{{ triptype.name_en }}</h2>
-                                    <h3>{{ triptype.description_en }}</h3>
-                                {% endif %}
+    <div class="page-cruises page-trips">
+        <div class="page_banner">
+            <div class="parallax">
+                <div class="overlay"></div>
+                <img class="img-responsive"
+                     src="{% image_url triptype.thumbnail %}"
+                     alt="trip thumb"
+                     onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
+            </div>
+        </div>
+        <div id="content">
+            <div class="container">
+
+                <div class="tabs_wrapper tabs1_wrapper">
+                    <div class="tabs tabs2">
+                        <div class="tabs_tabs tabs1_tabs">
+
+                            <ul>
+                                <li class="flights"><a href="#tabs-1">
+                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                        {{ triptype.name_ar }}
+                                    {% else %}
+                                        {{ triptype.name_en }}
+                                    {% endif %}
+                                </a></li>
+                            </ul>
+
+                        </div>
+                        <div class="tabs_content tabs1_content">
+                            <div id="tabs-1">
+                                <form action="javascript:;" class="form1"></form>
+                                <div class="row">
+                                    <div class="col-sm-9">
+                                        <div class="hl1"></div>
+                                        <div class="row">
+                                            {% for trip in trips %}
+                                                <div class="col-sm-4 trip-card">
+                                                    <div class="thumb4">
+                                                        <div class="thumbnail clearfix">
+                                                            <figure>
+                                                                <img class="img-responsive"
+                                                                     src="{% image_url trip.thumbnail %}"
+                                                                     alt="trip thumb"
+                                                                     onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
+                                                            </figure>
+                                                            <div class="caption">
+                                                                <div class="txt1">
+                                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                        {{ trip.title_ar }}
+                                                                    {% else %}
+                                                                        {{ trip.title_en }}
+                                                                    {% endif %}
+                                                                </div>
+                                                                <div class="txt2">
+                                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                        {{ trip.description_ar }}
+                                                                    {% else %}
+                                                                        {{ trip.description_ar }}
+                                                                    {% endif %}
+                                                                </div>
+                                                                <div class="txt3 clearfix">
+                                                                    <div class="left_side">
+                                                                        <div class="price">
+                                                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ trip.price_ar }}
+                                                                            {% else %}
+                                                                                {{ trip.price_en }}
+                                                                            {% endif %}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="right_side"><a
+                                                                            href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}"
+                                                                            class="btn-default btn1">{% translate "Details" %}</a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <ul class="ul3">
+                                            {% for tripType in tripTypes %}
+                                                <li>
+                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}">
+                                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                                            {{ tripType.name_ar }}
+                                                        {% else %}
+                                                            {{ tripType.name_en }}
+                                                        {% endif %}
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div id="crown-blog-section" class="crown-section-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2 text-center heading-section animate-box">
-                    <h3>{% trans "Tourist trip" %}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row row-bottom-padded-md">
-                {% for trip in trips %}
-                    <div class="clearfix visible-sm-block"></div>
-                    {% get_current_language as CURRENT_LANGUAGE %}
-                    {% if 'ar' == CURRENT_LANGUAGE %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url trip.thumbnail %}" alt="trip thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_ar }}</a>
-                                        </h3>
-                                        <p>{{ trip.description_ar }}</p>
-                                        <p>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 blog-card">
-                            <div class="crown-blog animate-box">
-                                <div class="blog-thumbnail">
-                                    <img class="img-responsive" src="{% image_url trip.thumbnail %}" alt="trip thumb"
-                                         onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                </div>
-                                <div class="blog-text blog-text-sub">
-                                    <div class="prod-title">
-                                        <h3>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{{ trip.title_en }}</a>
-                                        </h3>
-                                        <p>{{ trip.description_en }}</p>
-                                        <p>
-                                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">{% trans "Learn more" %}</a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endif %}
-                {% endfor %}
             </div>
         </div>
     </div>

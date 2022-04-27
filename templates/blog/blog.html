@@ -2,91 +2,233 @@
 
 {% load static %}
 {% load i18n %}
-{% load social_share %}
-{% load tags %}
 
-{% block title %}
-    {% with request.resolver_match.url_name as url_name %}
-        <title>Crown - Blogs - {{ post.title_en }}</title>
-    {% endwith %}
-{% endblock %}
+{% load tags %}
+{% load social_share %}
+
+{% get_current_language as CURRENT_LANGUAGE %}
 
 {% block metadata %}
-    {% get_current_language as CURRENT_LANGUAGE %}
+    <meta name="description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ post.description_ar }}{% else %}{{ post.description_en }}{% endif %}"/>
+    <meta name="keywords" content="crown,travel,agency,blog"/>
+
+    <meta property="og:title"
+          content="{% if CURRENT_LANGUAGE == 'ar' %}{{ post.title_ar }}{% else %}{{ post.title_en }}{% endif %}"/>
     <meta property="og:image" content="{% image_url post.thumbnail %}"/>
-    <meta name="keywords" content="crown,travel,agency"/>
-    {% if 'ar' == CURRENT_LANGUAGE %}
-        <meta name="description" content="{{ post.description_ar }}"/>
-        <meta property="og:title" content="{{ post.title_ar }}"/>
-        <meta property="og:description" content="{{ post.description_ar }}"/>
-    {% else %}
-        <meta name="description" content="{{ post.description_en }}"/>
-        <meta property="og:title" content="{{ post.title_en }}"/>
-        <meta property="og:description" content="{{ post.description_en }}"/>
-    {% endif %}
+    <meta property="og:description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ post.description_ar }}{% else %}{{ post.description_en }}{% endif %}"/>
 {% endblock %}
 
 {% block content %}
-    <div class="crown-hero">
-        <div class="crown-overlay"></div>
-        <div class="crown-cover" data-stellar-background-ratio="0.5"
-             style="background-image: url({% image_url post.thumbnail %});">
-            <div class="desc">
+    <div class="not-front page-blog">
+
+        <div id="parallax2" class="parallax">
+            <div class="bg2 parallax-bg"></div>
+            <div class="overlay"></div>
+            <div class="parallax-content">
                 <div class="container">
-                    <div class="row">
-                        <div class="col-sm-5 col-md-5"></div>
-                        <div class="desc2 animate-box">
-                            <div class="col-sm-12 col-md-12">
-                                {% get_current_language as CURRENT_LANGUAGE %}
-                                {% if 'ar' == CURRENT_LANGUAGE %}
-                                    <h2>{{ post.title_ar }}</h2>
-                                    <h3>{{ post.description_ar }}</h3>
-                                {% else %}
-                                    <h2>{{ post.title_en }}</h2>
-                                    <h3>{{ post.description_en }}</h3>
-                                {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="breadcrumbs1_wrapper">
+            <div class="container">
+                <div class="breadcrumbs1"><a href="index.html">Home</a><span>/</span>Blog</div>
+            </div>
+        </div>
+
+        <div id="content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9">
+                        <div class="blog_content">
+                            <div class="post post-short">
+                                <div class="post-header">
+                                    <div class="post-slide">
+                                        <div id="sl1">
+                                            <a class="sl1_prev" href="#"></a>
+                                            <a class="sl1_next" href="#"></a>
+                                            <div class="sl1_pagination"></div>
+                                            <div class="carousel-box">
+                                                <div class="inner">
+                                                    <div class="carousel main">
+                                                        <ul>
+                                                            <li>
+                                                                <div class="sl1">
+                                                                    <div class="sl1_inner">
+                                                                        <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ post.slug }}">
+                                                                            <img src="{% image_url post.thumbnail %}"
+                                                                                 alt=""
+                                                                                 class="img-responsive">
+                                                                        </a>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="post-story">
+                                    <h2>
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            {{ post.title_ar }}
+                                        {% else %}
+                                            {{ post.title_en }}
+                                        {% endif %}
+                                    </h2>
+
+                                    <div class="post-story-info">
+                                        <div class="date1">{{ post.created_on }}</div>
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            <div class="by"><a
+                                                    href="#">{{ post.author_en }}</a> {% translate "Posted by" %}<a
+                                                    href="#"></a></div>
+                                        {% else %}
+                                            <div class="by">{% translate "Posted by" %} <a
+                                                    href="#">{{ post.author_en }}</a><a href="#"></a></div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="post-story-body clearfix">
+                                        <div class="big_letter">
+                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                {{ post.description_ar.0 }}
+                                            {% else %}
+                                                {{ post.description_en.0 }}
+                                            {% endif %}
+                                        </div>
+                                        <p>
+                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                {{ post.description_ar }}
+                                            {% else %}
+                                                {{ post.description_en }}
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                    <hr>
+                                    <br>
+                                    <div>
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            {{ post.content_ar | safe }}
+                                        {% else %}
+                                            {{ post.content_en | safe }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="post-story-tags clearfix">
+                                        <div class="share_post clearfix">
+                                            <div class="txt1">Share Post:</div>
+                                            <div class="social4_wrapper">
+                                                <ul class="social4 clearfix">
+                                                    <li>{% post_to_facebook object_or_url " " "fa fa-facebook" %}</li>
+                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                        <li>{% post_to_twitter post.title_ar object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% else %}
+                                                        <li>{% post_to_twitter post.title_en object_or_url " " "fa fa-twitter" %}</li>
+                                                    {% endif %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="blog_sidebar">
+                            <h5>{% translate 'Customer Reviews' %}</h5>
+                            <div class="sm_slider sm_slider1">
+                                <a class="sm_slider_prev" href="#"></a>
+                                <a class="sm_slider_next" href="#"></a>
+                                <div class="">
+                                    <div class="carousel-box customer_reviews">
+                                        <div class="inner">
+                                            <div class="carousel main">
+                                                <ul>
+                                                    {% if facebook_ratings %}
+                                                        {% for rating in facebook_ratings %}
+                                                            <li>
+                                                                <div class="sm_slider_inner">
+                                                                    <div class="txt1">
+                                                                        {{ rating.review_text }}
+                                                                    </div>
+                                                                    <div class="txt2">Reviewer, Facebook</div>
+                                                                </div>
+                                                            </li>
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        A very respectable travel agency one of the best
+                                                                        dealt with , very professional and
+                                                                        skilled and
+                                                                        committed all the best of success
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        A very respectable travel agency one of the best
+                                                                        dealt with , very professional and
+                                                                        skilled and
+                                                                        committed all the best of success
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                        <li>
+                                                            <div class="sm_slider_inner">
+                                                                <div class="txt1">
+                                                                    <p>
+                                                                        تجربة اكثر من رائعة و خدمة ممتازة و متابعة خلال
+                                                                        الرحلة قبل الذهاب و عند رجوعنا من
+                                                                        الرحلة
+                                                                        صادقين بتعاملهم و بمواعيدهم و اهتمامهم بزبائنهم
+                                                                        هذا ميزهم كثيرا عن المكاتب السياحية
+                                                                        الاخرى
+                                                                        شكرا كثيرا
+                                                                    </p>
+                                                                </div>
+                                                                <div class="txt2">Reviewer, Facebook</div>
+                                                            </div>
+                                                        </li>
+                                                    {% endif %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h5>{% translate 'Blogs' %}</h5>
+                            <ul class="ul4">
+                                {% for post in post_list %}
+                                    <li><a href="{{ post.slug }}">
+                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                            {{ post.title_ar }}
+                                        {% else %}
+                                            {{ post.title_en }}
+                                        {% endif %}
+                                    </a></li>
+                                {% endfor %}
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div id="crown-blog-section" class="crown-section-gray">
-        <div class="container">
-            <div class="row row-bottom-padded-md">
-                <div class="clearfix visible-sm-block"></div>
-                {% get_current_language as CURRENT_LANGUAGE %}
-                {% if 'ar' == CURRENT_LANGUAGE %}
-                    <div class="col-lg-12 col-md-12 col-sm-12 blog-card">
-                        <div class="crown-blog animate-box">
-                            <div class="blog-text">
-                                <div class="text-center heading-section animate-box">
-                                    <h1>{{ post.title_ar }}</h1>
-                                </div>
-                                <div class="prod-title">
-                                    {{ post.content_ar | safe }}
-                                </div>
-                                {% post_to_facebook object_or_url " " "icon-facebook2 button-share" %}
-                            </div>
-                        </div>
-                    </div>
-                {% else %}
-                    <div class="col-lg-12 col-md-12 col-sm-12 \">
-                        <div class="crown-blog animate-box">
-                            <div class="blog-text">
-                                <div class="text-center heading-section animate-box">
-                                    <h1>{{ post.title_en }}</h1>
-                                </div>
-                                <div class="prod-title">
-                                    {{ post.content_en | safe }}
-                                </div>
-                                {% post_to_facebook object_or_url " " "icon-facebook2 button-share" %}
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-            </div>
-        </div>
+
+        <script src="js/bootstrap.min.js"></script>
+
+
     </div>
 {% endblock %}

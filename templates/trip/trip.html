@@ -19,15 +19,6 @@
 {% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
     <div class="page-cruises page-trips page-trips-time-line">
-        <div class="page_banner">
-            <div class="parallax">
-                <div class="overlay"></div>
-                <img class="img-responsive"
-                     src="{% image_url trip.thumbnail %}"
-                     alt="trip thumb"
-                     onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
-            </div>
-        </div>
         <div id="content">
             <div class="container">
 

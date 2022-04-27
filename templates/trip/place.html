@@ -38,7 +38,7 @@
             <div class="container">
                 <br>
                 <div class="row">
-                    <div class="col-sm-12">
+                    <div class="col-sm-9">
                         <div class="blog_content">
                             <div class="post post-short">
                                 <div class="post-header">
@@ -53,6 +53,7 @@
                                                         <ul id="parallax1">
                                                             {% for trip in trips %}
                                                                 <li class="parallax">
+                                                                  <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
                                                                     <div class="overlay">
                                                                         <div class="txt1"><span>{% if CURRENT_LANGUAGE == 'ar' %}
                                                                             {{ trip.title_ar }}{% else %}
@@ -65,6 +66,7 @@
                                                                             {{ trip.price_ar }}{% else %}
                                                                             {{ trip.price_en }}{% endif %}</span></div>
                                                                     </div>
+                                                                  </a>
                                                                     <div class="sl1">
                                                                         <div class="sl1_inner">
                                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
@@ -131,6 +133,19 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="blog_sidebar">
+                            <h5>{% translate 'Places' %}</h5>
+                            <ul class="ul4">
+                                {% for place in places %}
+                                    <li><a href="/{{ CURRENT_LANGUAGE }}/trip/place/{{ place.slug }}">
+                                        {% if CURRENT_LANGUAGE == 'ar' %}{{ place.name_ar }}{% else %}
+                                            {{ place.name_en }}{% endif %}
+                                    </a></li>
+                                {% endfor %}
+                            </ul>
                         </div>
                     </div>
                 </div>

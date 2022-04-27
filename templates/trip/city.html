@@ -48,6 +48,7 @@
                                                         <ul id="parallax1">
                                                             {% for trip in trips %}
                                                                 <li class="parallax">
+                                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
                                                                     <div class="overlay">
                                                                         <div class="txt1"><span>{% if CURRENT_LANGUAGE == 'ar' %}
                                                                             {{ trip.title_ar }}{% else %}
@@ -60,6 +61,7 @@
                                                                             {{ trip.price_ar }}{% else %}
                                                                             {{ trip.price_en }}{% endif %}</span></div>
                                                                     </div>
+                                                                    </a>
                                                                     <div class="sl1">
                                                                         <div class="sl1_inner">
                                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">

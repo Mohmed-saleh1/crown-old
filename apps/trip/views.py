@@ -78,10 +78,12 @@ class PlaceDetails(generic.DetailView):
 
     def get_context_data(self, **kwargs):
         context = super(PlaceDetails, self).get_context_data(**kwargs)
+        sort_index = 'name_ar' if self.request.LANGUAGE_CODE == 'ar' else 'name_en'
         context['trips'] = Trip.objects.filter(status=1,
                                                destinations__place=context.get('place'),
                                                destinations__status=1).order_by(
             '-created_on').distinct().all()[:4]
+        context['places'] = Place.objects.filter(status=1, city=context.get('place').city).order_by(sort_index).all()
         return context
 
 

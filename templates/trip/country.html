@@ -11,6 +11,7 @@
     <meta name="description" content="
 
 
+
             {% if CURRENT_LANGUAGE == 'ar' %}{{ country.description_ar }}{% else %}{{ country.description_en }}{% endif %}"/>
     <meta name="keywords" content="crown,travel,agency,blog"/>
 
@@ -18,6 +19,7 @@
           content="{% if CURRENT_LANGUAGE == 'ar' %}{{ country.name_ar }}{% else %}{{ country.name_en }}{% endif %}"/>
     <meta property="og:image" content="{% image_url country.thumbnail %}"/>
     <meta property="og:description" content="
+
 
 
             {% if CURRENT_LANGUAGE == 'ar' %}{{ country.description_ar }}{% else %}{{ country.description_en }}{% endif %}"/>
@@ -53,18 +55,22 @@
                                                         <ul id="parallax1">
                                                             {% for trip in trips %}
                                                                 <li class="parallax">
-                                                                    <div class="overlay">
-                                                                        <div class="txt1"><span>{% if CURRENT_LANGUAGE == 'ar' %}
-                                                                            {{ trip.title_ar }}{% else %}
-                                                                            {{ trip.title_en }}{% endif %}</span></div>
-                                                                        <div class="txt2"><span>{% if CURRENT_LANGUAGE == 'ar' %}
-                                                                            {{ trip.description_ar }}{% else %}
-                                                                            {{ trip.description_en }}{% endif %}</span>
+                                                                    <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
+                                                                        <div class="overlay">
+                                                                            <div class="txt1"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ trip.title_ar }}{% else %}
+                                                                                {{ trip.title_en }}{% endif %}</span>
+                                                                            </div>
+                                                                            <div class="txt2"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ trip.description_ar }}{% else %}
+                                                                                {{ trip.description_en }}{% endif %}</span>
+                                                                            </div>
+                                                                            <div class="txt3"><span>{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ trip.price_ar }}{% else %}
+                                                                                {{ trip.price_en }}{% endif %}</span>
+                                                                            </div>
                                                                         </div>
-                                                                        <div class="txt3"><span>{% if CURRENT_LANGUAGE == 'ar' %}
-                                                                            {{ trip.price_ar }}{% else %}
-                                                                            {{ trip.price_en }}{% endif %}</span></div>
-                                                                    </div>
+                                                                    </a>
                                                                     <div class="sl1">
                                                                         <div class="sl1_inner">
                                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">

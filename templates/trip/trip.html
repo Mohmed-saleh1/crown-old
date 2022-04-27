@@ -5,6 +5,17 @@
 
 {% load tags %}
 
+{% block metadata %}
+    <meta name="description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ trip.description_ar }}{% else %}{{ trip.description_en }}{% endif %}"/>
+    <meta name="keywords" content="crown,travel,agency,trip"/>
+    <meta property="og:title"
+          content="{% if CURRENT_LANGUAGE == 'ar' %}{{ trip.title_ar }}{% else %}{{ trip.title_en }}{% endif %}"/>
+    <meta property="og:image" content="{% image_url trip.thumbnail %}"/>
+    <meta property="og:description" content="
+            {% if CURRENT_LANGUAGE == 'ar' %}{{ trip.description_ar }}{% else %}{{ trip.description_en }}{% endif %}"/>
+{% endblock %}
+
 {% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
     <div class="page-cruises page-trips page-trips-time-line">

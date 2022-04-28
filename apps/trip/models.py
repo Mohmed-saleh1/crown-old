@@ -365,7 +365,16 @@ class Trip(models.Model):
 
     def compute_price(self):
         rooms, types = self.get_trip_table()
-        return rooms[0][0]['total'] if rooms and rooms[0] and rooms[0][0] and rooms[0][0]['total'] else 0
+        room_0 = rooms[0][0] if rooms and rooms[0] and rooms[0][0] else None
+
+        lowest = 9999999
+        if room_0:
+            for type in types:
+                if type.slug in rooms[0][0] and rooms[0][0][type.slug] and rooms[0][0][type.slug] < lowest:
+                    lowest = rooms[0][0][type.slug]
+
+        return lowest
+
 
     def price_en(self):
         return "{}$".format(self.compute_price())

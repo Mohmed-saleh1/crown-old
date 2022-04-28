@@ -1658,7 +1658,7 @@ header {
 }
 
 .page-about .page_banner {
-    background: url(../images/crown/trip.jpeg) center top no-repeat;
+    background: url(../images/crown/trip.jpg) center top no-repeat;
     background-size: cover;
 }
 
@@ -2051,7 +2051,7 @@ header {
 #slider_wrapper {
     padding-bottom: 10px;
     padding-top: 270px;
-    background: url(../images/slider.jpeg) center center no-repeat;
+    background: url(../images/slider.jpg) center center no-repeat;
     background-size: cover;
 }
 
@@ -4386,7 +4386,7 @@ h5 {
 @media (min-width: 2560px) {
 
     #slider_wrapper {
-        background: url(../images/slider.jpeg) top center no-repeat;
+        background: url(../images/slider.jpg) top center no-repeat;
         background-size: cover;
         padding-bottom: 280px;
         padding-top: 370px;

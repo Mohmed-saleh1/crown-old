@@ -41,326 +41,350 @@
                             <div id="tabs-1">
                                 <form action="javascript:;" class="form1"></form>
                                 <div class="row trip-timeline-container">
-                                    <div class="col-sm-9 trip-timeline">
-                                        <div class="row">
-                                            <h2>
-                                                {% if CURRENT_LANGUAGE == 'ar' %}
-                                                    {{ trip.title_ar }}
-                                                {% else %}
-                                                    {{ trip.title_en }}
-                                                {% endif %}
-                                            </h2>
-                                            <h3 style="text-align: center">
-                                                {% if CURRENT_LANGUAGE == 'ar' %}
-                                                    {{ trip.description_ar }}
-                                                {% else %}
-                                                    {{ trip.description_en }}
-                                                {% endif %}
-                                            </h3>
-                                        </div>
-                                        <div class="row">
-                                            <div class="apland-timeline-area">
-                                                <!-- Single Timeline Content-->
-                                                {% for destination in trip.destinations.all %}
-                                                    <div class="row single-timeline-area">
-                                                        <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
-                                                             style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
-                                                            {% get_current_language as CURRENT_LANGUAGE %}
-                                                            {% if 'ar' == CURRENT_LANGUAGE %}
-                                                                <h3>{{ days_ar|return_item:forloop.counter }}</h3>
-                                                            {% else %}
-                                                                <h3>{{ days_en|return_item:forloop.counter }}</h3>
-                                                            {% endif %}
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-lg-12">
-                                                                <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
-                                                                     data-wow-delay="0.3s"
-                                                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                                                    <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 timeline-text">
-                                                                        <div>
-                                                                            {% get_current_language as CURRENT_LANGUAGE %}
-                                                                            {% if 'ar' == CURRENT_LANGUAGE %}
-                                                                                {% if destination.optional %}
-                                                                                    <span>اختياري</span>
+                                    <div class="col-sm-9">
+                                        <div class="trip-timeline">
+                                            <div class="row">
+                                                <h2>
+                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                        {{ trip.title_ar }}
+                                                    {% else %}
+                                                        {{ trip.title_en }}
+                                                    {% endif %}
+                                                </h2>
+                                                <h3 style="text-align: center">
+                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                        {{ trip.description_ar }}
+                                                    {% else %}
+                                                        {{ trip.description_en }}
+                                                    {% endif %}
+                                                </h3>
+                                            </div>
+                                            <div class="row">
+                                                <div class="apland-timeline-area">
+                                                    <!-- Single Timeline Content-->
+                                                    {% for destination in trip.destinations.all %}
+                                                        <div class="row single-timeline-area">
+                                                            <div class="timeline-date wow fadeInLeft"
+                                                                 data-wow-delay="0.1s"
+                                                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                                                {% get_current_language as CURRENT_LANGUAGE %}
+                                                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                                                    <h3>{{ days_ar|return_item:forloop.counter }}</h3>
+                                                                {% else %}
+                                                                    <h3>{{ days_en|return_item:forloop.counter }}</h3>
+                                                                {% endif %}
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
+                                                                         data-wow-delay="0.3s"
+                                                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                                                        <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 timeline-text">
+                                                                            <div>
+                                                                                {% get_current_language as CURRENT_LANGUAGE %}
+                                                                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                                                                    {% if destination.optional %}
+                                                                                        <span>اختياري</span>
+                                                                                    {% endif %}
+                                                                                    <h3>{{ destination.description_ar }}</h3>
+                                                                                {% else %}
+                                                                                    {% if destination.optional %}
+                                                                                        <span>Optional</span>
+                                                                                    {% endif %}
+                                                                                    <h3>{{ destination.description_en }}</h3>
                                                                                 {% endif %}
-                                                                                <h3>{{ destination.description_ar }}</h3>
-                                                                            {% else %}
-                                                                                {% if destination.optional %}
-                                                                                    <span>Optional</span>
+                                                                                {% if 'ar' == CURRENT_LANGUAGE %}
+                                                                                    <div>{{ destination.text_ar | linebreaks }}</div>
+                                                                                {% else %}
+                                                                                    <div>{{ destination.text_en | linebreaks }}</div>
                                                                                 {% endif %}
-                                                                                <h3>{{ destination.description_en }}</h3>
-                                                                            {% endif %}
-                                                                            {% if 'ar' == CURRENT_LANGUAGE %}
-                                                                                <div>{{ destination.text_ar | linebreaks }}</div>
-                                                                            {% else %}
-                                                                                <div>{{ destination.text_en | linebreaks }}</div>
-                                                                            {% endif %}
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 hidden-sm hidden-xs timeline-image">
-                                                                        <div>
-                                                                            <img class="img-responsive destination-image-timeline"
-                                                                                 src="{% image_url destination.thumbnail %}"
-                                                                                 alt="destination thumb"
-                                                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 hidden-sm hidden-xs timeline-image">
+                                                                            <div>
+                                                                                <img class="img-responsive destination-image-timeline"
+                                                                                     src="{% image_url destination.thumbnail %}"
+                                                                                     alt="destination thumb"
+                                                                                     onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                            {% if rooms %}
+                                                <div class="row extra-section hotels-section">
+                                                    <div class="col-12">
+                                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                                        {% if 'ar' == CURRENT_LANGUAGE %}
+                                                            <table class="table-striped table-bordered rounded-table trip-table">
+                                                                <thead>
+                                                                <tr>
+                                                                    {% for room_type in room_types %}
+                                                                        <th>سعر الشخص
+                                                                            بالغرفه&nbsp; {{ room_type.name_ar }}</th>
+                                                                    {% endfor %}
+                                                                    <th style="width: 7%"> عدد الليالي</th>
+                                                                    <th>تصنيف الغرف</th>
+                                                                    <th>الوجبات</th>
+                                                                    <th style="width: 10%">فئة الفندق</th>
+                                                                    <th> المنطقة</th>
+                                                                    <th>المدينة</th>
+                                                                    <th style="width: 25%">اسم الفندق</th>
+                                                                </tr>
+                                                                </thead>
+                                                                {% for trip_group in rooms %}
+                                                                    <tbody>
+                                                                    {% for trip_room in trip_group %}
+                                                                        <tr>
+                                                                            {% for room_type in room_types %}
+                                                                                {% if trip_room.room_span > 0 %}
+                                                                                    <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
+                                                                                {% endif %}
+                                                                            {% endfor %}
+                                                                            <td>{{ trip_room.nights }}</td>
+                                                                            <td>{{ trip_room.category_ar }}</td>
+                                                                            {% if trip_room.hotel_span > 0 %}
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_ar | safe }}</td>
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_ar }}</td>
+                                                                            {% endif %}
+                                                                            {% if trip_room.city_span > 0 %}
+                                                                                <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_ar }}</td>
+                                                                            {% endif %}
+                                                                            {% if trip_room.hotel_span > 0 %}
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_ar }}</td>
+                                                                            {% endif %}
+                                                                        </tr>
+                                                                    {% endfor %}
+                                                                    </tbody>
+                                                                {% endfor %}
+                                                            </table>
+                                                        {% else %}
+                                                            <table class="table-striped table-bordered rounded-table trip-table">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th style="width: 25%">Hotel Name</th>
+                                                                    <th>City</th>
+                                                                    <th>Area</th>
+                                                                    <th style="width: 10%">Hotel Category</th>
+                                                                    <th>Meals</th>
+                                                                    <th>Room Category</th>
+                                                                    <th style="width: 7%">Nights</th>
+                                                                    {% for room_type in room_types %}
+                                                                        <th>{{ room_type.name_en }}&nbsp;P.P</th>
+                                                                    {% endfor %}
+                                                                </tr>
+                                                                </thead>
+                                                                {% for trip_group in rooms %}
+                                                                    <tbody>
+                                                                    {% for trip_room in trip_group %}
+                                                                        <tr>
+                                                                            {% if trip_room.hotel_span > 0 %}
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_en }}</td>
+                                                                            {% endif %}
+                                                                            {% if trip_room.city_span > 0 %}
+                                                                                <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
+                                                                            {% endif %}
+                                                                            {% if trip_room.hotel_span > 0 %}
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
+                                                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
+                                                                            {% endif %}
+                                                                            {% if trip_room.category_span > 0 %}
+                                                                                <td rowspan={{ trip_room.category_span }}>{{ trip_room.category_en }}</td>
+                                                                            {% endif %}
+                                                                            <td>{{ trip_room.nights }}</td>
+                                                                            {% for room_type in room_types %}
+                                                                                {% if trip_room.room_span > 0 %}
+                                                                                    <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
+                                                                                {% endif %}
+                                                                            {% endfor %}
+                                                                        </tr>
+                                                                    {% endfor %}
+                                                                    </tbody>
+                                                                {% endfor %}
+                                                            </table>
+                                                        {% endif %}
                                                     </div>
-                                                {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                            {% if trip.included.all %}
+                                                <div class="row included-row">
+                                                    <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
+                                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                                        {% if 'ar' == CURRENT_LANGUAGE %}
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
+                                                                    <img class="img-responsive destination-image-timeline"
+                                                                         src="{% static "/images/trip/includes_ar.png" %}"
+                                                                         alt="destination thumb"
+                                                                    >
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                {% for included in trip.included.all %}
+                                                                    {% if included.thumbnail_ar %}
+                                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                                                             style="float: right; margin-top: 5px; padding: unset">
+                                                                            <img class="img-responsive destination-image-timeline included-image"
+                                                                                 src="{% image_url included.thumbnail_ar %}"
+                                                                                 alt="destination thumb"
+                                                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                        </div>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        {% else %}
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
+                                                                    <img class="img-responsive destination-image-timeline"
+                                                                         src="{% static "/images/trip/includes_en.png" %}"
+                                                                         alt="destination thumb"
+                                                                    >
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                {% for included in trip.included.all %}
+                                                                    {% if included.thumbnail_en %}
+                                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                                                             style="margin-top: 5px; padding: unset">
+                                                                            <img class="img-responsive destination-image-timeline included-image"
+                                                                                 src="{% image_url included.thumbnail_en %}"
+                                                                                 alt="destination thumb"
+                                                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                        </div>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                            {% if trip.not_included.all %}
+                                                <div class="row included-row">
+                                                    <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
+                                                        {% get_current_language as CURRENT_LANGUAGE %}
+                                                        {% if 'ar' == CURRENT_LANGUAGE %}
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
+                                                                    <img class="img-responsive destination-image-timeline"
+                                                                         src="{% static "/images/trip/not_includes_ar.png" %}"
+                                                                         alt="destination thumb"
+                                                                    >
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                {% for included in trip.not_included.all %}
+                                                                    {% if included.thumbnail_ar %}
+                                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                                                             style="float: right; margin-top: 5px; padding: unset">
+                                                                            <img class="img-responsive destination-image-timelin included-image"
+                                                                                 src="{% image_url included.thumbnail_ar %}"
+                                                                                 alt="destination thumb"
+                                                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                        </div>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        {% else %}
+                                                            <div class="row">
+                                                                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
+                                                                    <img class="img-responsive destination-image-timeline"
+                                                                         src="{% static "/images/trip/not_includes_en.png" %}"
+                                                                         alt="destination thumb"
+                                                                    >
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                {% for included in trip.not_included.all %}
+                                                                    {% if included.thumbnail_en %}
+                                                                        <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
+                                                                             style="margin-top: 5px; padding: unset">
+                                                                            <img class="img-responsive destination-image-timeline included-image"
+                                                                                 src="{% image_url included.thumbnail_en %}"
+                                                                                 alt="destination thumb"
+                                                                                 onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
+                                                                        </div>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+                                            {% if 'ar' == CURRENT_LANGUAGE %}
+                                                {% if trip.note_ar %}
+                                                    <div class="row extra-section note-section">
+                                                        <div class="col-12">
+                                                            <h3>ملحوظة</h3>
+                                                            <div class="note-text">{{ trip.note_ar | safe }}</div>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                            {% else %}
+                                                {% if  trip.note_en %}
+                                                    <div class="row extra-section note-section">
+                                                        <div class="col-12">
+                                                            <h3>Note</h3>
+                                                            <div class="note-text">{{ trip.note_en | safe }}</div>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                            {% endif %}
+                                            <div class="row footer">
+                                                <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown-note">
+                                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6"
+                                                         style="margin-top: 10px">
+                                                        <img class="img-responsive destination-image-timeline footer-crown-note-en"
+                                                             src="{% static "/images/trip/footer-note-en.png" %}"
+                                                             alt="destination thumb"
+                                                        >
+                                                    </div>
+                                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6"
+                                                         style="margin-top: 10px">
+                                                        <img class="img-responsive destination-image-timeline footer-crown-note-ar"
+                                                             src="{% static "/images/trip/footer-note-ar.png" %}"
+                                                             alt="destination thumb"
+                                                        >
+                                                    </div>
+                                                </div>
+                                                <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
+                                                    <img class="img-responsive destination-image-timeline"
+                                                         src="{% static "/images/trip/footer-crown.png" %}"
+                                                         alt="destination thumb"
+                                                    >
+                                                </div>
+                                                <div class="extra-section row justify-content-center bottom-footer-section footer">
+                                                    <img class="img-responsive destination-image-timeline"
+                                                         src="{% static "/images/trip/footer.png" %}"
+                                                         alt="destination thumb"
+                                                    >
+                                                </div>
                                             </div>
                                         </div>
-                                        {% if rooms %}
-                                            <div class="row extra-section hotels-section">
-                                                <div class="col-12">
-                                                    {% get_current_language as CURRENT_LANGUAGE %}
-                                                    {% if 'ar' == CURRENT_LANGUAGE %}
-                                                        <table class="table-striped table-bordered rounded-table trip-table">
-                                                            <thead>
-                                                            <tr>
-                                                                {% for room_type in room_types %}
-                                                                    <th>سعر الشخص
-                                                                        بالغرفه&nbsp; {{ room_type.name_ar }}</th>
-                                                                {% endfor %}
-                                                                <th style="width: 7%"> عدد الليالي</th>
-                                                                <th>تصنيف الغرف</th>
-                                                                <th>الوجبات</th>
-                                                                <th style="width: 10%">فئة الفندق</th>
-                                                                <th> المنطقة</th>
-                                                                <th>المدينة</th>
-                                                                <th style="width: 25%">اسم الفندق</th>
-                                                            </tr>
-                                                            </thead>
-                                                            {% for trip_group in rooms %}
-                                                                <tbody>
-                                                                {% for trip_room in trip_group %}
-                                                                    <tr>
-                                                                        {% for room_type in room_types %}
-                                                                            {% if trip_room.room_span > 0 %}
-                                                                                <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
-                                                                            {% endif %}
-                                                                        {% endfor %}
-                                                                        <td>{{ trip_room.nights }}</td>
-                                                                        <td>{{ trip_room.category_ar }}</td>
-                                                                        {% if trip_room.hotel_span > 0 %}
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_ar | safe }}</td>
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_ar }}</td>
-                                                                        {% endif %}
-                                                                        {% if trip_room.city_span > 0 %}
-                                                                            <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_ar }}</td>
-                                                                        {% endif %}
-                                                                        {% if trip_room.hotel_span > 0 %}
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_ar }}</td>
-                                                                        {% endif %}
-                                                                    </tr>
-                                                                {% endfor %}
-                                                                </tbody>
-                                                            {% endfor %}
-                                                        </table>
-                                                    {% else %}
-                                                        <table class="table-striped table-bordered rounded-table trip-table">
-                                                            <thead>
-                                                            <tr>
-                                                                <th style="width: 25%">Hotel Name</th>
-                                                                <th>City</th>
-                                                                <th>Area</th>
-                                                                <th style="width: 10%">Hotel Category</th>
-                                                                <th>Meals</th>
-                                                                <th>Room Category</th>
-                                                                <th style="width: 7%">Nights</th>
-                                                                {% for room_type in room_types %}
-                                                                    <th>{{ room_type.name_en }}&nbsp;P.P</th>
-                                                                {% endfor %}
-                                                            </tr>
-                                                            </thead>
-                                                            {% for trip_group in rooms %}
-                                                                <tbody>
-                                                                {% for trip_room in trip_group %}
-                                                                    <tr>
-                                                                        {% if trip_room.hotel_span > 0 %}
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_en }}</td>
-                                                                        {% endif %}
-                                                                        {% if trip_room.city_span > 0 %}
-                                                                            <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
-                                                                        {% endif %}
-                                                                        {% if trip_room.hotel_span > 0 %}
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
-                                                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
-                                                                        {% endif %}
-                                                                        {% if trip_room.category_span > 0 %}
-                                                                            <td rowspan={{ trip_room.category_span }}>{{ trip_room.category_en }}</td>
-                                                                        {% endif %}
-                                                                        <td>{{ trip_room.nights }}</td>
-                                                                        {% for room_type in room_types %}
-                                                                            {% if trip_room.room_span > 0 %}
-                                                                                <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
-                                                                            {% endif %}
-                                                                        {% endfor %}
-                                                                    </tr>
-                                                                {% endfor %}
-                                                                </tbody>
-                                                            {% endfor %}
-                                                        </table>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                        {% if trip.included.all %}
-                                            <div class="row included-row">
-                                                <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
-                                                    {% get_current_language as CURRENT_LANGUAGE %}
-                                                    {% if 'ar' == CURRENT_LANGUAGE %}
-                                                        <div class="row">
-                                                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
-                                                                <img class="img-responsive destination-image-timeline"
-                                                                     src="{% static "/images/trip/includes_ar.png" %}"
-                                                                     alt="destination thumb"
-                                                                >
+                                        <div class="blog_content">
+                                            <div class="post post-short">
+                                                <div class="post-story">
+                                                    <div class="post-story-tags clearfix">
+                                                        <div class="share_post clearfix">
+                                                            <div class="txt1">Share Post:</div>
+                                                            <div class="social4_wrapper">
+                                                                <ul class="social4 clearfix">
+                                                                    <li>{% post_to_facebook object_or_url " " "fa fa-facebook" %}</li>
+                                                                    {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                        <li>{% post_to_twitter trip.title_ar object_or_url " " "fa fa-twitter" %}</li>
+                                                                    {% else %}
+                                                                        <li>{% post_to_twitter trip.title_en object_or_url " " "fa fa-twitter" %}</li>
+                                                                    {% endif %}
+                                                                </ul>
                                                             </div>
                                                         </div>
-                                                        <div class="row">
-                                                            {% for included in trip.included.all %}
-                                                                {% if included.thumbnail_ar %}
-                                                                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                                                         style="float: right; margin-top: 5px; padding: unset">
-                                                                        <img class="img-responsive destination-image-timeline included-image"
-                                                                             src="{% image_url included.thumbnail_ar %}"
-                                                                             alt="destination thumb"
-                                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                                                    </div>
-                                                                {% endif %}
-                                                            {% endfor %}
-                                                        </div>
-                                                    {% else %}
-                                                        <div class="row">
-                                                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
-                                                                <img class="img-responsive destination-image-timeline"
-                                                                     src="{% static "/images/trip/includes_en.png" %}"
-                                                                     alt="destination thumb"
-                                                                >
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            {% for included in trip.included.all %}
-                                                                {% if included.thumbnail_en %}
-                                                                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                                                         style="margin-top: 5px; padding: unset">
-                                                                        <img class="img-responsive destination-image-timeline included-image"
-                                                                             src="{% image_url included.thumbnail_en %}"
-                                                                             alt="destination thumb"
-                                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                                                    </div>
-                                                                {% endif %}
-                                                            {% endfor %}
-                                                        </div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                        {% if trip.not_included.all %}
-                                            <div class="row included-row">
-                                                <div class="col-lg-12 col-md-123 col-sm-12 col-xs-12">
-                                                    {% get_current_language as CURRENT_LANGUAGE %}
-                                                    {% if 'ar' == CURRENT_LANGUAGE %}
-                                                        <div class="row">
-                                                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
-                                                                <img class="img-responsive destination-image-timeline"
-                                                                     src="{% static "/images/trip/not_includes_ar.png" %}"
-                                                                     alt="destination thumb"
-                                                                >
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            {% for included in trip.not_included.all %}
-                                                                {% if included.thumbnail_ar %}
-                                                                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                                                         style="float: right; margin-top: 5px; padding: unset">
-                                                                        <img class="img-responsive destination-image-timelin included-image"
-                                                                             src="{% image_url included.thumbnail_ar %}"
-                                                                             alt="destination thumb"
-                                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                                                    </div>
-                                                                {% endif %}
-                                                            {% endfor %}
-                                                        </div>
-                                                    {% else %}
-                                                        <div class="row">
-                                                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 extra-section included-section {% if 'ar' == CURRENT_LANGUAGE %} col-lg-push-9 col-md-push-9 col-sm-push-9 col-xs-push-9 {% endif %}">
-                                                                <img class="img-responsive destination-image-timeline"
-                                                                     src="{% static "/images/trip/not_includes_en.png" %}"
-                                                                     alt="destination thumb"
-                                                                >
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            {% for included in trip.not_included.all %}
-                                                                {% if included.thumbnail_en %}
-                                                                    <div class="col-lg-1 col-md-1 col-sm-1 col-xs-1"
-                                                                         style="margin-top: 5px; padding: unset">
-                                                                        <img class="img-responsive destination-image-timeline included-image"
-                                                                             src="{% image_url included.thumbnail_en %}"
-                                                                             alt="destination thumb"
-                                                                             onerror="this.src='{% static "/images/no-image.png" %}';this.onerror='';">
-                                                                    </div>
-                                                                {% endif %}
-                                                            {% endfor %}
-                                                        </div>
-                                                    {% endif %}
-                                                </div>
-                                            </div>
-                                        {% endif %}
-                                        {% if 'ar' == CURRENT_LANGUAGE %}
-                                            {% if trip.note_ar %}
-                                                <div class="row extra-section note-section">
-                                                    <div class="col-12">
-                                                        <h3>ملحوظة</h3>
-                                                        <div class="note-text">{{ trip.note_ar | safe }}</div>
                                                     </div>
                                                 </div>
-                                            {% endif %}
-                                        {% else %}
-                                            {% if  trip.note_en %}
-                                                <div class="row extra-section note-section">
-                                                    <div class="col-12">
-                                                        <h3>Note</h3>
-                                                        <div class="note-text">{{ trip.note_en | safe }}</div>
-                                                    </div>
-                                                </div>
-                                            {% endif %}
-                                        {% endif %}
-                                        <div class="row footer">
-                                            <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown-note">
-                                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6"
-                                                     style="margin-top: 10px">
-                                                    <img class="img-responsive destination-image-timeline footer-crown-note-en"
-                                                         src="{% static "/images/trip/footer-note-en.png" %}"
-                                                         alt="destination thumb"
-                                                    >
-                                                </div>
-                                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6"
-                                                     style="margin-top: 10px">
-                                                    <img class="img-responsive destination-image-timeline footer-crown-note-ar"
-                                                         src="{% static "/images/trip/footer-note-ar.png" %}"
-                                                         alt="destination thumb"
-                                                    >
-                                                </div>
-                                            </div>
-                                            <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
-                                                <img class="img-responsive destination-image-timeline"
-                                                     src="{% static "/images/trip/footer-crown.png" %}"
-                                                     alt="destination thumb"
-                                                >
-                                            </div>
-                                            <div class="extra-section row justify-content-center bottom-footer-section footer">
-                                                <img class="img-responsive destination-image-timeline"
-                                                     src="{% static "/images/trip/footer.png" %}"
-                                                     alt="destination thumb"
-                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -382,21 +406,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="post-story-tags clearfix">
-                                        <div class="share_post clearfix">
-                                            <div class="txt1">Share Post:</div>
-                                            <div class="social4_wrapper">
-                                                <ul class="social4 clearfix">
-                                                    <li>{% post_to_facebook object_or_url " " "fa fa-facebook" %}</li>
-                                                    {% if CURRENT_LANGUAGE == 'ar' %}
-                                                        <li>{% post_to_twitter post.title_ar object_or_url " " "fa fa-twitter" %}</li>
-                                                    {% else %}
-                                                        <li>{% post_to_twitter post.title_en object_or_url " " "fa fa-twitter" %}</li>
-                                                    {% endif %}
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
                     </div>
                 </div>
             </div>

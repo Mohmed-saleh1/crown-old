@@ -237,12 +237,13 @@ class TripHotel(models.Model):
         total_rooms_cost = 0
         count = 0
         for room in self.hotel.room_set.filter(type__in=self.types.all(), category__in=self.categories.all()).all():
-            price_per_person = math.ceil(room.price / (1 if room.type.persons <= 0 else room.type.persons))
+            price_per_person = room.price / (1 if room.type.persons <= 0 else room.type.persons)
             total_rooms_cost = total_rooms_cost + price_per_person
             count = count + 1
 
         if count > 0:
             total_rooms_cost = math.ceil(total_rooms_cost / count)
+            total_rooms_cost = total_rooms_cost + self.hotel.rate.profit / total_rooms_cost
 
         TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
         return total_rooms_cost
@@ -377,10 +378,10 @@ class Trip(models.Model):
 
 
     def price_en(self):
-        return "{}$".format(self.compute_price())
+        return "Starting from {} JoD".format(self.compute_price())
 
     def price_ar(self):
-        return "{}$".format(Trip.en_to_ar_numb(self.compute_price()))
+        return "بدءا من {} د.ا".format(Trip.en_to_ar_numb(self.compute_price()))
 
     @staticmethod
     def en_to_ar_numb(number):

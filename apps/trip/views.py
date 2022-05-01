@@ -1,6 +1,10 @@
 from clever_selects.views import ChainedSelectChoicesView
+from django.contrib.auth.decorators import login_required
+from django.db.models import Q
+from django.http import JsonResponse
 from django.views import generic
 
+from apps.hotel.models import RoomCategory, Hotel
 from apps.trip.models import Trip, TripType, Country, City, Place, Area
 
 
@@ -49,10 +53,9 @@ class CountryDetails(generic.DetailView):
 
         sort_index = 'name_ar' if self.request.LANGUAGE_CODE == 'ar' else 'name_en'
         context['cities'] = City.objects.filter(status=1, country=context.get('country')).order_by(sort_index).all()
-
-        context['trips'] = Trip.objects.filter(status=1,
-                                               destinations__place__city__country=context.get('country'),
-                                               destinations__status=1).order_by(
+        context['trips'] = Trip.objects.filter(Q(status=1) & (
+                Q(trip_group__hotels__in=Hotel.objects.filter(area__city__country=context.get('country'))) | Q(
+            destinations__place__city__country=context.get('country')))).order_by(
             '-created_on').distinct().all()[:4]
         return context
 
@@ -65,9 +68,9 @@ class CityDetails(generic.DetailView):
         context = super(CityDetails, self).get_context_data(**kwargs)
         sort_index = 'name_ar' if self.request.LANGUAGE_CODE == 'ar' else 'name_en'
         context['places'] = Place.objects.filter(status=1, city=context.get('city')).order_by(sort_index).all()
-        context['trips'] = Trip.objects.filter(status=1,
-                                               destinations__place__city=context.get('city'),
-                                               destinations__status=1).order_by(
+        context['trips'] = Trip.objects.filter(Q(status=1) & (
+                Q(trip_group__hotels__in=Hotel.objects.filter(area__city=context.get('city'))) | Q(
+            destinations__place__city=context.get('city')))).order_by(
             '-created_on').distinct().all()[:4]
         return context
 
@@ -101,3 +104,21 @@ class AjaxChainedView(ChainedSelectChoicesView):
             return Area.objects.filter(city_id__in=parent_values)
         else:
             pass
+
+
+@login_required
+def cities_list(request, country_id):
+    cities = City.objects.filter(country_id=int(country_id))
+    return JsonResponse({'data': [{'id': c.id, 'name': c.__str__()} for c in cities]})
+
+
+@login_required
+def places_list(request, city_id):
+    places = Place.objects.filter(city_id=int(city_id))
+    return JsonResponse({'data': [{'id': p.id, 'name': p.__str__()} for p in places]})
+
+
+@login_required
+def areas_list(request, city_id):
+    areas = Area.objects.filter(city_id=int(city_id))
+    return JsonResponse({'data': [{'id': a.id, 'name': a.__str__()} for a in areas]})

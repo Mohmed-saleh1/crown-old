@@ -13,7 +13,7 @@ STATUS_SHOW = (
 
 
 class HotelRate(models.Model):
-    rate = models.PositiveIntegerField(default=5, validators=[MinValueValidator(0), MaxValueValidator(5)])
+    rate = models.FloatField(default=5, validators=[MinValueValidator(0)])
     profit = models.FloatField()
 
     created_on = models.DateTimeField(auto_now_add=True)
@@ -23,7 +23,7 @@ class HotelRate(models.Model):
         ordering = ['rate']
 
     def __str__(self):
-        return '{}*'.format(self.rate)
+        return '{}*'.format(int(self.rate) if self.rate.is_integer() else self.rate)
 
 
 class Meal(models.Model):

@@ -1,12 +1,15 @@
 from clever_selects.form_fields import ChainedModelChoiceField, ChainedModelMultipleChoiceField
 from django import forms
 from django.contrib import admin
+from django.contrib.admin.widgets import RelatedFieldWidgetWrapper
 from django.core.exceptions import ValidationError
+from django.db.models import ManyToOneRel
 from django.forms import ModelChoiceField, ModelMultipleChoiceField
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from nested_admin.nested import NestedModelAdmin, NestedTabularInline
 
+from apps.hotel.models import Hotel, RoomCategory, RoomType
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
     TripNotIncluded, Included, TripType, TripHotelGroup, Area
 from apps.trip.utils import html_to_pdf
@@ -33,12 +36,73 @@ class CityAdmin(admin.ModelAdmin):
 admin.site.register(City, CityAdmin)
 
 
+class AreaForm(forms.ModelForm):
+    country = ModelChoiceField(queryset=Country.objects.all())
+    city = ModelChoiceField(queryset=City.objects.all())
+
+    def __init__(self, *args, **kwargs):
+        super(AreaForm, self).__init__(*args, **kwargs)
+
+        country_list = [('', '---------')] + [(i.id, i.__str__()) for i in Country.objects.all()]
+        try:
+            self.initial['country'] = kwargs['instance'].city.country.id
+        except:
+            pass
+
+        try:
+            self.initial['city'] = kwargs['instance'].city.id
+            city_init_form = [('', '---------')] + [(i.id, i.__str__()) for i in City.objects.filter(
+                country=kwargs['instance'].city.country.id
+            )]
+        except:
+            city_init_form = [('', '---------')]
+
+        self.fields['country'].widget = forms.Select(
+            attrs={
+                'id': 'id_country',
+                'onchange': 'getCity(this.value)',
+                'style': 'width:300px'
+            },
+            choices=country_list,
+        )
+        self.fields['city'].widget = forms.Select(
+            attrs={
+                'id': 'id_city',
+                'onchange': '',
+                'style': 'width:300px'
+            },
+            choices=city_init_form
+        )
+
+    class Meta:
+        model = Area
+        exclude = []
+
+
 class AreaAdmin(admin.ModelAdmin):
+    form = AreaForm
+
     list_display = ('slug', 'name_en', 'name_ar', 'created_on')
     list_filter = ()
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
     autocomplete_fields = ['city']
+
+    def has_add_permission(self, request):
+        return True
+
+    def get_fields(self, request, obj=None, **kwargs):
+        fields = super().get_fields(request, obj)
+        fields.remove('country')
+        fields.insert(fields.index('city'), 'country')
+
+        return fields
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/chained-area.js"
+        )
 
 
 admin.site.register(Area, AreaAdmin)
@@ -46,15 +110,41 @@ admin.site.register(Area, AreaAdmin)
 
 class PlaceForm(forms.ModelForm):
     country = ModelChoiceField(queryset=Country.objects.all())
-    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
+    city = ModelChoiceField(queryset=City.objects.all())
 
     def __init__(self, *args, **kwargs):
-        instance = kwargs.get('instance', None)
-        if instance and instance.city and instance.city.country:
-            kwargs.update({
-                "initial": {'country': instance.city.country.id, 'city': instance.city.id}
-            })
         super(PlaceForm, self).__init__(*args, **kwargs)
+
+        country_list = [('', '---------')] + [(i.id, i.__str__()) for i in Country.objects.all()]
+        try:
+            self.initial['country'] = kwargs['instance'].city.country.id
+        except:
+            pass
+
+        try:
+            self.initial['city'] = kwargs['instance'].city.id
+            city_init_form = [('', '---------')] + [(i.id, i.__str__()) for i in City.objects.filter(
+                country=kwargs['instance'].city.country.id
+            )]
+        except:
+            city_init_form = [('', '---------')]
+
+        self.fields['country'].widget = forms.Select(
+            attrs={
+                'id': 'id_country',
+                'onchange': 'getCity(this.value)',
+                'style': 'width:300px'
+            },
+            choices=country_list,
+        )
+        self.fields['city'].widget = forms.Select(
+            attrs={
+                'id': 'id_city',
+                'onchange': '',
+                'style': 'width:300px'
+            },
+            choices=city_init_form
+        )
 
     class Meta:
         model = Place
@@ -69,6 +159,9 @@ class PlaceAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name_en',)}
     autocomplete_fields = ['city']
 
+    def has_add_permission(self, request):
+        return True
+
     def get_fields(self, request, obj=None, **kwargs):
         fields = super().get_fields(request, obj)
         fields.remove('country')
@@ -79,6 +172,7 @@ class PlaceAdmin(admin.ModelAdmin):
     class Media:
         js = (
             "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/chained-area.js"
         )
 
 
@@ -87,17 +181,54 @@ admin.site.register(Place, PlaceAdmin)
 
 class DestinationForm(forms.ModelForm):
     country = ModelChoiceField(queryset=Country.objects.all())
-    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
-    place = ChainedModelChoiceField(model=Place, parent_field='city', ajax_url=reverse_lazy('ajax_chained_view'))
+    city = ModelChoiceField(queryset=City.objects.all())
+    place = ModelChoiceField(queryset=Place.objects.all())
 
     def __init__(self, *args, **kwargs):
-        instance = kwargs.get('instance', None)
-        if instance and instance.place and instance.place.city and instance.place.city.country:
-            kwargs.update({
-                "initial": {'place': instance.place.id, 'city': instance.place.city.id,
-                            'country': instance.place.city.country.id}
-            })
         super(DestinationForm, self).__init__(*args, **kwargs)
+
+        country_list = [('', '---------')] + [(i.id, i.__str__()) for i in Country.objects.all()]
+        try:
+            self.initial['country'] = kwargs['instance'].place.city.country.id
+        except:
+            pass
+
+        try:
+            self.initial['city'] = kwargs['instance'].place.city.id
+            city_init_form = [('', '---------')] + [(i.id, i.__str__()) for i in City.objects.filter(
+                country=kwargs['instance'].place.city.country.id
+            )]
+        except:
+            city_init_form = [('', '---------')]
+
+        try:
+            rel = Destination._meta.get_field('place').remote_field
+            self.fields['place'].widget = RelatedFieldWidgetWrapper(self.fields['place'].widget, rel, self.admin_site,
+                                                                    can_change_related=True)
+
+            self.fields['place'].widget.choices = [('', '---------')] + [(i.id, i.__str__()) for i in
+                                                                         Place.objects.filter(city_id=kwargs[
+                                                                             'instance'].place.city.id).all()]
+            self.initial['place'] = kwargs['instance'].place.id
+        except:
+            pass
+
+        self.fields['country'].widget = forms.Select(
+            attrs={
+                'id': 'id_country',
+                'onchange': 'getCity(this.value)',
+                'style': 'width:300px'
+            },
+            choices=country_list,
+        )
+        self.fields['city'].widget = forms.Select(
+            attrs={
+                'id': 'id_city',
+                'onchange': 'getPlace(this.value)',
+                'style': 'width:300px'
+            },
+            choices=city_init_form
+        )
 
     class Meta:
         model = Destination
@@ -112,6 +243,10 @@ class DestinationAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('title_en',)}
     autocomplete_fields = ['place']
 
+    def __init__(self, model, admin_site):
+        self.form.admin_site = admin_site
+        super(DestinationAdmin, self).__init__(model, admin_site)
+
     def get_fields(self, request, obj=None, **kwargs):
         fields = super().get_fields(request, obj)
         fields.remove('city')
@@ -125,6 +260,7 @@ class DestinationAdmin(admin.ModelAdmin):
     class Media:
         js = (
             "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/chained-area.js"
         )
 
 
@@ -193,12 +329,105 @@ class TripHotelInlineFormset(forms.models.BaseInlineFormSet):
             raise ValidationError(msg)
 
 
+class TripHotelForm(forms.ModelForm):
+    country = ModelChoiceField(queryset=Country.objects.all())
+    city = ModelChoiceField(queryset=City.objects.all())
+
+    def __init__(self, *args, **kwargs):
+        super(TripHotelForm, self).__init__(*args, **kwargs)
+
+        country_list = [('', '---------')] + [(i.id, i.__str__()) for i in Country.objects.all()]
+        try:
+            self.initial['country'] = kwargs['instance'].hotel.area.city.country.id
+        except:
+            pass
+
+        try:
+            self.initial['city'] = kwargs['instance'].hotel.area.city.id
+            city_init_form = [('', '---------')] + [(i.id, i.__str__()) for i in City.objects.filter(
+                country=kwargs['instance'].hotel.area.city.country.id
+            )]
+        except:
+            city_init_form = [('', '---------')]
+
+        try:
+            hotel_list = [('', '---------')] + [(i.id, i.__str__()) for i in
+                                                Hotel.objects.filter(area__city_id=self.instance.hotel.area.city).all()]
+        except:
+            hotel_list = [('', '---------')]
+
+        try:
+            category_list = [(i.id, i.__str__()) for i in
+                             RoomCategory.objects.filter(room__hotel=int(kwargs['instance'].hotel.id)).distinct()]
+        except:
+            category_list = []
+
+        try:
+            type_list = [(i.id, i.__str__()) for i in
+                         RoomType.objects.filter(room__hotel=int(kwargs['instance'].hotel.id)).distinct()]
+        except:
+            type_list = []
+
+        self.fields['country'].widget = forms.Select(
+            attrs={
+                'onchange': 'getCity(this.id, this.value)',
+                'style': 'width:100px'
+            },
+            choices=country_list,
+        )
+        self.fields['city'].widget = forms.Select(
+            attrs={
+                'onchange': 'getHotel(this.id, this.value)',
+                'style': 'width:100px'
+            },
+            choices=city_init_form
+        )
+
+        self.fields['hotel'].widget = forms.Select(
+            attrs={
+                'onchange': 'getCategoriesAndTypes(this.id, this.value)',
+                'style': 'width:300px',
+            },
+            choices=hotel_list,
+        )
+
+        self.fields['categories'].widget = forms.SelectMultiple(
+            attrs={
+                'onchange': '',
+                'style': 'width:100px',
+            },
+            choices=category_list,
+        )
+
+        self.fields['types'].widget = forms.SelectMultiple(
+            attrs={
+                'onchange': '',
+                'style': 'width:100px',
+            },
+            choices=type_list,
+        )
+
+    class Meta:
+        model = Place
+        exclude = []
+
+
 class TripHotelInline(NestedTabularInline):
     formset = TripHotelInlineFormset
+    form = TripHotelForm
     model = TripHotel
     extra = 0
-    autocomplete_fields = ['hotel']
     readonly_fields = ['ordering']
+
+    def get_fields(self, request, obj=None, **kwargs):
+        fields = super().get_fields(request, obj)
+        fields.remove('city')
+        fields.insert(fields.index('hotel'), 'city')
+
+        fields.remove('country')
+        fields.insert(fields.index('city'), 'country')
+
+        return fields
 
 
 class TripHotelGroupInline(NestedTabularInline):
@@ -275,6 +504,12 @@ class TripAdmin(NestedModelAdmin):
 
     def get_hotels_list(self, trip):
         return trip.get_trip_table()
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/chained-trip-area.js"
+        )
 
 
 admin.site.register(Trip, TripAdmin)

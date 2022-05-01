@@ -2,6 +2,7 @@ from clever_selects.form_fields import ChainedModelChoiceField
 from django import forms
 from django.contrib import admin
 from django.contrib.admin import display
+from django.contrib.admin.widgets import RelatedFieldWidgetWrapper
 from django.core.exceptions import ValidationError
 from django.forms import ModelChoiceField
 from django.urls import reverse_lazy
@@ -117,17 +118,54 @@ admin.site.register(HotelRate, HotelRateAdmin)
 
 class HotelForm(forms.ModelForm):
     country = ModelChoiceField(queryset=Country.objects.all())
-    city = ChainedModelChoiceField(model=City, parent_field='country', ajax_url=reverse_lazy('ajax_chained_view'))
-    area = ChainedModelChoiceField(model=Area, parent_field='city', ajax_url=reverse_lazy('ajax_chained_view'))
+    city = ModelChoiceField(queryset=City.objects.all())
+    area = ModelChoiceField(queryset=Area.objects.all())
 
     def __init__(self, *args, **kwargs):
-        instance = kwargs.get('instance', None)
-        if instance and instance.area and instance.area.city and instance.area.city.country:
-            kwargs.update({
-                "initial": {'area': instance.area.id, 'city': instance.area.city.id,
-                            'country': instance.area.city.country.id}
-            })
         super(HotelForm, self).__init__(*args, **kwargs)
+
+        country_list = [('', '---------')] + [(i.id, i.__str__()) for i in Country.objects.all()]
+        try:
+            self.initial['country'] = kwargs['instance'].area.city.country.id
+        except:
+            pass
+
+        try:
+            self.initial['city'] = kwargs['instance'].area.city.id
+            city_init_form = [('', '---------')] + [(i.id, i.__str__()) for i in City.objects.filter(
+                country=kwargs['instance'].area.city.country.id
+            )]
+        except:
+            city_init_form = [('', '---------')]
+
+        try:
+            rel = Hotel._meta.get_field('place').remote_field
+            self.fields['place'].widget = RelatedFieldWidgetWrapper(self.fields['place'].widget, rel, self.admin_site,
+                                                                    can_change_related=True)
+
+            self.fields['place'].widget.choices = [('', '---------')] + [(i.id, i.__str__()) for i in
+                                                                         Area.objects.filter(city_id=kwargs[
+                                                                             'instance'].area.city.id).all()]
+            self.initial['place'] = kwargs['instance'].area.id
+        except:
+            pass
+
+        self.fields['country'].widget = forms.Select(
+            attrs={
+                'id': 'id_country',
+                'onchange': 'getCity(this.value)',
+                'style': 'width:300px'
+            },
+            choices=country_list,
+        )
+        self.fields['city'].widget = forms.Select(
+            attrs={
+                'id': 'id_city',
+                'onchange': 'getArea(this.value)',
+                'style': 'width:300px'
+            },
+            choices=city_init_form
+        )
 
     class Meta:
         model = Hotel
@@ -141,6 +179,10 @@ class HotelAdmin(admin.ModelAdmin):
     search_fields = ['slug', 'name_en', 'name_ar']
     prepopulated_fields = {'slug': ('name_en',)}
     inlines = (RoomAdminInline,)
+
+    def __init__(self, model, admin_site):
+        self.form.admin_site = admin_site
+        super(HotelAdmin, self).__init__(model, admin_site)
 
     @display(ordering='country', description='country')
     def get_country(self, hotel):
@@ -163,6 +205,7 @@ class HotelAdmin(admin.ModelAdmin):
     class Media:
         js = (
             "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/chained-area.js"
         )
 
 

@@ -336,6 +336,8 @@ class Trip(models.Model):
     title_en = models.CharField(max_length=200)
     title_ar = models.CharField(max_length=200)
 
+    admin_note = models.TextField(blank=True)
+
     slug = models.SlugField(max_length=200, unique=True)
 
     type = models.ForeignKey(TripType, on_delete=models.CASCADE)

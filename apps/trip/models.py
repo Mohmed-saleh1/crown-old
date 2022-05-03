@@ -363,6 +363,7 @@ class Trip(models.Model):
 
     status = models.IntegerField(choices=STATUS_PUBLISH, default=0)
     merge = models.IntegerField(choices=STATUS_YES, default=0)
+    show_area = models.IntegerField(choices=STATUS_YES, default=1)
 
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)

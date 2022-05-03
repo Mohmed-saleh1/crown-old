@@ -130,14 +130,14 @@ class HotelForm(forms.ModelForm):
             city_init_form = [('', '---------')]
 
         try:
-            rel = Hotel._meta.get_field('place').remote_field
-            self.fields['place'].widget = RelatedFieldWidgetWrapper(self.fields['place'].widget, rel, self.admin_site,
-                                                                    can_change_related=True)
+            rel = Hotel._meta.get_field('area').remote_field
+            self.fields['area'].widget = RelatedFieldWidgetWrapper(self.fields['area'].widget, rel, self.admin_site,
+                                                                   can_change_related=True)
 
-            self.fields['place'].widget.choices = [('', '---------')] + [(i.id, i.__str__()) for i in
-                                                                         Area.objects.filter(city_id=kwargs[
-                                                                             'instance'].area.city.id).all()]
-            self.initial['place'] = kwargs['instance'].area.id
+            self.fields['area'].widget.choices = [('', '---------')] + [(i.id, i.__str__()) for i in
+                                                                        Area.objects.filter(city_id=kwargs[
+                                                                            'instance'].area.city.id).all()]
+            self.initial['area'] = kwargs['instance'].area.id
         except:
             pass
 

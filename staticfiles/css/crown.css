@@ -506,6 +506,19 @@ th {
     color: red;
 }
 
+.navbar_ .nav>li>a  {
+    font-size: 16px;
+}
+
+#parallax2 {
+    padding-top: 175px;
+}
+
+.btn-default.btn1:hover {
+    color: #fff;
+    background: #f2d210;
+}
+
 @media only screen and (max-width: 575px) {
     #crown-features {
         padding: 2em 0;
@@ -625,6 +638,10 @@ th {
 
     .page_banner {
         height: 400px;
+    }
+
+    .parallax-trip {
+        display: none;
     }
 }
 

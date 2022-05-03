@@ -55,7 +55,8 @@ INSTALLED_APPS = [
     'django_admin_listfilter_dropdown',
     'nested_admin',
     'storages',
-    'clever_selects'
+    'clever_selects',
+    'dynamic_raw_id',
 ]
 
 MIDDLEWARE = [

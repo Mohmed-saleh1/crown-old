@@ -5,7 +5,7 @@ from django.db import models
 from django.dispatch import receiver
 from sortedm2m.fields import SortedManyToManyField
 
-from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal
+from apps.hotel.models import Room, Hotel, RoomType, RoomCategory, Night, Meal, HotelRate
 from apps.trip.utils_image import validate_image
 
 STATUS_PUBLISH = (
@@ -307,6 +307,15 @@ class Included(models.Model):
         return '%s | %s' % (self.name_en, self.name_ar)
 
 
+class TripHotelRate(models.Model):
+    trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_hotel_rate')
+    rate = models.ForeignKey(HotelRate, on_delete=models.CASCADE)
+    profit = models.FloatField(default=0)
+
+    def __str__(self):
+        return self.rate.__str__()
+
+
 class TripIncluded(models.Model):
     trip = models.ForeignKey('trip.Trip', on_delete=models.CASCADE, related_name='trip_included')
     includes = models.ForeignKey(Included, on_delete=models.CASCADE)
@@ -346,6 +355,9 @@ class Trip(models.Model):
     not_included = models.ManyToManyField(Included, through=TripNotIncluded, related_name='trip_not_included',
                                           blank=True, )
 
+    hotels_rates = models.ManyToManyField(HotelRate, through=TripHotelRate, related_name='trip_hotel_rate',
+                                          blank=True, )
+
     note_en = RichTextUploadingField(blank=True)
     note_ar = RichTextUploadingField(blank=True)
 
@@ -375,7 +387,8 @@ class Trip(models.Model):
                 if type.slug in rooms[0][0] and rooms[0][0][type.slug] and rooms[0][0][type.slug] < lowest:
                     lowest = rooms[0][0][type.slug]
 
-        return lowest
+        total = self.flight_ticket_price + self.tour_price + self.profit_price
+        return total if lowest == 9999999 else lowest
 
     def price_en(self):
         return "Starting from {} JoD".format(self.compute_price())
@@ -405,14 +418,24 @@ class Trip(models.Model):
             num = num + dic.get(n)
         return num
 
+    def get_trip_rates(self):
+        rates_data = dict()
+
+        rates = self.trip_hotel_rate.all()
+        for rate in rates:
+            rates_data[rate.rate.rate] = rate.profit
+
+        return rates_data
+
     def get_trip_table(self):
         groups = TripHotelGroup.objects.filter(trip=self).order_by('ordering', 'id').all()
+        rates = self.get_trip_rates()
 
         result = list()
         room_types = list()
 
         for group in groups:
-            group_result, group_room_types = self.get_trip_group(self, group)
+            group_result, group_room_types = self.get_trip_group(self, group, rates)
 
             if group_result:
                 result.append(group_result)
@@ -423,7 +446,7 @@ class Trip(models.Model):
 
         return result, sorted(room_types, key=lambda d: d.persons)
 
-    def get_trip_group(self, trip, group):
+    def get_trip_group(self, trip, group, rates):
         trip_hotels = TripHotel.objects.filter(group=group).order_by('ordering', 'hotel__name_en').all()
 
         room_types = []
@@ -481,7 +504,8 @@ class Trip(models.Model):
                         data[
                             'total'] = trip.flight_ticket_price + trip.tour_price + trip.profit_price
                         data[
-                            'hotel_profit'] = room.hotel.rate.profit
+                            'hotel_profit'] = rates[
+                            room.hotel.rate.rate] if room.hotel.rate.rate in rates else room.hotel.rate.profit
                     else:
                         data = rooms_data[city_slug][hotel_slug][category_slug][night_slug]
 

@@ -77,18 +77,9 @@ class RoomAdminInline(admin.TabularInline):
 
 
 class CityListFilter(admin.SimpleListFilter):
-    """
-    This filter is an example of how to combine two different Filters to work together.
-    """
-    # Human-readable title which will be displayed in the right admin sidebar just above the filter
-    # options.
     title = 'city'
-
-    # Parameter for the filter that will be used in the URL query.
-    parameter_name = 'area_city__id__exact'
-
-    # Custom attributes
-    related_filter_parameter = 'area_city__country__id__exact'
+    parameter_name = 'area__city__id'
+    related_filter_parameter = 'area__city__country__id__exact'
 
     def lookups(self, request, model_admin):
         list_of_questions = []

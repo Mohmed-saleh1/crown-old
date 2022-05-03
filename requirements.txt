@@ -18,3 +18,4 @@ django-nested-admin
 django-storages
 boto3
 django-clever-selects
+django-salmonella

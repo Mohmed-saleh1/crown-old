@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from core import settings
 
 urlpatterns = i18n_patterns(
+    path('admin/dynamic_raw_id/', include('dynamic_raw_id.urls')),
     path(_('admin/'), admin.site.urls),
     path('translations/', include('rosetta.urls')),
     path("", include("apps.crown.urls")),

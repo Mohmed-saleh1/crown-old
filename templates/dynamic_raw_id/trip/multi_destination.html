@@ -1,0 +1,22 @@
+<table>
+    <thead>
+    <tr>
+        <th>Destination En</th>
+        <th>Destination Ar</th>
+        <th>Remove</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for object in objects %}
+        <tr>
+            <td>{{ object.0.title_en }}</td>
+            <td style="text-align: right">{{ object.0.title_ar }}</td>
+            <td>
+                <a class="dynamic_raw_id-remove-field" href="#" data-id="{{ object.0.id }}">
+                    <img src="/staticfiles/admin/img/icon-deletelink.svg" alt="Clear" height="13" width="13">
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

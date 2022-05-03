@@ -7,12 +7,14 @@ from django.db.models import ManyToOneRel
 from django.forms import ModelChoiceField, ModelMultipleChoiceField
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
+from dynamic_raw_id.admin import DynamicRawIDMixin
 from nested_admin.nested import NestedModelAdmin, NestedTabularInline
 
 from apps.hotel.models import Hotel, RoomCategory, RoomType
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
-    TripNotIncluded, Included, TripType, TripHotelGroup, Area
+    TripNotIncluded, Included, TripType, TripHotelGroup, Area, TripHotelRate
 from apps.trip.utils import html_to_pdf
+from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
 
 class CountryAdmin(admin.ModelAdmin):
@@ -235,10 +237,32 @@ class DestinationForm(forms.ModelForm):
         exclude = []
 
 
+class CityListFilter(admin.SimpleListFilter):
+    title = 'city'
+    parameter_name = 'place__city__id'
+    related_filter_parameter = 'place__city__country__id__exact'
+
+    def lookups(self, request, model_admin):
+        list_of_questions = []
+        queryset = City.objects.order_by('country_id')
+        if self.related_filter_parameter in request.GET:
+            queryset = queryset.filter(country_id=request.GET[self.related_filter_parameter])
+        for city in queryset:
+            list_of_questions.append(
+                (str(city.id), city.__str__())
+            )
+        return sorted(list_of_questions, key=lambda tp: tp[1])
+
+    def queryset(self, request, queryset):
+        if self.value():
+            return queryset.filter(place__city_id=self.value())
+        return queryset
+
+
 class DestinationAdmin(admin.ModelAdmin):
     form = DestinationForm
     list_display = ('slug', 'title_en', 'title_ar', 'created_on')
-    list_filter = ()
+    list_filter = (('place__city__country', RelatedDropdownFilter), CityListFilter)
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
     autocomplete_fields = ['place']
@@ -290,13 +314,16 @@ admin.site.register(Included, IncludedAdmin)
 class TripIncludedInline(NestedTabularInline):
     model = TripIncluded
     extra = 1
-    list_display = ('country',)
-    list_filter = ('country',)
 
 
 class TripNotIncludedInline(NestedTabularInline):
     model = TripNotIncluded
     extra = 1
+
+
+class TripHotelRateInline(NestedTabularInline):
+    model = TripHotelRate
+    extra = 0
 
 
 class TripHotelInlineFormset(forms.models.BaseInlineFormSet):
@@ -440,15 +467,17 @@ class TripHotelGroupInline(NestedTabularInline):
     readonly_fields = ['ordering']
 
 
-class TripAdmin(NestedModelAdmin):
+class TripAdmin(DynamicRawIDMixin, NestedModelAdmin):
     list_display = ('slug', 'title_en', 'title_ar', 'status', 'created_on')
     list_filter = ("status",)
     search_fields = ['slug', 'title_en', 'title_ar']
     prepopulated_fields = {'slug': ('title_en',)}
+    dynamic_raw_id_fields = ('destinations'),
     inlines = [
         TripIncludedInline,
         TripNotIncludedInline,
         TripHotelGroupInline,
+        TripHotelRateInline,
     ]
 
     def response_change(self, request, obj):

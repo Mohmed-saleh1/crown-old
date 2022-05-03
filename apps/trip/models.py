@@ -147,14 +147,15 @@ class Destination(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['place__city__name_en']
+        ordering = ['place__city__country__name_en', 'place__city__name_en']
 
     def __str__(self):
-        return '%s|%s%s%s | %s%s' % (
-            self.place.city.name_en, self.place.city.country.name_en,
-            "-" * (40 - len(self.place.city.name_en) - len(self.place.city.country.name_en)), self.title_en,
-            self.title_ar,
-            " (optional | اختياري)" if self.optional else "")
+        return '%s|%s%s%s | %s%s' % (self.place.city.country.name_en,
+                                     self.place.city.name_en,
+                                     "-" * (40 - len(self.place.city.name_en) - len(self.place.city.country.name_en)),
+                                     self.title_en,
+                                     self.title_ar,
+                                     " (optional | اختياري)" if self.optional else "")
 
 
 class TripType(models.Model):
@@ -211,10 +212,10 @@ class TripHotel(models.Model):
     group = models.ForeignKey('trip.TripHotelGroup', on_delete=models.CASCADE, related_name='hotel_group', default=1)
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE)
 
-    categories = models.ManyToManyField(RoomCategory, blank=True, )
-    types = models.ManyToManyField(RoomType, blank=True, )
+    categories = models.ManyToManyField(RoomCategory, blank=False, )
+    types = models.ManyToManyField(RoomType, blank=False, )
 
-    nights = models.ManyToManyField(Night, blank=True, )
+    nights = models.ManyToManyField(Night, blank=False, )
 
     ordering = models.IntegerField(default=0)
 
@@ -375,7 +376,6 @@ class Trip(models.Model):
                     lowest = rooms[0][0][type.slug]
 
         return lowest
-
 
     def price_en(self):
         return "Starting from {} JoD".format(self.compute_price())

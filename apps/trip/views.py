@@ -55,7 +55,7 @@ class CountryDetails(generic.DetailView):
         context['cities'] = City.objects.filter(status=1, country=context.get('country')).order_by(sort_index).all()
         context['trips'] = Trip.objects.filter(Q(status=1) & (
                 Q(trip_group__hotels__in=Hotel.objects.filter(area__city__country=context.get('country'))) | Q(
-            destinations__place__city__country=context.get('country')))).order_by(
+            destinations__place__city__country=context.get('country'), destinations__status=1))).order_by(
             '-created_on').distinct().all()[:4]
         return context
 
@@ -70,7 +70,7 @@ class CityDetails(generic.DetailView):
         context['places'] = Place.objects.filter(status=1, city=context.get('city')).order_by(sort_index).all()
         context['trips'] = Trip.objects.filter(Q(status=1) & (
                 Q(trip_group__hotels__in=Hotel.objects.filter(area__city=context.get('city'))) | Q(
-            destinations__place__city=context.get('city')))).order_by(
+            destinations__place__city=context.get('city'), destinations__status=1))).order_by(
             '-created_on').distinct().all()[:4]
         return context
 

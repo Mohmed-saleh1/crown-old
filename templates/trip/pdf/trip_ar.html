@@ -119,7 +119,9 @@
                                 <th>تصنيف الغرف</th>
                                 <th>الوجبات</th>
                                 <th style="width: 10%">فئة الفندق</th>
-                                <th> المنطقة</th>
+                                {% if trip.show_area %}
+                                    <th> المنطقة</th>
+                                {% endif %}
                                 <th>المدينة</th>
                                 <th style="width: 25%">اسم الفندق</th>
                             </tr>
@@ -138,7 +140,9 @@
                                         {% if trip_room.hotel_span > 0 %}
                                             <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_ar | safe }}</td>
                                             <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
-                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_ar }}</td>
+                                            {% if trip.show_area %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_ar }}</td>
+                                            {% endif %}
                                         {% endif %}
                                         {% if trip_room.city_span > 0 %}
                                             <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_ar }}</td>

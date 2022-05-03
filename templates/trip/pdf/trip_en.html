@@ -105,7 +105,9 @@
                             <tr>
                                 <th style="width: 25%">Hotel Name</th>
                                 <th>City</th>
-                                <th>Area</th>
+                                {% if trip.show_area %}
+                                    <th>Area</th>
+                                {% endif %}
                                 <th style="width: 10%">Hotel Category</th>
                                 <th>Meals</th>
                                 <th>Room Category</th>
@@ -126,7 +128,9 @@
                                             <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_en }}</td>
                                         {% endif %}
                                         {% if trip_room.hotel_span > 0 %}
-                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
+                                            {% if trip.show_area %}
+                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_en }}</td>
+                                            {% endif %}
                                             <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
                                             <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_en | safe }}</td>
                                         {% endif %}

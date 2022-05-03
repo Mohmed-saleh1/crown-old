@@ -98,7 +98,7 @@
                                         {% endif %}
                                     </h2>
 
-                                    <div class="post-story-info">
+                                    <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                         <p>
                                             {% if CURRENT_LANGUAGE == 'ar' %}
                                                 {{ country.description_ar }}
@@ -111,7 +111,7 @@
                                     <div class="post-story-body clearfix">
                                         {% get_current_language as CURRENT_LANGUAGE %}
                                         {% if 'ar' == CURRENT_LANGUAGE %}
-                                            <div class="prod-title">
+                                            <div class="prod-title" dir="rtl" lang="ar">
                                                 {{ country.article_ar | safe }}
                                             </div>
                                         {% else %}

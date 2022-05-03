@@ -68,7 +68,7 @@
                                             {% endif %}
                                         </h2>
 
-                                        <div class="post-story-info">
+                                        <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                             <div class="date1">{{ latest_post.created_on }}</div>
                                             {% if CURRENT_LANGUAGE == 'ar' %}
                                                 <div class="by"><a
@@ -80,7 +80,7 @@
                                             {% endif %}
                                         </div>
 
-                                        <div class="post-story-body clearfix">
+                                        <div class="post-story-body clearfix" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                             <div class="big_letter">
                                                 {% if CURRENT_LANGUAGE == 'ar' %}
                                                     {{ latest_post.description_ar.0 }}

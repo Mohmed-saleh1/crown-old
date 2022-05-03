@@ -397,7 +397,7 @@ class Trip(models.Model):
         return "Starting from {} JoD".format(self.compute_price())
 
     def price_ar(self):
-        return "بدءا من {} د.ا".format(Trip.en_to_ar_numb(self.compute_price()))
+        return "ابتداء من {} د.ا".format(Trip.en_to_ar_numb(self.compute_price()))
 
     @staticmethod
     def en_to_ar_numb(number):

@@ -83,14 +83,6 @@
 
                                     <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                         <div class="date1">{{ post.created_on }}</div>
-                                        {% if CURRENT_LANGUAGE == 'ar' %}
-                                            <div class="by"><a
-                                                    href="#">{{ post.author_en }}</a> {% translate "Posted by" %}<a
-                                                    href="#"></a></div>
-                                        {% else %}
-                                            <div class="by">{% translate "Posted by" %} <a
-                                                    href="#">{{ post.author_en }}</a><a href="#"></a></div>
-                                        {% endif %}
                                     </div>
 
                                     <div class="post-story-body clearfix" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
@@ -111,7 +103,7 @@
                                     </div>
                                     <hr>
                                     <br>
-                                    <div dir="rtl" lang="ar">
+                                    <div {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                         {% if CURRENT_LANGUAGE == 'ar' %}
                                             {{ post.content_ar | safe }}
                                         {% else %}

@@ -243,9 +243,10 @@ class TripHotel(models.Model):
             count = count + 1
 
         if count > 0:
-            total_rooms_cost = math.ceil(total_rooms_cost / count)
-            total_rooms_cost = total_rooms_cost + self.hotel.rate.profit / total_rooms_cost
-
+            total_rooms_cost = total_rooms_cost / count
+            total_rooms_cost = total_rooms_cost + (
+                        self.hotel.rate.profit / total_rooms_cost) + self.hotel.transfer_per_person
+            total_rooms_cost = math.ceil(total_rooms_cost)
         TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
         return total_rooms_cost
 
@@ -273,13 +274,18 @@ class TripHotelGroup(models.Model):
 
     def compute_ordering(self):
         group_order = 0
-        count = 0
+
+        total_group_transfer = 0
+        added = dict()
+
         for hotel in self.hotel_group.all():
             group_order = group_order + hotel.compute_ordering()
-            count = count + 1
 
-        if count > 0:
-            group_order = math.ceil(group_order / count)
+            if hotel.hotel.slug not in added:
+                added[hotel.hotel.slug] = hotel.hotel.slug
+                total_group_transfer = total_group_transfer + hotel.hotel.transfer_per_person
+
+        group_order = math.ceil(group_order + total_group_transfer)
 
         self.ordering = group_order
         TripHotelGroup.objects.filter(id=self.id).update(ordering=group_order)
@@ -492,6 +498,8 @@ class Trip(models.Model):
                         data['hotel_en'] = room.hotel.name_en
                         data['hotel_ar'] = room.hotel.name_ar
 
+                        data['hotel_slug'] = room.hotel.slug
+
                         data['area_en'] = room.hotel.area.name_en
                         data['area_ar'] = room.hotel.area.name_ar
 
@@ -509,6 +517,8 @@ class Trip(models.Model):
                         data[
                             'hotel_profit'] = rates[
                             room.hotel.rate.rate] if room.hotel.rate.rate in rates else room.hotel.rate.profit
+                        data[
+                            'hotel_transfer'] = room.hotel.transfer_per_person
                     else:
                         data = rooms_data[city_slug][hotel_slug][category_slug][night_slug]
 
@@ -558,13 +568,14 @@ class Trip(models.Model):
                             for room_type in room_types:
                                 city_total = self.get_total(group_data, 'group', 4, room_type)
                                 data[room_type.slug] = city_total + self.get_profit(group_data, 'group', 4) + data[
-                                    'total']
+                                    'total'] + self.get_transfer_rate(group_data, 'group', 4)
                                 data[room_type.slug] = math.ceil(data[room_type.slug])
 
                         else:
                             for room_type in room_types:
                                 if room_type.slug in data:
-                                    data[room_type.slug] = data[room_type.slug] + data['total'] + data['hotel_profit']
+                                    data[room_type.slug] = data[room_type.slug] + data['total'] + data['hotel_profit'] + \
+                                                           data['hotel_transfer']
                                     data[room_type.slug] = math.ceil(data[room_type.slug])
                         result.append(data)
 
@@ -613,6 +624,32 @@ class Trip(models.Model):
             return max_profit
         else:
             return room_data['hotel_profit']
+
+    def get_level_transfer_rate(self, data, key, level):
+        rates = dict()
+
+        room_data = data[key]
+        if level > 0:
+            subs = list(data[key].keys())
+            for sub in subs:
+                level_rates = self.get_level_transfer_rate(data[key], sub, level - 1)
+                if level_rates:
+                    rates.update(level_rates)
+            return rates
+        else:
+            return {
+                room_data['hotel_slug']: room_data['hotel_transfer']
+            }
+
+    def get_transfer_rate(self, data, key, level):
+        total_rate = 0
+
+        rates = self.get_level_transfer_rate(data, key, level)
+        hotels = list(rates.keys())
+        for hotel in hotels:
+            total_rate = total_rate + rates[hotel]
+
+        return total_rate
 
     def get_total(self, data, key, level, room_type):
         room_data = data[key]

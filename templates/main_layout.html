@@ -94,7 +94,7 @@
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
                             {% for language in languages %}
-                                <li><a href="/{{ language.code }}/">{% trans language.code %}</a></li>
+                                <li><a href="/{{ language.code }}/">{% translate language.code %}</a></li>
                             {% endfor %}
                         </ul>
                     </div>
@@ -124,11 +124,11 @@
                         {% with request.resolver_match.url_name as url_name %}
                             <ul class="nav navbar-nav sf-menu clearfix">
                                 <li class="{% if url_name == 'Home' %}active{% endif %}"><a
-                                        href="/{{ CURRENT_LANGUAGE }}">{% trans "Home Page" %}</a></li>
+                                        href="/{{ CURRENT_LANGUAGE }}">{% translate "Home Page" %}</a></li>
                                 <li class="{% if url_name == 'About-us' %}active{% endif %}"><a
-                                        href="/{{ CURRENT_LANGUAGE }}/aboutus">{% trans "Who we are" %}</a></li>
+                                        href="/{{ CURRENT_LANGUAGE }}/aboutus">{% translate "Who we are" %}</a></li>
                                 <li class="sub-menu sub-menu-1 {% if url_name == 'Trip' or url_name == 'Trip details' %}active{% endif %}">
-                                    <a href="#">{% trans "Tourist trip" %}<em></em></a>
+                                    <a href="#">{% translate "Tourist trip" %}<em></em></a>
                                     {% if 'ar' == CURRENT_LANGUAGE %}
                                         <ul>
                                             {% for tripType in tripTypes %}
@@ -148,7 +148,7 @@
                                     {% endif %}
                                 </li>
                                 <li class="sub-menu sub-menu-1 {% if url_name == 'Country' or url_name == 'City' or url_name == 'place' %}active{% endif %}">
-                                    <a href="#">{% trans "Destinations" %}<em></em></a>
+                                    <a href="#">{% translate "Destinations" %}<em></em></a>
                                     {% if 'ar' == CURRENT_LANGUAGE %}
                                         <ul>
                                             {% for country in countries %}
@@ -168,8 +168,8 @@
                                     {% endif %}
                                 </li>
                                 <li class="{% if url_name == 'Blogs' or url_name == 'Blog details' %}active{% endif %}">
-                                    <a href="/{{ CURRENT_LANGUAGE }}/blogs">{% trans "Blogs" %}</a></li>
-                                <li><a href="/{{ CURRENT_LANGUAGE }}/contactus">{% trans "Contact us" %}</a></li>
+                                    <a href="/{{ CURRENT_LANGUAGE }}/blogs">{% translate "Blogs" %}</a></li>
+                                <li><a href="/{{ CURRENT_LANGUAGE }}/contactus">{% translate "Contact us" %}</a></li>
                             </ul>
                         {% endwith %}
                     </div>
@@ -265,7 +265,7 @@
                                        onFocus="if(this.value =='Email Address' ) this.value=''">
                                 <small class="success" style="color: green"></small>
                                 <small class="error" style="color: red"></small>
-                                <a id="submit-newsletter" href="#" class="btn-default btn3">{% trans "subscribe" %}&nbsp;
+                                <a id="submit-newsletter" href="#" class="btn-default btn3">{% translate "subscribe" %}&nbsp;
                                     <i id="subscribe-loader" class="fa fa-spinner fa-spin hidden"></i></a>
                             </form>
                         </div>

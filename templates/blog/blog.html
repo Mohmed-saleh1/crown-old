@@ -8,6 +8,14 @@
 
 {% get_current_language as CURRENT_LANGUAGE %}
 
+{% block title %}
+    {% if CURRENT_LANGUAGE == 'ar' %}
+        {{ post.title_ar }}
+    {% else %}
+        {{ post.title_en }}
+    {% endif %}
+{% endblock %}
+
 {% block metadata %}
     <meta name="description" content="
             {% if CURRENT_LANGUAGE == 'ar' %}{{ post.description_ar }}{% else %}{{ post.description_en }}{% endif %}"/>
@@ -29,12 +37,6 @@
             <div class="parallax-content">
                 <div class="container">
                 </div>
-            </div>
-        </div>
-
-        <div class="breadcrumbs1_wrapper">
-            <div class="container">
-                <div class="breadcrumbs1"><a href="index.html">Home</a><span>/</span>Blog</div>
             </div>
         </div>
 

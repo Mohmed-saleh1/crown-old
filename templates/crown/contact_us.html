@@ -6,6 +6,11 @@
 {% load tags %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% translate "Contact us" %}
+{% endblock %}
+
 {% block content %}
     <div class="not-front page-contacts">
         <div id="google_map_wrapper" style="height: 300px;overflow: hidden;">
@@ -24,21 +29,21 @@
 
                 <div class="row">
                     <div class="content-col col-sm-6">
-                        <h3>{% trans "OUR ADDRESS" %}</h3>
+                        <h3>{% translate "OUR ADDRESS" %}</h3>
                         <br>
 
-                        <h4>{% trans "ADDRESS" %}</h4>
+                        <h4>{% translate "ADDRESS" %}</h4>
                         <p>
                             <a class="link" style="text-decoration: none" href="https://goo.gl/maps/AJRF8bBtj9JHT1ZC6">Amman
                                 Jordan - 7th Circle Princess Sumaya Street</a>
                         </p>
 
-                        <h4>{% trans "PHONE" %}</h4>
+                        <h4>{% translate "PHONE" %}</h4>
                         <p>
                             <a class="link" style="text-decoration: none" href="tel:1235-2355-98">00962790303111</a>
                         </p>
 
-                        <h4>{% trans "EMAIL" %}</h4>
+                        <h4>{% translate "EMAIL" %}</h4>
                         <p>
                             <a class="link" style="text-decoration: none" href="mailto: info@yoursite.com">info@crown-tourism.com</a>
                         </p>

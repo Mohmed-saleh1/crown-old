@@ -6,6 +6,15 @@
 {% load tags %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% if CURRENT_LANGUAGE == 'ar' %}
+        {{ triptype.name_ar }}
+    {% else %}
+        {{ triptype.name_en }}
+    {% endif %}
+{% endblock %}
+
 {% block content %}
     <div class="page-cruises page-trips">
         <div id="parallax2" class="parallax parallax-trip">

@@ -7,6 +7,14 @@
 
 {% get_current_language as CURRENT_LANGUAGE %}
 
+{% block title %}
+    {% if CURRENT_LANGUAGE == 'ar' %}
+        {{ country.name_ar }}
+    {% else %}
+        {{ country.name_en }}
+    {% endif %}
+{% endblock %}
+
 {% block metadata %}
     <meta name="description" content="
 

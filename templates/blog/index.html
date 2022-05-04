@@ -6,6 +6,11 @@
 {% load tags %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% translate "Blogs" %}
+{% endblock %}
+
 {% block content %}
     <div class="not-front page-blog">
 
@@ -15,12 +20,6 @@
             <div class="parallax-content">
                 <div class="container">
                 </div>
-            </div>
-        </div>
-
-        <div class="breadcrumbs1_wrapper">
-            <div class="container">
-                <div class="breadcrumbs1"><a href="index.html">Home</a><span>/</span>Blog</div>
             </div>
         </div>
 

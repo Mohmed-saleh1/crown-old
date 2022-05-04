@@ -5,6 +5,17 @@
 {% load social_share %}
 {% load tags %}
 
+{% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% if CURRENT_LANGUAGE == 'ar' %}
+        {{ trip.title_ar }}
+    {% else %}
+        {{ trip.title_en }}
+    {% endif %}
+{% endblock %}
+
+
 {% block metadata %}
     <meta name="description" content="
             {% if CURRENT_LANGUAGE == 'ar' %}{{ trip.description_ar }}{% else %}{{ trip.description_en }}{% endif %}"/>
@@ -16,7 +27,6 @@
             {% if CURRENT_LANGUAGE == 'ar' %}{{ trip.description_ar }}{% else %}{{ trip.description_en }}{% endif %}"/>
 {% endblock %}
 
-{% get_current_language as CURRENT_LANGUAGE %}
 {% block content %}
     <div class="page-cruises page-trips page-trips-time-line">
     <div id="parallax2" class="parallax parallax-trip">

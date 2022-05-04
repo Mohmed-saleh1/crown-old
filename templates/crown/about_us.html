@@ -6,6 +6,11 @@
 {% load tags %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% translate "Who we are" %}
+{% endblock %}
+
 {% block content %}
     <div class="page-about">
         <div class="page_banner">
@@ -105,10 +110,10 @@
                                  data-animation-delay="100">{% translate 'crown' %}
                             </div>
                             <div class="txt2 animated" data-animation="fadeIn"
-                                 data-animation-delay="150">{% trans "aboutus_1" %}</div>
+                                 data-animation-delay="150">{% translate "aboutus_1" %}</div>
                             <div class="txt3 animated" data-animation="fadeIn" data-animation-delay="200">
-                                <p>{% trans "aboutus_2" %}</p>
-                                <p>{% trans "aboutus_3" %}</p>
+                                <p>{% translate "aboutus_2" %}</p>
+                                <p>{% translate "aboutus_3" %}</p>
                             </div>
 
                             <div class="distance1 animated" data-animation="fadeInUp" data-animation-delay="0">

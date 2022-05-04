@@ -6,6 +6,15 @@
 {% load tags %}
 
 {% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% if CURRENT_LANGUAGE == 'ar' %}
+        {{ city.name_ar }}
+    {% else %}
+        {{ city.name_en }}
+    {% endif %}
+{% endblock %}
+
 {% block metadata %}
     <meta name="description" content="
             {% if CURRENT_LANGUAGE == 'ar' %}{{ city.description_ar }}{% else %}{{ city.description_en }}{% endif %}"/>

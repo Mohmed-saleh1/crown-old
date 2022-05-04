@@ -25,6 +25,9 @@
 
         <div id="content">
             <div class="container">
+                <br/>
+                <br/>
+                <br/>
                 <div class="row">
                     <div class="col-sm-9">
                         {% for latest_post in latest_posts %}
@@ -67,11 +70,13 @@
                                             {% endif %}
                                         </h2>
 
-                                        <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
+                                        <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl"
+                                             lang="ar" {% endif %}>
                                             <div class="date1">{{ latest_post.created_on }}</div>
                                         </div>
 
-                                        <div class="post-story-body clearfix" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
+                                        <div class="post-story-body clearfix" {% if CURRENT_LANGUAGE == 'ar' %}
+                                             dir="rtl" lang="ar" {% endif %}>
                                             <div class="big_letter">
                                                 {% if CURRENT_LANGUAGE == 'ar' %}
                                                     {{ latest_post.description_ar.0 }}

@@ -52,6 +52,8 @@ class Hotel(models.Model):
 
     rate = models.ForeignKey(HotelRate, on_delete=models.CASCADE)
 
+    transfer_per_person = models.FloatField(default=0)
+
     meals = models.ManyToManyField(Meal, blank=True, )
 
     status = models.IntegerField(choices=STATUS_PUBLISH, default=0)

@@ -50,7 +50,7 @@
                                 <form action="javascript:;" class="form1"></form>
                                 <div class="row trip-timeline-container">
                                     <div class="col-sm-9">
-                                        <div class="trip-timeline" dir="rtl" lang="ar">
+                                        <div class="trip-timeline">
                                             <div class="row">
                                                 <h2>
                                                     {% if CURRENT_LANGUAGE == 'ar' %}
@@ -59,7 +59,7 @@
                                                         {{ trip.title_en }}
                                                     {% endif %}
                                                 </h2>
-                                                <h3 style="text-align: center">
+                                                <h3 style="text-align: center" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                                     {% if CURRENT_LANGUAGE == 'ar' %}
                                                         {{ trip.description_ar }}
                                                     {% else %}
@@ -87,7 +87,7 @@
                                                                     <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
                                                                          data-wow-delay="0.3s"
                                                                          style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                                                        <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 timeline-text">
+                                                                        <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12 timeline-text" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
                                                                             <div>
                                                                                 {% get_current_language as CURRENT_LANGUAGE %}
                                                                                 {% if 'ar' == CURRENT_LANGUAGE %}
@@ -337,7 +337,7 @@
                                                     <div class="row extra-section note-section">
                                                         <div class="col-12">
                                                             <h3>ملحوظة</h3>
-                                                            <div class="note-text">{{ trip.note_ar | safe }}</div>
+                                                            <div class="note-text" dir="rtl" lang="ar">{{ trip.note_ar | safe }}</div>
                                                         </div>
                                                     </div>
                                                 {% endif %}

@@ -139,3 +139,7 @@
 .trip-card {
     float: right;
 }
+
+.trip-table th {
+    text-align: right;
+}

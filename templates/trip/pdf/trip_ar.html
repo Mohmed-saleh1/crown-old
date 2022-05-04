@@ -41,7 +41,7 @@
     </style>
 
 </head>
-<body dir="rtl" lang="ar">
+<body>
 <div>
     <div class="row">
         <div class="logo-element logo-element-en col-md-6 col-lg-6 col-sm-6">
@@ -62,7 +62,7 @@
                     <div class="section_heading trip-section_heading text-center">
                         <br/>
                         <h2>{{ trip.title_ar | safe }}</h2>
-                        <h3 style="text-align: center">{{ trip.description_ar | safe }}</h3>
+                        <h3 style="text-align: center" dir="rtl" lang="ar">{{ trip.description_ar | safe }}</h3>
                         <div class="line"></div>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                                     <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
                                          data-wow-delay="0.3s"
                                          style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text">
+                                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text" dir="rtl" lang="ar">
                                             <div>
                                                 {% if destination.optional %}
                                                     <span>Optional</span>
@@ -217,7 +217,7 @@
                     <div class="row extra-section note-section">
                         <div class="col-12">
                             <h3>ملحوظة</h3>
-                            <div class="note-text">{{ trip.note_ar | safe }}</div>
+                            <div class="note-text" dir="rtl" lang="ar" >{{ trip.note_ar | safe }}</div>
                         </div>
                     </div>
                 </div>

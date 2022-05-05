@@ -524,6 +524,15 @@ th {
     height: 55px;
 }
 
+.txt3 span {
+    color: red;
+}
+
+#parallax1 .txt3 span {
+    font-size: 20px;
+    color: #fff;
+}
+
 @media only screen and (max-width: 575px) {
     #crown-features {
         padding: 2em 0;

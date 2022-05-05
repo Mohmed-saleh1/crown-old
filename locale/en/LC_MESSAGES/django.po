@@ -106,7 +106,7 @@ msgstr "Nice Support"
 msgid "tourist_trips"
 msgstr "TOURIST TRIPS"
 
-msgid "learn_ more"
+msgid "learn_more"
 msgstr "See All"
 
 msgid "aboutus_1"

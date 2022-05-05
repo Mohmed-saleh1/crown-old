@@ -108,7 +108,7 @@ msgstr "دعم ممتاز"
 msgid "tourist_trips"
 msgstr "الرحلات السياحيه"
 
-msgid "learn_ more"
+msgid "learn_more"
 msgstr "اعرف اكثر"
 
 msgid "aboutus_1"

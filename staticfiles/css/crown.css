@@ -533,6 +533,10 @@ th {
     color: #fff;
 }
 
+#slider_wrapper .txt3 span {
+    color: white;
+}
+
 @media only screen and (max-width: 575px) {
     #crown-features {
         padding: 2em 0;

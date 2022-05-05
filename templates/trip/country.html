@@ -20,6 +20,8 @@
 
 
 
+
+
             {% if CURRENT_LANGUAGE == 'ar' %}{{ country.description_ar }}{% else %}{{ country.description_en }}{% endif %}"/>
     <meta name="keywords" content="crown,travel,agency,blog"/>
 
@@ -27,6 +29,8 @@
           content="{% if CURRENT_LANGUAGE == 'ar' %}{{ country.name_ar }}{% else %}{{ country.name_en }}{% endif %}"/>
     <meta property="og:image" content="{% image_url country.thumbnail %}"/>
     <meta property="og:description" content="
+
+
 
 
 
@@ -73,9 +77,18 @@
                                                                                 {{ trip.description_ar }}{% else %}
                                                                                 {{ trip.description_en }}{% endif %}</span>
                                                                             </div>
-                                                                            <div class="txt3"><span>{% if CURRENT_LANGUAGE == 'ar' %}
-                                                                                {{ trip.price_ar }}{% else %}
-                                                                                {{ trip.price_en }}{% endif %}</span>
+                                                                            <div class="txt3">
+                                                                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                    ابتداء من
+                                                                                    <span>
+                                                                                        {{ trip.price_ar }}
+                                                                                    </span>
+                                                                                {% else %}
+                                                                                    Starting from
+                                                                                    <span>
+                                                                                        {{ trip.price_en }}
+                                                                                    </span>
+                                                                                {% endif %}
                                                                             </div>
                                                                         </div>
                                                                     </a>
@@ -106,7 +119,8 @@
                                         {% endif %}
                                     </h2>
 
-                                    <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl" lang="ar" {% endif %}>
+                                    <div class="post-story-info" {% if CURRENT_LANGUAGE == 'ar' %} dir="rtl"
+                                         lang="ar" {% endif %}>
                                         <p>
                                             {% if CURRENT_LANGUAGE == 'ar' %}
                                                 {{ country.description_ar }}

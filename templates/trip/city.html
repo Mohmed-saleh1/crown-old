@@ -66,9 +66,19 @@
                                                                             {{ trip.description_ar }}{% else %}
                                                                             {{ trip.description_en }}{% endif %}</span>
                                                                         </div>
-                                                                        <div class="txt3"><span>{% if CURRENT_LANGUAGE == 'ar' %}
-                                                                            {{ trip.price_ar }}{% else %}
-                                                                            {{ trip.price_en }}{% endif %}</span></div>
+                                                                        <div class="txt3">
+                                                                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                    ابتداء من
+                                                                                    <span>
+                                                                                        {{ trip.price_ar }}
+                                                                                    </span>
+                                                                                {% else %}
+                                                                                    Starting from
+                                                                                    <span>
+                                                                                        {{ trip.price_en }}
+                                                                                    </span>
+                                                                                {% endif %}
+                                                                            </div>
                                                                     </div>
                                                                     </a>
                                                                     <div class="sl1">

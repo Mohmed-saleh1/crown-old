@@ -153,11 +153,19 @@
                             <div class="txt2">
                                 {% if CURRENT_LANGUAGE == 'ar' %}{{ latest_trips.0.description_ar }}{% else %}
                                     {{ latest_trips.0.description_en }}{% endif %}</div>
-                            <div class="txt3">{% if CURRENT_LANGUAGE == 'ar' %}{{ latest_trips.0.price_ar }}{% else %}
-                                {{ latest_trips.0.price_en }}{% endif %}</div>
+                            <div class="txt3">
+                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                    ابتداء من
+                                    <span>{{ latest_trips.0.price_ar }}</span>
+                                {% else %}
+                                    Starting from
+                                    <span>{{ latest_trips.0.price_en }}</span>
+                                {% endif %}
+                            </div>
                         </div>
                         <div class="col-sm-2 right_side">
-                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ latest_trips.0.slug }}" class="btn-default btn0">{% translate "Details" %}</a>
+                            <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ latest_trips.0.slug }}"
+                               class="btn-default btn0">{% translate "Details" %}</a>
                         </div>
                     </div>
 
@@ -218,8 +226,9 @@
                                                                     <div class="txt3 clearfix">
                                                                         <div class="left_side">
                                                                         </div>
-                                                                        <div class="right_side"><a href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}"
-                                                                                                   class="btn-default btn1">{% translate "learn_ more" %}</a>
+                                                                        <div class="right_side"><a
+                                                                                href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}"
+                                                                                class="btn-default btn1">{% translate "learn_ more" %}</a>
                                                                         </div>
                                                                     </div>
                                                                 </div>

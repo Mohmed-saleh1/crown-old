@@ -77,13 +77,17 @@
                                                                 </div>
                                                                 <div class="txt3 clearfix">
                                                                     <div class="left_side">
-                                                                        <div class="price">
-                                                                            {% if CURRENT_LANGUAGE == 'ar' %}
-                                                                                {{ trip.price_ar }}
-                                                                            {% else %}
-                                                                                {{ trip.price_en }}
-                                                                            {% endif %}
-                                                                        </div>
+                                                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                    ابتداء من
+                                                                                    <span>
+                                                                                        {{ trip.price_ar }}
+                                                                                    </span>
+                                                                                {% else %}
+                                                                                    Starting from
+                                                                                    <span>
+                                                                                        {{ trip.price_en }}
+                                                                                    </span>
+                                                                                {% endif %}
                                                                     </div>
                                                                     <div class="right_side"><a
                                                                             href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}"

@@ -1,6 +1,6 @@
 from clever_selects.form_fields import ChainedModelChoiceField, ChainedModelMultipleChoiceField
 from django import forms
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.contrib.admin.widgets import RelatedFieldWidgetWrapper
 from django.core.exceptions import ValidationError
 from django.db.models import ManyToOneRel
@@ -503,7 +503,7 @@ class TripAdmin(DynamicRawIDMixin, NestedModelAdmin):
                     response = html_to_pdf('trip/pdf/trip_en.html', data)
                     if response:
                         return response
-            self.message_user(request, "Something went wrong!")
+            self.message_user(request, "Something went wrong!", level=messages.ERROR)
             return HttpResponseRedirect(".")
         elif "_download_ar" in request.POST:
             slug = request.POST.get('slug', None)

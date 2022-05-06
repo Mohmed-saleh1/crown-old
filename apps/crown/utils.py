@@ -58,3 +58,12 @@ class EmailUtils:
             return send_mail(subject, message, email_from, recipient_list)
         except:
             return 0
+
+    @staticmethod
+    def send_subscription_email_newsletter(email, subject, content):
+        try:
+            email_from = settings.SENDGRID_FROM_EMAIL
+            recipient_list = [email, ]
+            return send_mail(subject, None, email_from, recipient_list, html_message=content)
+        except:
+            return 0

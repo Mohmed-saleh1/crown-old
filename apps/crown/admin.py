@@ -14,9 +14,10 @@ admin.site.register(SubscribedUser, SubscribedUserAdmin)
 
 
 class NewsletterAdmin(admin.ModelAdmin):
-    list_display = ('subject', 'content', 'created_on')
+    list_display = ('subject', 'created_on')
     list_filter = ("subject",)
     search_fields = ['subject']
+    prepopulated_fields = {'slug': ('subject',)}
 
     def response_change(self, request, obj):
         if "_send" in request.POST:

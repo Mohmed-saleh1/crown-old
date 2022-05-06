@@ -537,6 +537,11 @@ th {
     color: white;
 }
 
+.post .post-story .post-story-info {
+    padding: 12px;
+    height: auto;
+}
+
 @media only screen and (max-width: 575px) {
     #crown-features {
         padding: 2em 0;

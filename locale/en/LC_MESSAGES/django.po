@@ -91,6 +91,42 @@ msgstr "WHY CROWN"
 msgid "who_we_are_summary"
 msgstr "The prominent brand in tourism and travel, which came to meet the needs of travelers in Jordan and abroad"
 
+msgid "who_we_are_summary_2"
+msgstr "Crown connects with its corporate clients the way for unique and exciting trips and valuable services. In addition, it focuses on details, personal approach and conversations with customers and ensures them experience the best routes and travel advice."
+
+msgid "24_7"
+msgstr "24/7"
+
+msgid "24_7_summary"
+msgstr "24 hour service through our travel advisor, whether on all types of communication."
+
+msgid "after_booking"
+msgstr "After booking"
+
+msgid "after_booking_summary"
+msgstr "Post-booking services by modifying reservations and canceling reservations easily with high professionalism."
+
+msgid "commitment"
+msgstr "Commitment"
+
+msgid "commitment_summary"
+msgstr "Adhering to the schedule of customers as described in their program, and going to more than one destination in the trip so that the customer enjoys every place he visits, while ensuring that it works in line with our core values and not compromising our high service standards."
+
+msgid "global_representation"
+msgstr "Global Representation"
+
+msgid "global_representation_summary"
+msgstr "Adhering to the schedule of customers as described in their program, and going to more than one destination in the trip so that the customer enjoys every place he visits, while ensuring that it works in line with our core values and not compromising our high service standards."
+
+msgid "our_operations"
+msgstr "Our operations"
+
+msgid "our_operations_summary"
+msgstr "Crown Force believes in working in major destinations. We cover all aspects of quality-assured travel, from private tours to bus tours, to the customer's return home"
+
+msgid "what_makes_us_different"
+msgstr "What makes us different"
+
 msgid "amazing_travel"
 msgstr "Amazing Travel"
 

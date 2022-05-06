@@ -1,6 +1,7 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.http import HttpResponseRedirect
 
-from apps.crown.models import SubscribedUser
+from apps.crown.models import SubscribedUser, Newsletter
 
 
 class SubscribedUserAdmin(admin.ModelAdmin):
@@ -10,3 +11,25 @@ class SubscribedUserAdmin(admin.ModelAdmin):
 
 
 admin.site.register(SubscribedUser, SubscribedUserAdmin)
+
+
+class NewsletterAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'content', 'created_on')
+    list_filter = ("subject",)
+    search_fields = ['subject']
+
+    def response_change(self, request, obj):
+        if "_send" in request.POST:
+            slug = request.POST.get('slug', None)
+            if slug:
+                newsletter = Newsletter.objects.get(slug=slug)
+                if newsletter and newsletter.content and newsletter.subject:
+                    newsletter.send(request)
+                    self.message_user(request, "Emails Sent!")
+                    return HttpResponseRedirect(".")
+            self.message_user(request, "Something went wrong!", level=messages.ERROR)
+            return HttpResponseRedirect(".")
+        return super().response_change(request, obj)
+
+
+admin.site.register(Newsletter, NewsletterAdmin)

@@ -498,15 +498,11 @@ th {
     height: 600px;
 }
 
-.page-country .overlay .txt2 {
-    color: white;
-}
-
 #parallax1 .txt3 span {
     color: red;
 }
 
-.navbar_ .nav>li>a  {
+.navbar_ .nav > li > a {
     font-size: 16px;
 }
 
@@ -533,10 +529,6 @@ th {
     color: #fff;
 }
 
-#slider_wrapper .txt3 span {
-    color: white;
-}
-
 .post .post-story .post-story-info {
     padding: 12px;
     height: auto;
@@ -546,10 +538,101 @@ th {
     font-size: 200px;
 }
 
-@media only screen and (max-width: 575px) {
-    .error_404 {
-    font-size: 100px;
+#slider_wrapper {
+    padding-top: 0px;
+    height: 500px;
 }
+
+#slider_wrapper .container {
+    width: 30%;
+    background: rgb(255 255 255 / 80%);
+    height: 500px;
+}
+
+#slider .slider_inner .tx1, #slider .slider_inner .tx2, #slider .slider_inner .tx3 {
+    background: none;
+}
+
+#slider .slider_inner {
+    color: #009099;
+}
+
+#slider .slider_pagination {
+    padding-top: 180px;
+}
+
+#slider .carousel-box {
+    height: 300px;
+    padding-top: 100px;
+}
+
+#slider .slider .slider_inner span {
+    background: none;
+}
+
+#slider_wrapper .txt3 span {
+    color: #009099;
+}
+
+#slider .slider_pagination {
+    text-align: center;
+}
+
+.page-country #parallax1 .overlay {
+    padding: 30px 20px;
+    background: none;
+    width: 40%;
+    background: rgb(255 255 255 / 80%);
+}
+
+.page-country #parallax1 > li > a {
+    margin-right: 40%;
+    float: right;
+}
+
+.page-country #parallax1 .txt1 {
+    color: #009099;
+}
+
+.page-country #parallax1 .txt3 {
+    font-size: 20px;
+    color: #009099;
+}
+
+.page-country #parallax1 .txt2 span {
+    color: #009099;
+}
+
+.page-country #parallax1 .txt3 span {
+    color: red;
+}
+
+.page-country .sl1_pagination {
+    text-align: right;
+    padding-right: 15%;
+}
+
+@media only screen and (max-width: 575px) {
+    .page-country #parallax1 .overlay {
+        padding: 75px 20px;
+        background: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .page-country .sl1_pagination {
+        text-align: center;
+        padding-right: unset;
+    }
+
+    .page-country #parallax1 > li > a {
+        margin-right: unset;
+        float: unset;
+    }
+
+    .error_404 {
+        font-size: 100px;
+    }
 
     #crown-features {
         padding: 2em 0;
@@ -673,6 +756,15 @@ th {
 
     .parallax-trip {
         display: none;
+    }
+
+    #slider_wrapper .container {
+        width: 100%;
+    }
+
+    #slider .slider_inner {
+        text-align: center;
+        padding: 75px 30px;
     }
 }
 

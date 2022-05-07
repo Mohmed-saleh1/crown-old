@@ -17,7 +17,6 @@
             <div id="slider_inner">
                 <div class="">
                     <div id="slider">
-
                         <div class="">
                             <div class="carousel-box">
                                 <div class="inner">
@@ -26,7 +25,8 @@
                                             {% for trip in latest_trips %}
                                                 <li>
                                                     <div class="slider">
-                                                        <div class="slider_inner">
+                                                       <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
+                                                            <div class="slider_inner">
                                                             {% if CURRENT_LANGUAGE == 'ar' %}
                                                                 <div class="txt1">
                                                                     <span>{{ trip.type.name_ar }}</span>
@@ -46,6 +46,7 @@
                                                                 {% endif %}
                                                             {% endif %}
                                                         </div>
+                                                       </a>
                                                     </div>
                                                 </li>
                                             {% endfor %}

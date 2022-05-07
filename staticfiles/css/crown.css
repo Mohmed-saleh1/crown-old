@@ -540,13 +540,13 @@ th {
 
 #slider_wrapper {
     padding-top: 0px;
-    height: 500px;
+    height: 600px;
 }
 
 #slider_wrapper .container {
     width: 30%;
     background: rgb(255 255 255 / 80%);
-    height: 500px;
+    height: 600px;
 }
 
 #slider .slider_inner .tx1, #slider .slider_inner .tx2, #slider .slider_inner .tx3 {
@@ -562,8 +562,8 @@ th {
 }
 
 #slider .carousel-box {
-    height: 300px;
-    padding-top: 100px;
+    height: 400px;
+    padding-top: 200px;
 }
 
 #slider .slider .slider_inner span {
@@ -576,6 +576,10 @@ th {
 
 #slider .slider_pagination {
     text-align: center;
+}
+
+#slider_wrapper {
+    background-position-y: 35%
 }
 
 .page-country #parallax1 .overlay {

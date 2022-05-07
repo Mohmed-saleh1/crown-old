@@ -48,8 +48,6 @@
                                 <div class="post-header">
                                     <div class="post-slide">
                                         <div id="sl1">
-                                            <a class="sl1_prev" href="#"></a>
-                                            <a class="sl1_next" href="#"></a>
                                             <div class="sl1_pagination"></div>
                                             <div class="carousel-box">
                                                 <div class="inner">
@@ -86,7 +84,8 @@
                                                                             <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
                                                                                 <img src="{% image_url trip.thumbnail %}"
                                                                                      alt=""
-                                                                                     class="img-responsive">
+                                                                                     class="img-responsive"
+                                                                                     onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
                                                                             </a>
                                                                         </div>
                                                                     </div>

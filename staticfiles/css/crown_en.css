@@ -41,3 +41,7 @@
 .note-section h3 {
     text-align: left;
 }
+
+#slider_wrapper .container{
+   margin-left: 0px;
+}

@@ -156,3 +156,13 @@
     font-size: 14px;
     color: #959595;
 }
+
+#slider_wrapper .container{
+   margin-right: 0px;
+}
+
+.page-country #parallax1 .overlay {
+     margin-right: 0px;
+    margin-left: unset;
+    float: right;
+}

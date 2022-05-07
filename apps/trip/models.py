@@ -243,10 +243,10 @@ class TripHotel(models.Model):
             count = count + 1
 
         if count > 0:
-            total_rooms_cost = total_rooms_cost / count
-            total_rooms_cost = total_rooms_cost + (
-                        self.hotel.rate.profit / total_rooms_cost) + self.hotel.transfer_per_person
-            total_rooms_cost = math.ceil(total_rooms_cost)
+            total_rooms_cost = math.ceil(total_rooms_cost / count)
+            total_rooms_cost = total_rooms_cost + self.hotel.rate.profit / total_rooms_cost
+            total_rooms_cost = math.ceil(total_rooms_cost + self.hotel.transfer_per_person)
+
         TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
         return total_rooms_cost
 
@@ -667,6 +667,11 @@ class Trip(models.Model):
                 rooms_total = rooms_total + room_data[room_type.slug]
 
             return rooms_total
+
+
+@receiver(models.signals.post_save, sender=Trip)
+def compute_ordering_hotel(sender, instance, created, **kwargs):
+    instance.compute_ordering()
 
 
 @receiver(models.signals.post_save, sender=TripHotel)

@@ -37,7 +37,7 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-table, .footer, .hotels-section, .included-row {
+.footer, .included-row {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;
@@ -53,6 +53,12 @@ table, .footer, .hotels-section, .included-row {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;
+}
+
+.hotels-section{
+    page-break-before: auto;
+    page-break-after: auto;
+    page-break-inside: auto;
 }
 
 .logo-element {
@@ -105,4 +111,12 @@ h3 {
 
 .note-section p, .note-section h2 {
     font-size: small;
+}
+
+.table-header > tr:nth-child(2n+1) > td, .table-header > tr:nth-child(2n+1) > th, .table-header > tr:nth-child(2n) > td, .table-header > tr:nth-child(2n) > th {
+   background: none !important;
+}
+
+.apland-timeline-area {
+    margin-bottom: 50px;
 }

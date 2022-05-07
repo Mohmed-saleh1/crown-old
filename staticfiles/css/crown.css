@@ -542,7 +542,15 @@ th {
     height: auto;
 }
 
+.error_404 {
+    font-size: 200px;
+}
+
 @media only screen and (max-width: 575px) {
+    .error_404 {
+    font-size: 100px;
+}
+
     #crown-features {
         padding: 2em 0;
     }

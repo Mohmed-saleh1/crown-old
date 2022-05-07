@@ -1,0 +1,97 @@
+{% extends "main_layout.html" %}
+
+{% load static %}
+{% load i18n %}
+
+{% load tags %}
+
+{% get_current_language as CURRENT_LANGUAGE %}
+
+{% block title %}
+    {% translate "Home Page" %}
+{% endblock %}
+
+{% block content %}
+    <div id="why1">
+        <div class="container">
+            <h2 class="animated error_404" >{% translate '404 !' %}</h2>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div id="popular_cruises1">
+        <div class="container">
+            <h2 class="animated">{% translate 'tourist_trips' %}</h2>
+            <div id="popular_wrapper" class="animated" data-animation="fadeIn" data-animation-delay="300">
+                <div id="popular_inner">
+                    <div class="">
+                        <div id="popular">
+                            <div class="">
+                                <div class="carousel-box">
+                                    <div class="inner">
+                                        <div class="carousel main">
+                                            <ul>
+                                                {% for tripType in tripTypes %}
+                                                    <li>
+                                                        <div class="popular">
+                                                            <div class="popular_inner">
+                                                                <figure>
+                                                                    <img class="img-responsive"
+                                                                         src="{% image_url tripType.thumbnail %}"
+                                                                         alt="trip thumb"
+                                                                         onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
+                                                                    <div class="over">
+                                                                        <div class="v1">
+                                                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ tripType.name_ar }}{% else %}
+                                                                                {{ tripType.name_en }}{% endif %}
+                                                                        </div>
+                                                                        <div class="v2">
+                                                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ tripType.description_ar }}{% else %}
+                                                                                {{ tripType.description_en }}{% endif %}</div>
+                                                                    </div>
+                                                                </figure>
+                                                                <div class="caption">
+                                                                    <div class="txt1">
+                                                                        <span>
+                                                                            {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                                {{ tripType.name_ar }}{% else %}
+                                                                                {{ tripType.name_en }}{% endif %}
+                                                                        </span>
+                                                                        {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                            {{ tripType.trips_count_ar }}{% else %}
+                                                                            {{ tripType.trips_count_en }}{% endif %}
+                                                                    </div>
+                                                                    <div class="txt2">{% if CURRENT_LANGUAGE == 'ar' %}
+                                                                        {{ tripType.description_ar }}{% else %}
+                                                                        {{ tripType.description_en }}{% endif %}</div>
+                                                                    <div class="txt3 clearfix">
+                                                                        <div class="left_side">
+                                                                        </div>
+                                                                        <div class="right_side"><a
+                                                                                href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}"
+                                                                                class="btn-default btn1">{% translate "learn_more" %}</a>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="popular_pagination"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

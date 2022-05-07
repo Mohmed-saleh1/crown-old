@@ -515,6 +515,10 @@ th {
     background: #FFCB05;
 }
 
+.btn-default.btn0:hover {
+    background: #FFCB05;
+}
+
 .post .post-story .post-story-info {
     padding: 12px;
     height: 55px;

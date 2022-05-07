@@ -593,11 +593,6 @@ th {
     background: rgb(255 255 255 / 80%);
 }
 
-.page-country #parallax1 > li > a {
-    margin-right: 40%;
-    float: right;
-}
-
 .page-country #parallax1 .txt1 {
     color: #009099;
 }
@@ -623,18 +618,13 @@ th {
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;
-        width: 100%;
+        width: 75%;
         text-align: center;
     }
 
     .page-country .sl1_pagination {
         text-align: center;
-        padding-right: unset;
-    }
-
-    .page-country #parallax1 > li > a {
-        margin-right: unset;
-        float: unset;
+        padding-right: 25%;
     }
 
     .error_404 {
@@ -767,10 +757,19 @@ th {
 
     #slider_wrapper .container {
         width: 100%;
+        background: none;
+    }
+
+    #slider .slider .slider_inner span {
+        background: #009099;
+    }
+
+    #slider_wrapper .txt3 span, #slider_wrapper .txt2 span, #slider_wrapper .txt1 span {
+        color: white;
     }
 
     #slider .slider_inner {
-        text-align: center;
+        text-align: left;
         padding: 75px 30px;
     }
 }

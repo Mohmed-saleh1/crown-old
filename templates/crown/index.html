@@ -25,28 +25,30 @@
                                             {% for trip in latest_trips %}
                                                 <li>
                                                     <div class="slider">
-                                                       <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
+                                                        <a href="/{{ CURRENT_LANGUAGE }}/trip/{{ trip.slug }}">
                                                             <div class="slider_inner">
-                                                            {% if CURRENT_LANGUAGE == 'ar' %}
-                                                                <div class="txt1">
-                                                                    <span>{{ trip.type.name_ar }}</span>
-                                                                </div>
-                                                                <div class="txt2"><span>{{ trip.title_ar }}</span></div>
-                                                                {% if trip.description_ar %}
-                                                                    <div class="txt3">
-                                                                        <span>{{ trip.description_ar }}</span></div>
+                                                                {% if CURRENT_LANGUAGE == 'ar' %}
+                                                                    <div class="txt1">
+                                                                        <span>{{ trip.type.name_ar }}</span>
+                                                                    </div>
+                                                                    <div class="txt2"><span>{{ trip.title_ar }}</span>
+                                                                    </div>
+                                                                    {% if trip.description_ar %}
+                                                                        <div class="txt3">
+                                                                            <span>{{ trip.description_ar }}</span></div>
+                                                                    {% endif %}
+                                                                {% else %}
+                                                                    <div class="txt1">
+                                                                        <span>{{ trip.type.name_en }}</span></div>
+                                                                    <div class="txt2"><span>{{ trip.title_en }}</span>
+                                                                    </div>
+                                                                    {% if trip.description_en %}
+                                                                        <div class="txt3">
+                                                                            <span>{{ trip.description_en }}</span></div>
+                                                                    {% endif %}
                                                                 {% endif %}
-                                                            {% else %}
-                                                                <div class="txt1">
-                                                                    <span>{{ trip.type.name_en }}</span></div>
-                                                                <div class="txt2"><span>{{ trip.title_en }}</span></div>
-                                                                {% if trip.description_en %}
-                                                                    <div class="txt3">
-                                                                        <span>{{ trip.description_en }}</span></div>
-                                                                {% endif %}
-                                                            {% endif %}
-                                                        </div>
-                                                       </a>
+                                                            </div>
+                                                        </a>
                                                     </div>
                                                 </li>
                                             {% endfor %}
@@ -63,86 +65,86 @@
     </div>
 
     <div id="why1">
-            <div class="container">
+        <div class="container">
 
-                <h2 class="animated">{% translate 'why_crown' %}</h2>
+            <h2 class="animated">{% translate 'why_crown' %}</h2>
 
-                <div class="title1 animated">{% translate 'who_we_are_summary' %}</div>
+            <div class="title1 animated">{% translate 'who_we_are_summary' %}</div>
 
-                <br><br>
+            <br><br>
 
-                <div class="row">
-                    <div class="col-sm-3">
-                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="400">
-                            <div class="thumbnail clearfix">
-                                <a href="#">
-                                    <figure class="">
-                                        <img src='{% static "images/why3.png" %}' alt="" class="img1 img-responsive">
-                                        <img src='{% static "images/why3_hover.png" %}' alt=""
-                                             class="img2 img-responsive">
-                                    </figure>
-                                    <div class="caption">
-                                        <div class="txt1">{% translate 'after_booking' %}</div>
-                                        <div class="txt2">{% translate 'after_booking_summary' %}</div>
-                                    </div>
-                                </a>
-                            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="400">
+                        <div class="thumbnail clearfix">
+                            <a href="#">
+                                <figure class="">
+                                    <img src='{% static "images/why3.png" %}' alt="" class="img1 img-responsive">
+                                    <img src='{% static "images/why3_hover.png" %}' alt=""
+                                         class="img2 img-responsive">
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">{% translate 'after_booking' %}</div>
+                                    <div class="txt2">{% translate 'after_booking_summary' %}</div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                    <div class="col-sm-3">
-                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="200">
-                            <div class="thumbnail clearfix">
-                                <a href="#">
-                                    <figure class="">
-                                        <img src='{% static "images/why1.png" %}' alt="" class="img1 img-responsive">
-                                        <img src='{% static "images/why1_hover.png" %}' alt=""
-                                             class="img2 img-responsive">
-                                    </figure>
-                                    <div class="caption">
-                                        <div class="txt1">{% translate 'commitment' %}</div>
-                                        <div class="txt2">{% translate 'commitment_summary' %}</div>
-                                    </div>
-                                </a>
-                            </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="200">
+                        <div class="thumbnail clearfix">
+                            <a href="#">
+                                <figure class="">
+                                    <img src='{% static "images/why1.png" %}' alt="" class="img1 img-responsive">
+                                    <img src='{% static "images/why1_hover.png" %}' alt=""
+                                         class="img2 img-responsive">
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">{% translate 'commitment' %}</div>
+                                    <div class="txt2">{% translate 'commitment_summary' %}</div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                    <div class="col-sm-3">
-                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="300">
-                            <div class="thumbnail clearfix">
-                                <a href="#">
-                                    <figure class="">
-                                        <img src='{% static "images/why2.png" %}' alt="" class="img1 img-responsive">
-                                        <img src='{% static "images/why2_hover.png" %}' alt=""
-                                             class="img2 img-responsive">
-                                    </figure>
-                                    <div class="caption">
-                                        <div class="txt1">{% translate 'global_representation' %}</div>
-                                        <div class="txt2">{% translate 'global_representation_summary' %}</div>
-                                    </div>
-                                </a>
-                            </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="300">
+                        <div class="thumbnail clearfix">
+                            <a href="#">
+                                <figure class="">
+                                    <img src='{% static "images/why2.png" %}' alt="" class="img1 img-responsive">
+                                    <img src='{% static "images/why2_hover.png" %}' alt=""
+                                         class="img2 img-responsive">
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">{% translate 'global_representation' %}</div>
+                                    <div class="txt2">{% translate 'global_representation_summary' %}</div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                    <div class="col-sm-3">
-                        <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="500">
-                            <div class="thumbnail clearfix">
-                                <a href="#">
-                                    <figure class="">
-                                        <img src='{% static "images/why4.png" %}' alt="" class="img1 img-responsive">
-                                        <img src='{% static "images/why4_hover.png" %}' alt=""
-                                             class="img2 img-responsive">
-                                    </figure>
-                                    <div class="caption">
-                                        <div class="txt1">{% translate '24/7' %}</div>
-                                        <div class="txt2">{% translate '24_7_summary' %}</div>
-                                    </div>
-                                </a>
-                            </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="thumb2 animated" data-animation="flipInY" data-animation-delay="500">
+                        <div class="thumbnail clearfix">
+                            <a href="#">
+                                <figure class="">
+                                    <img src='{% static "images/why4.png" %}' alt="" class="img1 img-responsive">
+                                    <img src='{% static "images/why4_hover.png" %}' alt=""
+                                         class="img2 img-responsive">
+                                </figure>
+                                <div class="caption">
+                                    <div class="txt1">{% translate '24/7' %}</div>
+                                    <div class="txt2">{% translate '24_7_summary' %}</div>
+                                </div>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
     <div id="parallax1" class="parallax">
         <div class="parallax-bg bg2"></div>
@@ -232,8 +234,8 @@
                                                                         <div class="left_side">
                                                                         </div>
                                                                         <div class="right_side"><a
-                                                                            href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}"
-                                                                            class="btn-default btn1">{% translate "learn_more" %}</a>
+                                                                                href="/{{ CURRENT_LANGUAGE }}/trip/type/{{ tripType.slug }}"
+                                                                                class="btn-default btn1">{% translate "learn_more" %}</a>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -310,36 +312,36 @@
         </div>
     </div>
 
-     <div id="what1">
-            <div class="container">
-                <br>
-                <div class="row">
-                    <div class="col-sm-6 animated">
+    <div id="what1">
+        <div class="container">
+            <br>
+            <div class="row">
+                <div class="col-sm-6 animated">
+                    <br>
+                    <h2 class="animated">{% translate 'our_operations' %}</h2>
+                    <blockquote class="blockquote0">
                         <br>
-                        <h2 class="animated">{% translate 'our_operations' %}</h2>
-                        <blockquote class="blockquote0">
-                            <br>
-                            {% translate 'our_operations_summary' %}
-                            <br>
-                            <br>
-                            <br>
-                        </blockquote>
-                    </div>
-                    <div class="col-sm-6 animated">
+                        {% translate 'our_operations_summary' %}
                         <br>
-                        <h2 class="animated">{% translate 'what_makes_us_different' %}</h2>
-                        <blockquote class="blockquote0">
-                            <br>
-                            {% translate 'who_we_are_summary_2' %}
-                            <br>
-                            <br>
-                            <br>
-                        </blockquote>
-                    </div>
+                        <br>
+                        <br>
+                    </blockquote>
                 </div>
-
+                <div class="col-sm-6 animated">
+                    <br>
+                    <h2 class="animated">{% translate 'what_makes_us_different' %}</h2>
+                    <blockquote class="blockquote0">
+                        <br>
+                        {% translate 'who_we_are_summary_2' %}
+                        <br>
+                        <br>
+                        <br>
+                    </blockquote>
+                </div>
             </div>
+
         </div>
+    </div>
 
     <div id="partners">
         <div class="container">

@@ -619,7 +619,6 @@ th {
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;
-        background: none;
         width: 100%;
         text-align: center;
     }

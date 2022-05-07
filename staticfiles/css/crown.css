@@ -522,6 +522,10 @@ th {
     height: 55px;
 }
 
+.page-country .post-story .post-story-info {
+    height: auto;
+}
+
 .txt3 span {
     color: red;
 }

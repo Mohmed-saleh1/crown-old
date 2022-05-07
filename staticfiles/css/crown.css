@@ -69,12 +69,10 @@
 
 .post-story-info {
     padding: 20px;
-    height: auto;
 }
 
 .post .post-story .post-story-info {
     padding: 20px;
-    height: auto;
 }
 
 .ul3 > li a:after {
@@ -535,7 +533,6 @@ th {
 
 .post .post-story .post-story-info {
     padding: 12px;
-    height: auto;
 }
 
 .error_404 {

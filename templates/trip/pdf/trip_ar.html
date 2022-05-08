@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_ar.css">
-    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL_LOCAL" %}/staticfiles/css/crown_pdf.css">
 
     <style type="text/css">
         .single-timeline-area .single-timeline-content .timeline-text p {
@@ -23,8 +23,12 @@
             margin-bottom: 0;
         }
 
-        .extra-section td, .extra-section th {
+        .extra-section td {
             font-size: 14px;
+        }
+
+        .extra-section th {
+            font-size: 16px;
         }
 
         .note-section * {
@@ -38,6 +42,27 @@
         .timeline-text h3 {
             text-align: right;
         }
+
+        {#.content-table tr .room-cell {#}
+        {#    margin-bottom: -99999px;#}
+        {#    padding-bottom: 99999px;#}
+        {#    float: right;#}
+        {#    width: 50px;#}
+        {#    height: 25px;#}
+        {#    margin-right: 50px;#}
+        {#    vertical-align: top;#}
+        {#    margin-top: -5px;#}
+        {#}#}
+        {##}
+        {#.content-table tr .night-cell {#}
+        {#    margin-bottom: -99999px;#}
+        {#    padding-bottom: 99999px;#}
+        {#    float: left;#}
+        {#    width: 50px;#}
+        {#    height: 25px;#}
+        {#    margin-right: 50px;#}
+        {#    vertical-align: top;#}
+        {#}#}
     </style>
 
 </head>
@@ -68,88 +93,101 @@
                 </div>
             </div>
             <div class="row">
-                <div class="apland-timeline-area">
-                    <!-- Single Timeline Content-->
-                    {% for destination in trip.destinations.all %}
-                        <div class="row single-timeline-area">
-                            <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
-                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
-                                <h3>{{ days_ar|return_item:forloop.counter }}</h3>
-                            </div>
-                            <div class="row">
-                                <div class="col-lg-12">
-                                    <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
-                                         data-wow-delay="0.3s"
-                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text" dir="rtl" lang="ar">
-                                            <div>
-                                                {% if destination.optional %}
-                                                    <span>Optional</span>
-                                                {% endif %}
-                                                <h3>{{ destination.description_ar }}</h3>
-                                                <div>{{ destination.text_ar | linebreaks }}</div>
+                {% if trip.destinations.all %}
+                    <div class="apland-timeline-area">
+                        <!-- Single Timeline Content-->
+                        {% for destination in trip.destinations.all %}
+                            <div class="row single-timeline-area">
+                                <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                                     style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                    <h3>{{ days_ar|return_item:forloop.counter }}</h3>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="grad row single-timeline-content d-flex wow fadeInLeft {% if destination.optional %} timeline-card-optional {% else %} timeline-card {% endif %}"
+                                             data-wow-delay="0.3s"
+                                             style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text" dir="rtl"
+                                                 lang="ar">
+                                                <div>
+                                                    {% if destination.optional %}
+                                                        <span>Optional</span>
+                                                    {% endif %}
+                                                    <h3>{{ destination.description_ar }}</h3>
+                                                    <div>{{ destination.text_ar | linebreaks }}</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 timeline-image">
-                                            <div>
-                                                <img class="img-responsive destination-image-timeline"
-                                                     src="{% image_url destination.thumbnail %}"
-                                                     alt="destination thumb"
-                                                     onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
+                                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 timeline-image">
+                                                <div>
+                                                    <img class="img-responsive destination-image-timeline"
+                                                         src="{% image_url destination.thumbnail %}"
+                                                         alt="destination thumb"
+                                                         onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    {% endfor %}
-                </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
             {% if rooms %}
                 <div class="row extra-section hotels-section">
                     <div class="col-12">
-                        <table class="table-striped table-bordered rounded-table trip-table">
+                        <table class="table-striped table-bordered rounded-table trip-table" dir="rtl">
                             <tbody class="table-header">
                             <tr>
-                                {% for room_type in room_types %}
-                                    <th>سعر الشخص
-                                        بالغرفه&nbsp; {{ room_type.name_ar }}</th>
-                                {% endfor %}
-                                <th style="width: 7%"> عدد الليالي</th>
-                                <th>تصنيف الغرف</th>
-                                <th>الوجبات</th>
-                                <th style="width: 10%">فئة الفندق</th>
+                                <th style="width: 25%">اسم الفندق</th>
+                                <th>المدينة</th>
                                 {% if trip.show_area %}
                                     <th> المنطقة</th>
                                 {% endif %}
-                                <th>المدينة</th>
-                                <th style="width: 25%">اسم الفندق</th>
+                                <th style="width: 10%">فئة الفندق</th>
+                                <th>الوجبات</th>
+                                <th>تصنيف الغرف</th>
+                                <th style="width: 50px"> عدد الليالي</th>
+                                {% for room_type in room_types %}
+                                    <th style="width: 50px">سعر الشخص
+                                        بالغرفه&nbsp; {{ room_type.name_ar }}</th>
+                                {% endfor %}
                             </tr>
                             </tbody>
                             {% for trip_group in rooms %}
-                                <tbody>
+                                <tbody class="content-table">
                                 {% for trip_room in trip_group %}
-                                    <tr>
-                                        {% for room_type in room_types %}
-                                            {% if trip_room.room_span > 0 %}
-                                                <td rowspan="{{ trip_room.room_span }}">{{ trip_room|get_item:room_type.slug }}</td>
-                                            {% endif %}
-                                        {% endfor %}
-                                        <td>{{ trip_room.nights }}</td>
-                                        <td>{{ trip_room.category_ar }}</td>
+                                    <tr class="{% if trip_room.hotel_span <= 0 %}grouped-row{% else %}not-grouped-row{% endif %}">
                                         {% if trip_room.hotel_span > 0 %}
-                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.meals_ar | safe }}</td>
-                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.rate }}</td>
-                                            {% if trip.show_area %}
-                                                <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.area_ar }}</td>
-                                            {% endif %}
+                                            <td class="hotel-cell" rowspan={{ trip_room.hotel_span }}>
+                                                <span>{{ trip_room.hotel_ar }}</span>
+                                            </td>
                                         {% endif %}
                                         {% if trip_room.city_span > 0 %}
-                                            <td rowspan={{ trip_room.city_span }}>{{ trip_room.city_ar }}</td>
+                                            <td rowspan={{ trip_room.city_span }}><span>{{ trip_room.city_ar }}</span>
+                                            </td>
                                         {% endif %}
                                         {% if trip_room.hotel_span > 0 %}
-                                            <td rowspan={{ trip_room.hotel_span }}>{{ trip_room.hotel_ar }}</td>
+                                            {% if trip.show_area %}
+                                                <td rowspan={{ trip_room.hotel_span }}>
+                                                    <span>{{ trip_room.area_ar }}</span></td>
+                                            {% endif %}
+                                            <td rowspan={{ trip_room.hotel_span }}><span
+                                                    dir="ltr">{{ trip_room.rate }}</span>
+                                            <td rowspan={{ trip_room.hotel_span }}>
+                                                <span>{{ trip_room.meals_ar | safe }}</span></td>
                                         {% endif %}
+                                        {% if trip_room.category_span > 0 %}
+                                            <td rowspan={{ trip_room.category_span }}>
+                                                <span>{{ trip_room.category_ar }}</span></td>
+                                        {% endif %}
+                                        <td class="night-cell"><span>{{ trip_room.nights }}</span></td>
+                                        {% for room_type in room_types %}
+                                            {% if trip_room.room_span > 0 %}
+                                                <td class="room-cell" rowspan="{{ trip_room.room_span }}">
+                                                    <span>{{ trip_room|get_item:room_type.slug }}</span></td>
+                                            {% endif %}
+                                        {% endfor %}
                                     </tr>
                                 {% endfor %}
                                 </tbody>
@@ -217,7 +255,7 @@
                     <div class="row extra-section note-section">
                         <div class="col-12">
                             <h3>ملحوظة</h3>
-                            <div class="note-text" dir="rtl" lang="ar" >{{ trip.note_ar | safe }}</div>
+                            <div class="note-text" dir="rtl" lang="ar">{{ trip.note_ar | safe }}</div>
                         </div>
                     </div>
                 </div>

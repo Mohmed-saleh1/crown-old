@@ -55,7 +55,7 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-.hotels-section{
+.hotels-section {
     page-break-before: auto;
     page-break-after: auto;
     page-break-inside: auto;
@@ -114,9 +114,39 @@ h3 {
 }
 
 .table-header > tr:nth-child(2n+1) > td, .table-header > tr:nth-child(2n+1) > th, .table-header > tr:nth-child(2n) > td, .table-header > tr:nth-child(2n) > th {
-   background: none !important;
+    background: none !important;
 }
 
 .apland-timeline-area {
     margin-bottom: 50px;
+}
+
+table {
+    page-break-inside: auto;
+}
+
+tr {
+    height: 25px;
+    page-break-before: auto;
+    page-break-inside : initial;
+    page-break-after: auto;
+}
+
+td {
+     height: 25px;
+    page-break-before: auto;
+    page-break-inside: initial;
+    page-break-after: auto;
+}
+
+table{
+   overflow: hidden;
+}
+
+
+span{
+    page-break-inside: avoid;
+    page-break-before: initial;
+    page-break-after: initial;
+    display: block;
 }

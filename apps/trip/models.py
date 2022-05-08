@@ -693,7 +693,7 @@ class Trip(models.Model):
 
 
 @receiver(models.signals.m2m_changed, sender=TripHotel.categories.through)
-def compute_ordering_group(sender, **kwargs):
+def compute_ordering_categories(sender, **kwargs):
     action = kwargs.pop('action', None)
     instance = kwargs.get('instance', None)
     if instance and action == "post_add":
@@ -701,7 +701,7 @@ def compute_ordering_group(sender, **kwargs):
 
 
 @receiver(models.signals.m2m_changed, sender=TripHotel.types.through)
-def compute_ordering_group(sender, **kwargs):
+def compute_ordering_group_types(sender, **kwargs):
     action = kwargs.pop('action', None)
     instance = kwargs.get('instance', None)
     if instance and action == "post_add":
@@ -709,17 +709,17 @@ def compute_ordering_group(sender, **kwargs):
 
 
 @receiver(models.signals.post_save, sender=TripHotel)
-def compute_ordering_hotel(sender, instance, created, **kwargs):
+def compute_ordering_trip_hotel(sender, instance, created, **kwargs):
     instance.group.trip.compute_ordering()
 
 
 @receiver(models.signals.post_delete, sender=TripHotel)
-def compute_ordering_hotel(sender, instance, **kwargs):
+def compute_ordering_trip_hotel_delete(sender, instance, **kwargs):
     instance.group.trip.compute_ordering()
 
 
 @receiver(models.signals.post_save, sender=Trip)
-def compute_ordering_hotel(sender, instance, created, **kwargs):
+def compute_ordering_trip(sender, instance, created, **kwargs):
     instance.compute_ordering()
 
 

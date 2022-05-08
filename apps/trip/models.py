@@ -242,10 +242,16 @@ class TripHotel(models.Model):
             total_rooms_cost = total_rooms_cost + price_per_person
             count = count + 1
 
+        rates = self.group.trip.get_trip_rates()
+        profit = self.hotel.rate.profit
+        if rates and self.hotel.rate.rate in rates:
+            profit = rates[self.hotel.rate.rate]
+
         if count > 0:
-            total_rooms_cost = math.ceil(total_rooms_cost / count)
-            total_rooms_cost = total_rooms_cost + self.hotel.rate.profit / total_rooms_cost
-            total_rooms_cost = math.ceil(total_rooms_cost + self.hotel.transfer_per_person)
+            total_rooms_cost = total_rooms_cost / count
+            total_rooms_cost = total_rooms_cost + (
+                    profit / total_rooms_cost) + self.hotel.transfer_per_person
+            total_rooms_cost = math.ceil(total_rooms_cost)
 
         TripHotel.objects.filter(id=self.id).update(ordering=total_rooms_cost)
         return total_rooms_cost
@@ -286,6 +292,19 @@ class TripHotelGroup(models.Model):
                 total_group_transfer = total_group_transfer + hotel.hotel.transfer_per_person
 
         group_order = math.ceil(group_order + total_group_transfer)
+
+        self.ordering = group_order
+        TripHotelGroup.objects.filter(id=self.id).update(ordering=group_order)
+        return group_order
+
+    def compute_ordering_lowest(self):
+        group_order = 9999999
+        for hotel in self.hotel_group.all():
+            hotel_rate = hotel.compute_ordering()
+            if hotel_rate < group_order:
+                group_order = hotel_rate
+
+        group_order = math.ceil(group_order)
 
         self.ordering = group_order
         TripHotelGroup.objects.filter(id=self.id).update(ordering=group_order)
@@ -383,8 +402,12 @@ class Trip(models.Model):
         return '%s | %s' % (self.title_en, self.title_ar)
 
     def compute_ordering(self):
-        for group in self.trip_group.all():
-            group.compute_ordering()
+        if self.merge:
+            for group in self.trip_group.all():
+                group.compute_ordering()
+        else:
+            for group in self.trip_group.all():
+                group.compute_ordering_lowest()
 
     def compute_price(self):
         rooms, types = self.get_trip_table()
@@ -669,14 +692,35 @@ class Trip(models.Model):
             return rooms_total
 
 
-@receiver(models.signals.post_save, sender=Trip)
-def compute_ordering_hotel(sender, instance, created, **kwargs):
-    instance.compute_ordering()
+@receiver(models.signals.m2m_changed, sender=TripHotel.categories.through)
+def compute_ordering_group(sender, **kwargs):
+    action = kwargs.pop('action', None)
+    instance = kwargs.get('instance', None)
+    if instance and action == "post_add":
+        instance.group.trip.compute_ordering()
+
+
+@receiver(models.signals.m2m_changed, sender=TripHotel.types.through)
+def compute_ordering_group(sender, **kwargs):
+    action = kwargs.pop('action', None)
+    instance = kwargs.get('instance', None)
+    if instance and action == "post_add":
+        instance.group.trip.compute_ordering()
 
 
 @receiver(models.signals.post_save, sender=TripHotel)
 def compute_ordering_hotel(sender, instance, created, **kwargs):
     instance.group.trip.compute_ordering()
+
+
+@receiver(models.signals.post_delete, sender=TripHotel)
+def compute_ordering_hotel(sender, instance, **kwargs):
+    instance.group.trip.compute_ordering()
+
+
+@receiver(models.signals.post_save, sender=Trip)
+def compute_ordering_hotel(sender, instance, created, **kwargs):
+    instance.compute_ordering()
 
 
 @receiver(models.signals.post_save, sender=Hotel)

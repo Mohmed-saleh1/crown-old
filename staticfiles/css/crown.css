@@ -344,6 +344,7 @@
     width: 100% !important;
     border: 2px;
     border-color: #008794;
+    margin-top: 5px;
 }
 
 .extra-section th, .extra-section td {

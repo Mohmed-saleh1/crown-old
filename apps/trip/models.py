@@ -466,20 +466,36 @@ class Trip(models.Model):
         result = list()
         room_types = list()
 
-        for group in groups:
-            group_result, group_room_types = self.get_trip_group(self, group, rates)
+        if self.merge:
+            for group in groups:
+                group_result, group_room_types = self.get_trip_group(self, group, rates)
 
-            if group_result:
-                result.append(group_result)
+                if group_result:
+                    result.append(group_result)
 
-                for room_type in group_room_types:
-                    if room_type not in room_types:
-                        room_types.append(room_type)
+                    for room_type in group_room_types:
+                        if room_type not in room_types:
+                            room_types.append(room_type)
+        else:
+            for group in groups:
+                hotels = TripHotel.objects.filter(group=group).order_by('ordering', 'hotel__name_en').all()
+                for hotel in hotels:
+                    group_result, group_room_types = self.get_trip_group(self, group, rates, hotel)
+
+                    if group_result:
+                        result.append(group_result)
+
+                        for room_type in group_room_types:
+                            if room_type not in room_types:
+                                room_types.append(room_type)
 
         return result, sorted(room_types, key=lambda d: d.persons)
 
-    def get_trip_group(self, trip, group, rates):
-        trip_hotels = TripHotel.objects.filter(group=group).order_by('ordering', 'hotel__name_en').all()
+    def get_trip_group(self, trip, group, rates, hotel=None):
+        if hotel:
+            trip_hotels = TripHotel.objects.filter(group=group, id=hotel.id).order_by('ordering', 'hotel__name_en').all()
+        else:
+            trip_hotels = TripHotel.objects.filter(group=group).order_by('ordering', 'hotel__name_en').all()
 
         room_types = []
 

@@ -179,7 +179,3 @@ span {
 tbody{
     border: 2px solid white;
 }
-
-table:first-child{
-    background: #FFCB05;
-}

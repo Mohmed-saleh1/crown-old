@@ -625,6 +625,10 @@ th {
      background-color: #59A0AD;
 }
 
+th {
+    color:  #FFCB05;
+}
+
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;

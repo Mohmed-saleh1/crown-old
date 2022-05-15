@@ -5,7 +5,7 @@
 
 html, body {
     height: 100%;
-    font-size: medium;
+    font-size: larger;
     padding: 20px;
     background-repeat: repeat;
     background-size: cover;
@@ -128,25 +128,58 @@ table {
 tr {
     height: 25px;
     page-break-before: auto;
-    page-break-inside : initial;
+    page-break-inside: initial;
     page-break-after: auto;
 }
 
 td {
-     height: 25px;
+    height: 25px;
     page-break-before: auto;
     page-break-inside: initial;
     page-break-after: auto;
 }
 
-table{
-   overflow: hidden;
+table {
+    overflow: hidden;
 }
 
 
-span{
+span {
     page-break-inside: avoid;
     page-break-before: initial;
     page-break-after: initial;
     display: block;
+}
+
+.table-striped > tbody > tr:nth-child(2n+1) > td {
+    background: none;
+}
+
+.table-striped:nth-child(2n) {
+    background-color: #59A0AD;
+}
+
+.single-timeline-area .single-timeline-content .timeline-text p {
+    font-size: 16px !important;
+    margin-bottom: 0;
+}
+
+.extra-section td {
+    font-size: 16px;
+}
+
+.extra-section th {
+    font-size: 18px;
+}
+
+.note-section * {
+    font-size: 14px;
+}
+
+tbody{
+    border: 2px solid white;
+}
+
+table:first-child{
+    background: #FFCB05;
 }

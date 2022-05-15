@@ -617,6 +617,14 @@ th {
     padding-right: 15%;
 }
 
+.table-striped>tbody>tr:nth-child(2n+1)>td{
+   background: none;
+}
+
+.hotels-section tbody:nth-child(2n) {
+     background-color: #59A0AD;
+}
+
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;

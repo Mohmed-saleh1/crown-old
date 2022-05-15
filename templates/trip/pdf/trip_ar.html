@@ -18,23 +18,6 @@
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
 
     <style type="text/css">
-        .single-timeline-area .single-timeline-content .timeline-text p {
-            font-size: 16px !important;
-            margin-bottom: 0;
-        }
-
-        .extra-section td {
-            font-size: 14px;
-        }
-
-        .extra-section th {
-            font-size: 16px;
-        }
-
-        .note-section * {
-            font-size: 9px;
-        }
-
         body {
             text-align: right;
         }
@@ -128,8 +111,8 @@
                                 <th style="width: 50px">تصنيف الغرف</th>
                                 <th style="width: 50px"> عدد الليالي</th>
                                 {% for room_type in room_types %}
-                                    <th style="width: 50px">سعر الشخص
-                                        بالغرفه&nbsp; {{ room_type.name_ar }}</th>
+                                    <th style="width: 50px"><span style="font-size: 9px">سعر الشخص
+                                        بالغرفه&nbsp; </span>{{ room_type.name_ar }}</th>
                                 {% endfor %}
                             </tr>
                             </tbody>
@@ -168,7 +151,7 @@
                                         </td>
                                         {% for room_type in room_types %}
                                             {% if trip_room.room_span > 0 %}
-                                                <td style="width: 50px" class="room-cell"
+                                                <td style="width: 50px;" class="room-cell"
                                                     rowspan="{{ trip_room.room_span }}">
                                                     <span>{{ trip_room|get_item:room_type.slug }}</span></td>
                                             {% endif %}

@@ -644,6 +644,10 @@ tbody {
     border: #007D8C 2px solid;
 }
 
+.extra-section td, .extra-section th {
+        text-align: center;
+}
+
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;
@@ -677,8 +681,12 @@ tbody {
         padding-right: 0px;
     }
 
-    .extra-section td, .extra-section th {
-        font-size: 7px;
+    .extra-section th {
+        font-size: 8px;
+    }
+
+    .extra-section td {
+        font-size: 10px;
     }
 
     .note-section p, .note-section h2 {

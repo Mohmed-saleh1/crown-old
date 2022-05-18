@@ -99,14 +99,14 @@
 }
 
 .trip-timeline {
-    background-image: url("../images/crown/background.jpg");
+    background-image: url("../images/trip/background.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     min-height: 800px;
 }
 
 .trip-timeline h2, .trip-timeline h3 {
-    color: white;
+    color: #008090;
     text-align: center;
 }
 
@@ -459,7 +459,7 @@ th {
 }
 
 .note-section p, .note-section h2 {
-    color: white;
+    color: #007D8C;
 }
 
 .note-section {
@@ -623,10 +623,25 @@ th {
 
 .hotels-section tbody:nth-child(2n) {
      background-color: #59A0AD;
+    color: white;
+}
+
+.hotels-section tbody:nth-child(2n+1) {
+     background: white;
+    color: #007D8C;
 }
 
 th {
     color:  #FFCB05;
+    background: #007D8C;
+}
+
+.table-striped>tbody:nth-child(2n+1)>tr:nth-child(2n)>td, .table-striped>tbody:nth-child(2n+1)>tr:nth-child(2n)>th {
+    background-color: ghostwhite;
+}
+
+tbody {
+    border: #007D8C 2px solid;
 }
 
 @media only screen and (max-width: 575px) {

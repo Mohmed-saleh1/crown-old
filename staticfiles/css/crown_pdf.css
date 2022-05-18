@@ -105,18 +105,6 @@ h3 {
     max-height: 75px !important;
 }
 
-.note-section h3 {
-    color: white;
-}
-
-.note-section p, .note-section h2 {
-    font-size: small;
-}
-
-.table-header > tr:nth-child(2n+1) > td, .table-header > tr:nth-child(2n+1) > th, .table-header > tr:nth-child(2n) > td, .table-header > tr:nth-child(2n) > th {
-    background: none !important;
-}
-
 .apland-timeline-area {
     margin-bottom: 50px;
 }
@@ -156,7 +144,35 @@ span {
 }
 
 .table-striped:nth-child(2n) {
-    background-color: #59A0AD;
+     background-color: #59A0AD;
+    color: white;
+}
+
+.table-striped:nth-child(2n+1) {
+     background: white;
+    color: #007D8C;
+}
+
+.hotels-section tbody:nth-child(2n+1), .hotels-section tbody:nth-child(2n) {
+    background: unset;
+    color: unset;
+}
+
+.table-striped:nth-child(2n) > tbody > tr:nth-child(2n) > td {
+    background-color: #97BDC4 !important;
+}
+
+.note-section h3 {
+    color: #007D8C;
+}
+
+.table-striped > tbody > tr:nth-child(2n+1) > th {
+    color:  #FFCB05;
+    background: #007D8C;
+}
+
+.trip-section_heading h1, .trip-section_heading h2, .trip-section_heading h3 {
+   color: #007D8C;
 }
 
 .single-timeline-area .single-timeline-content .timeline-text p {
@@ -173,9 +189,27 @@ span {
 }
 
 .note-section * {
-    font-size: 14px;
+    font-size: 16px;
+}
+
+.note-section h3 {
+    font-size: 18px;
 }
 
 tbody{
-    border: 2px solid white;
+    border: 2px solid #59A0AD;
+}
+
+table:first-child tbody{
+    border: none !important;
+}
+
+.table-striped:nth-child(2n) .content-table>tr>td {
+    background-color:  #59A0AD!important;
+    color: white !important;
+}
+
+.note-section .note-text, .note-section p {
+    text-decoration-color: #007D8C !important;
+    font-size: 18px;
 }

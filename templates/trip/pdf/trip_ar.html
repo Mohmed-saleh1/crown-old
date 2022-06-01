@@ -107,7 +107,7 @@
                                     <th style="width: 50px"> المنطقة</th>
                                 {% endif %}
                                 <th style="width: 50px">فئة الفندق</th>
-                                <th style="width: 50px">الوجبات</th>
+                                <th style="width: 70px">الوجبات</th>
                                 <th style="width: 50px">تصنيف الغرف</th>
                                 <th style="width: 50px"> عدد الليالي</th>
                                 {% for room_type in room_types %}
@@ -140,7 +140,7 @@
                                             {% endif %}
                                             <td style="width: 50px" rowspan={{ trip_room.hotel_span }}><span
                                                     dir="ltr">{{ trip_room.rate }}</span>
-                                            <td style="width: 50px" rowspan={{ trip_room.hotel_span }}>
+                                            <td style="width: 70px" rowspan={{ trip_room.hotel_span }}>
                                                 <span>{{ trip_room.meals_ar | safe }}</span></td>
                                         {% endif %}
                                         {% if trip_room.category_span > 0 %}

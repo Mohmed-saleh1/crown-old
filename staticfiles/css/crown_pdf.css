@@ -213,3 +213,8 @@ table:first-child tbody{
     text-decoration-color: #007D8C !important;
     font-size: 18px;
 }
+
+.timeline-date h1, .timeline-date h2, .timeline-date h3 {
+    color: #008794;
+    font-size: 20px;
+}

@@ -43,7 +43,7 @@ h1, h2, h3, h4 {
     page-break-inside: avoid;
 }
 
-.footer {
+.footer, .timeline-card, .timeline-card-optional, .timeline-date {
     page-break-before: avoid;
     page-break-after: avoid;
     page-break-inside: avoid;

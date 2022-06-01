@@ -648,6 +648,10 @@ tbody {
         text-align: center;
 }
 
+.trip-table td {
+    font-size: small;
+}
+
 @media only screen and (max-width: 575px) {
     .page-country #parallax1 .overlay {
         padding: 75px 20px;

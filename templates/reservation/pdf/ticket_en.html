@@ -1,3 +1,4 @@
+{% load tz %}
 {% load tags %}
 {% load static %}
 {% load i18n %}
@@ -32,6 +33,10 @@
                  alt="destination thumb">
         </div>
     </div>
+    <br>
+    <br>
+    <br>
+    <br>
     <div class="row timeline_area section_padding_130 timeline_trip">
         <div class="container trip-container">
             <div class="row justify-content-center">
@@ -48,7 +53,7 @@
                                 <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
                                      data-wow-delay="0.3s"
                                      style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text">
+                                    <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
                                         <div>
                                             <span>{{ reservation.flight.code }}</span>
                                             <h3>{{ reservation }}</h3>
@@ -57,14 +62,14 @@
                                             <span>{{ reservation.flight.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.flight.to_airport.code }}</span>
                                         </div>
                                     </div>
-                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 timeline-text">
+                                    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
                                         <div>
                                             <span>Departure</span>
-                                            <h3>{{ reservation.flight.departure_d }}</h3>
+                                            <h3>{{ reservation.flight.departure_date | timezone:"Asia/Amman" }}</h3>
 
                                             <span>Return</span>
                                             {% if reservation.reserve_return %}
-                                                <h3>{{ reservation.flight.return_d }}</h3>
+                                                <h3>{{ reservation.flight.return_date | timezone:"Asia/Amman" }}</h3>
                                             {% else %}
                                                 <h3>N/A</h3>
                                             {% endif %}

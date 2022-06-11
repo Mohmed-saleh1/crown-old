@@ -1,0 +1,97 @@
+{% load tags %}
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title>Crown - Trips - {{ trip.title_en }}</title>
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/font-awesome.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/animate.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/select2.css">
+    <link rel="stylesheet"
+          href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/smoothness/jquery-ui-1.10.0.custom.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_en.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
+
+</head>
+<body>
+<div>
+    <div class="row">
+        <div class="logo-element logo-element-en col-md-6 col-lg-6 col-sm-6">
+            <img class="img-responsive destination-image-timeline"
+                 src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_en.png"
+                 alt="destination thumb">
+        </div>
+        <div class="logo-element logo-element-ar col-md-6 col-lg-6 col-sm-6">
+            <img class="img-responsive destination-image-timeline"
+                 src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_ar.png"
+                 alt="destination thumb">
+        </div>
+    </div>
+    <div class="row timeline_area section_padding_130 timeline_trip">
+        <div class="container trip-container">
+            <div class="row justify-content-center">
+            </div>
+            <div class="row">
+                <div class="apland-timeline-area">
+                    <div class="row single-timeline-area">
+                        <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                             style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                            <h3>{{ reservation.flight.airline.code }}</h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
+                                     data-wow-delay="0.3s"
+                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                    <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8 timeline-text">
+                                        <div>
+                                            <span>{{ reservation.flight.code }}</span>
+                                            <h3>{{ reservation }}</h3>
+                                            <br>
+                                            <br>
+                                            <span>{{ reservation.flight.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.flight.to_airport.code }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 timeline-text">
+                                        <div>
+                                            <span>Departure</span>
+                                            <h3>{{ reservation.flight.departure_d }}</h3>
+
+                                            <span>Return</span>
+                                            {% if reservation.reserve_return %}
+                                                <h3>{{ reservation.flight.return_d }}</h3>
+                                            {% else %}
+                                                <h3>N/A</h3>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row footer">
+                <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
+                    <img class="img-responsive destination-image-timeline"
+                         src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer-crown.png"
+                         alt="destination thumb"
+                    >
+                </div>
+                <div class="extra-section row justify-content-center bottom-footer-section footer">
+                    <img class="img-responsive destination-image-timeline"
+                         src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer.png"
+                         alt="destination thumb"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

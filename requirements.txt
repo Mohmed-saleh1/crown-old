@@ -19,3 +19,8 @@ django-storages
 boto3
 django-clever-selects
 django-salmonella
+django-admin-rangefilter
+django-admin-autocomplete-filter
+xlwt
+django-autocompletefilter
+django-phonenumber-field[phonenumbers]

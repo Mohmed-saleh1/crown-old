@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'apps.blog',
     'apps.trip',
     'apps.reservation',
+    'apps.mailing',
     'rosetta',
     'tawkto',
     'compressor',

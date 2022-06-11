@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'apps.crown',
     'apps.blog',
     'apps.trip',
+    'apps.reservation',
+    'apps.mailing',
     'rosetta',
     'tawkto',
     'compressor',
@@ -57,6 +59,9 @@ INSTALLED_APPS = [
     'storages',
     'clever_selects',
     'dynamic_raw_id',
+    'rangefilter',
+    'admin_auto_filters',
+    'phonenumber_field',
 ]
 
 MIDDLEWARE = [

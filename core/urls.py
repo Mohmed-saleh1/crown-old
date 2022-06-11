@@ -11,12 +11,12 @@ urlpatterns = i18n_patterns(
     path(_('admin/'), admin.site.urls),
     path('translations/', include('rosetta.urls')),
     path("", include("apps.crown.urls")),
-    path("", include("apps.dashboard.urls")),
     path('blogs/', include('apps.blog.urls')),
     path('trip/', include('apps.trip.urls')),
     path('ckeditor/', include('ckeditor_uploader.urls')),
     path(r'^_nested_admin/', include('nested_admin.urls')),
     path('hotel/', include('apps.hotel.urls')),
+    path('reservation/', include('apps.reservation.urls')),
 )
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

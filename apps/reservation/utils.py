@@ -38,9 +38,9 @@ class ExcelExportAdmin(admin.ModelAdmin):
 
 
 class ExcelModelExportAdmin(ExcelExportAdmin):
-    def export_model(self, model, ids, export_excel_fields, file_name, widths):
+    def export_model(self, model, ids, export_excel_fields, export_excel_headers,file_name, widths):
         export_excel = ExcelModelExport(self)
-        return export_excel.export_model(model, ids, export_excel_fields, file_name, widths)
+        return export_excel.export_model(model, ids, export_excel_fields, export_excel_headers, file_name, widths)
 
 
 class ExcelExport():
@@ -136,14 +136,13 @@ class ExcelExport():
 
 
 class ExcelModelExport(ExcelExport):
-    def export_model(self, model, ids, export_excel_fields, file_name, widths):
+    def export_model(self, model, ids, export_excel_fields, export_excel_headers, file_name, widths):
         response = HttpResponse(content_type='application/ms-excel')
         response['Content-Disposition'] = 'attachment; filename="' + file_name + '.xls"'
 
         queryset = model.objects.filter(id__in=(ids))
 
-        columns = [self.get_header_name(queryset.model, field_name) for field_name in
-                   list(export_excel_fields)]
+        columns = export_excel_headers
         wb = xlwt.Workbook(encoding='utf-8')
         ws = wb.add_sheet(file_name)
 

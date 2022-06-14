@@ -77,7 +77,7 @@ class Flight(models.Model):
     to_airport = models.ForeignKey(Airport, on_delete=models.CASCADE, related_name="To_Airport")
 
     departure_date = models.DateTimeField()
-    return_date = models.DateTimeField()
+    arrival_date = models.DateTimeField()
 
     seats = models.IntegerField(default=0)
 
@@ -87,24 +87,17 @@ class Flight(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     def available(self):
-        reserved = Reservation.objects.filter(flight=self, status=1).count()
-        return self.seats - reserved
-
-    def available_return(self):
-        reserved = Reservation.objects.filter(flight=self, status=1, reserve_return=True).count()
+        reserved = Reservation.objects.filter(flight=self, status=1).exclude(title=4).count()
         return self.seats - reserved
 
     def departure_d(self):
         return self.departure_date.strftime("%Y-%m-%d")
 
-    def return_d(self):
-        return self.return_date.strftime("%Y-%m-%d")
-
     def active(self):
         return self.departure_date >= datetime.datetime.now()
 
     class Meta:
-        ordering = ['departure_date', 'return_date']
+        ordering = ['departure_date']
 
     def __str__(self):
         return self.code
@@ -125,8 +118,6 @@ class Reservation(models.Model):
     date_of_birth = models.DateField()
 
     phone = PhoneNumberField(max_length=250)
-
-    reserve_return = models.BooleanField(default=False)
 
     status = models.IntegerField(choices=STATUS_RESERVATION, default=1)
 

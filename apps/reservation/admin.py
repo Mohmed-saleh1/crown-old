@@ -1,5 +1,6 @@
 from admin_auto_filters.filters import AutocompleteFilter
 from django.contrib import admin, messages
+from django.contrib.admin import display
 
 from django.forms import ModelChoiceField
 from django import forms
@@ -86,27 +87,8 @@ class AirlineAdmin(admin.ModelAdmin):
     list_filter = ()
     search_fields = ['code', 'name_en', 'name_ar']
 
+
 admin.site.register(Airline, AirlineAdmin)
-
-
-class ReservationInline(admin.TabularInline):
-    model = Reservation
-    extra = 0
-    form = ReservationForm
-
-    readonly_fields = ("p",)
-
-    def p(self, obj):
-        return mark_safe('<a class="historylink print_reservation_ticket_button" href="/reservation/print/reservation/{}">P</a>'.format(obj.id if obj.id else 0))
-
-    class Media:
-        js = (
-            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
-            "js/reservations.js"
-        )
-
-    p.short_description = 'p'
-    p.allow_tags = True
 
 
 class FlightFilter(AutocompleteFilter):
@@ -115,12 +97,21 @@ class FlightFilter(AutocompleteFilter):
 
 
 class ReservationAdmin(admin.ModelAdmin):
-    list_display = ('flight', 'first_name', 'last_name', 'passport_num')
-    list_filter = (FlightFilter, ('flight__departure_date', DateRangeFilter), ('flight__return_date', DateRangeFilter))
-    search_fields = ['flight', 'first_name', 'last_name', 'passport_num']
+    list_display = ('id', 'get_from', 'get_to', 'get_departure', 'first_name', 'last_name', 'passport_num')
+    list_filter = (FlightFilter, ('flight__departure_date', DateRangeFilter))
+    search_fields = ['first_name', 'last_name', 'passport_num']
 
-    def has_add_permission(self, request, obj=None):
-        return False
+    @display(ordering='from', description='from')
+    def get_from(self, reservation):
+        return reservation.flight.from_airport.code
+
+    @display(ordering='to', description='to')
+    def get_to(self, reservation):
+        return reservation.flight.to_airport.code
+
+    @display(ordering='departure', description='departure')
+    def get_departure(self, reservation):
+        return reservation.flight.departure_d()
 
 
 admin.site.register(Reservation, ReservationAdmin)
@@ -128,16 +119,11 @@ admin.site.register(Reservation, ReservationAdmin)
 
 class FlightAdmin(ExcelModelExportAdmin):
     list_display = (
-        'code', 'airline', 'from_airport', 'to_airport', 'departure_d', 'return_d', 'available',
-        'available_return')
+        'code', 'airline', 'from_airport', 'to_airport', 'departure_d', 'available')
     export_excel_fields = (
-        'code', 'departure_d', 'return_d', 'available', 'available_return')
-    list_filter = (('departure_date', DateRangeFilter), ('return_date', DateRangeFilter), 'from_airport', 'to_airport')
+        'code', 'departure_d', 'available')
+    list_filter = (('departure_date', DateRangeFilter), 'from_airport', 'to_airport')
     search_fields = ['code']
-
-    inlines = [
-        ReservationInline
-    ]
 
     def response_change(self, request, flight):
         if "_reservations" in request.POST:
@@ -146,9 +132,13 @@ class FlightAdmin(ExcelModelExportAdmin):
                 if reservations:
                     ids = [reservation.id for reservation in list(reservations)]
                     response = self.export_model(Reservation, ids,
-                                                 ['title', 'first_name', 'last_name', 'passport_num', 'date_of_birth', 'phone'],
+                                                 ['title', 'first_name', 'last_name', 'passport_num', 'date_of_birth',
+                                                  'phone', 'flight__from_airport__code', 'flight__to_airport__code',
+                                                  'flight__departure_d'],
+                                                 ['Title', 'First Name', 'Last Name', 'Passport', 'DOB',
+                                                  'Phone', 'FROM', 'TO', 'Departure'],
                                                  '{}_reservations'.format(flight.code),
-                                                 [2000, 4000, 4000, 4000, 4000, 4000],)
+                                                 [2000, 4000, 4000, 4000, 4000, 4000, 2000, 2000, 4000], )
                     if response:
                         return response
             self.message_user(request, "Something went wrong!", level=messages.ERROR)

@@ -66,13 +66,6 @@
                                         <div>
                                             <span>Departure</span>
                                             <h3>{{ reservation.flight.departure_date | timezone:"Asia/Amman" }}</h3>
-
-                                            <span>Return</span>
-                                            {% if reservation.reserve_return %}
-                                                <h3>{{ reservation.flight.return_date | timezone:"Asia/Amman" }}</h3>
-                                            {% else %}
-                                                <h3>N/A</h3>
-                                            {% endif %}
                                         </div>
                                     </div>
                                 </div>

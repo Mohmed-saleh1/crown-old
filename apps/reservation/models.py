@@ -100,7 +100,7 @@ class Flight(models.Model):
         ordering = ['departure_date']
 
     def __str__(self):
-        return self.code
+        return "{} ( {} >>> {} )".format(self.code, self.from_airport.code, self.to_airport.code)
 
 
 class Reservation(models.Model):

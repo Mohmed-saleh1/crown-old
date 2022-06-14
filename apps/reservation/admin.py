@@ -100,6 +100,7 @@ class ReservationAdmin(admin.ModelAdmin):
     list_display = ('id', 'get_from', 'get_to', 'get_departure', 'first_name', 'last_name', 'passport_num')
     list_filter = (FlightFilter, ('flight__departure_date', DateRangeFilter))
     search_fields = ['first_name', 'last_name', 'passport_num']
+    autocomplete_fields = ['flight']
 
     @display(ordering='from', description='from')
     def get_from(self, reservation):
@@ -123,7 +124,7 @@ class FlightAdmin(ExcelModelExportAdmin):
     export_excel_fields = (
         'code', 'departure_d', 'available')
     list_filter = (('departure_date', DateRangeFilter), 'from_airport', 'to_airport')
-    search_fields = ['code']
+    search_fields = ['code', 'from_airport__code', 'to_airport__code']
 
     def response_change(self, request, flight):
         if "_reservations" in request.POST:

@@ -38,9 +38,9 @@ class ExcelExportAdmin(admin.ModelAdmin):
 
 
 class ExcelModelExportAdmin(ExcelExportAdmin):
-    def export_model(self, model, ids, export_excel_fields, file_name, widths):
+    def export_model(self, model, ids, export_excel_fields, export_excel_headers, static_fields, static_headers, file_name, widths):
         export_excel = ExcelModelExport(self)
-        return export_excel.export_model(model, ids, export_excel_fields, file_name, widths)
+        return export_excel.export_model(model, ids, export_excel_fields, export_excel_headers, static_fields, static_headers, file_name, widths)
 
 
 class ExcelExport():
@@ -136,14 +136,15 @@ class ExcelExport():
 
 
 class ExcelModelExport(ExcelExport):
-    def export_model(self, model, ids, export_excel_fields, file_name, widths):
+    def export_model(self, model, ids, export_excel_fields, export_excel_headers, static_fields, static_headers, file_name, widths):
         response = HttpResponse(content_type='application/ms-excel')
         response['Content-Disposition'] = 'attachment; filename="' + file_name + '.xls"'
 
         queryset = model.objects.filter(id__in=(ids))
 
-        columns = [self.get_header_name(queryset.model, field_name) for field_name in
-                   list(export_excel_fields)]
+        columns = export_excel_headers
+        extra_columns = static_headers
+
         wb = xlwt.Workbook(encoding='utf-8')
         ws = wb.add_sheet(file_name)
 
@@ -151,16 +152,31 @@ class ExcelModelExport(ExcelExport):
         row_num = 0
         font_style = xlwt.XFStyle()
         font_style.font.bold = True
+
+        cols = 0
         for col_num in range(len(columns)):
             ws.write(row_num, col_num, columns[col_num], font_style)
+            ws.col(col_num).width = widths[col_num]
+            cols = cols + 1
+
+        for col in range(len(extra_columns)):
+            col_num = cols + col
+            ws.write(row_num, col_num, extra_columns[col], font_style)
             ws.col(col_num).width = widths[col_num]
 
         # Sheet body, remaining rows
         font_style = xlwt.XFStyle()
         for obj in queryset:
             row_num += 1
+            cols = 0
             for col_num in range(len(export_excel_fields)):
                 field_value = self.get_field_value(obj, export_excel_fields[col_num])
+                ws.write(row_num, col_num, str(field_value), font_style)
+                cols = cols + 1
+
+            for col in range(len(static_fields)):
+                col_num = cols + col
+                field_value = static_fields[col]
                 ws.write(row_num, col_num, str(field_value), font_style)
 
         wb.save(response)

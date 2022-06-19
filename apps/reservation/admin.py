@@ -105,7 +105,9 @@ class ReturnFlightFilter(AutocompleteFilter):
 
 
 class ReservationAdmin(admin.ModelAdmin):
-    list_display = ('id', 'title', 'first_name', 'last_name', 'passport_num', 'get_departure_flight', 'get_return_flight', 'get_departure_date', 'get_return_date')
+    list_display = (
+    'id', 'title', 'first_name', 'last_name', 'passport_num', 'get_departure_flight', 'get_return_flight',
+    'get_departure_date', 'get_return_date')
     list_filter = []
     search_fields = ['first_name', 'last_name', 'passport_num']
     readonly_fields = ('group',)
@@ -171,7 +173,9 @@ class ReservationInline(admin.TabularInline):
 
 
 class ReservationGroupAdmin(admin.ModelAdmin):
-    list_display = ('id', 'reservation_name', 'flight_departure', 'flight_return', 'get_departure_date', 'get_return_date', 'persons', 'infants', 'created_on')
+    list_display = (
+    'id', 'reservation_name', 'flight_departure', 'flight_return', 'get_departure_date', 'get_return_date', 'persons',
+    'infants', 'created_on')
     search_fields = ['flight_departure__code', 'flight_return__code']
     inlines = [ReservationInline]
     list_filter = [DepartureFlightFilter, ReturnFlightFilter]
@@ -212,7 +216,7 @@ class ReservationGroupAdmin(admin.ModelAdmin):
                 reservations = Reservation.objects.filter(group=group)
                 if reservations:
                     data = {
-                        "filename": "{}_{}_ticket".format(group.reservation_name(),group.flight_departure.code),
+                        "filename": "{}_{}_ticket".format(group.reservation_name(), group.flight_departure.code),
                         "reservations": reservations
                     }
                     response = html_to_pdf('reservation/pdf/group_ticket_en.html', data)
@@ -244,13 +248,16 @@ class FlightAdmin(ExcelModelExportAdmin):
                     ids = [reservation.id for reservation in list(reservations)]
                     response = self.export_model(Reservation, ids,
                                                  ['title', 'first_name', 'last_name', 'passport_num', 'date_of_birth',
-                                                  'phone'],
+                                                  'phone', 'inv_num'],
                                                  ['Title', 'First Name', 'Last Name', 'Passport', 'DOB',
-                                                  'Phone'],
-                                                 [flight.from_airport.code, flight.to_airport.code, flight.departure_d()],
+                                                  'Phone', 'Inventory'],
+                                                 [flight.from_airport.code, flight.to_airport.code,
+                                                  flight.departure_d()],
                                                  ['From', 'To', 'Departure Date'],
-                                                 '{}_{}_{}_reservations'.format(flight.code, flight.from_airport, flight.to_airport),
-                                                 [2000, 4000, 4000, 4000, 4000, 4000, 4000, 4000,4000, 4000, 4000, 4000, 4000], )
+                                                 '{}_{}_{}_reservations'.format(flight.code, flight.from_airport,
+                                                                                flight.to_airport),
+                                                 [2000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000,
+                                                  4000, 4000, 4000], )
                     if response:
                         return response
             self.message_user(request, "Something went wrong!", level=messages.ERROR)

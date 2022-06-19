@@ -1,10 +1,8 @@
 import datetime
 
-import pytz as pytz
 from django.db import models
 from django.db.models import Q
 from phonenumber_field.modelfields import PhoneNumberField
-from pkg_resources import _
 
 from apps.blog.utils_image import validate_image
 

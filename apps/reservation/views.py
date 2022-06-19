@@ -84,7 +84,7 @@ def search_result(request, from_airport=None, to_airport=None, persons=None, dep
     context['two_way'] = False
 
     if return_date:
-        return_d = datetime.strptime(departure_date, "%Y-%m-%d")
+        return_d = datetime.strptime(return_date, "%Y-%m-%d")
         year = return_d.strftime("%Y")
         month = return_d.strftime("%m")
         day = return_d.strftime("%d")

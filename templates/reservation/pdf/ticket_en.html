@@ -6,7 +6,6 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-    <title>Crown - Trips - {{ trip.title_en }}</title>
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/font-awesome.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/animate.css">
@@ -18,6 +17,17 @@
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_en.css">
     <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
 
+    <style type="text/css">
+        .single-timeline-content .destination-image-timeline  {
+                width: 150px;
+                height: 150px;
+                border: 0px solid #008794;
+                border-top-left-radius: 0%;
+                border-top-right-radius: 0%;
+                border-bottom-left-radius: 0%;
+                border-bottom-right-radius: 0%;
+            }
+    </style>
 </head>
 <body>
 <div>
@@ -42,30 +52,42 @@
             <div class="row justify-content-center">
             </div>
             <div class="row">
-                <div class="apland-timeline-area">
-                    <div class="row single-timeline-area">
-                        <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
-                             style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
-                            <h3>{{ reservation.flight.airline.code }}</h3>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
-                                     data-wow-delay="0.3s"
-                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                    <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
-                                        <div>
-                                            <span>{{ reservation.flight.code }}</span>
-                                            <h3>{{ reservation }}</h3>
-                                            <br>
-                                            <br>
-                                            <span>{{ reservation.flight.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.flight.to_airport.code }}</span>
+                    <div class="apland-timeline-area">
+                        <div class="row single-timeline-area">
+                            <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                <h3>{{ reservation.group.flight_departure.airline.code }}</h3>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
+                                         data-wow-delay="0.3s"
+                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                        <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
+                                            <div>
+                                                <span>{{ reservation.group.flight_departure.code }}</span>
+                                                <h3>{{ reservation }}</h3>
+                                                <br>
+                                                <div>
+                                                    <span>Departure</span>
+                                                    <h3>{{ reservation.group.flight_departure.departure_date | timezone:"Asia/Amman" }}</h3>
+                                                </div>
+                                                <div>
+                                                    <span>Arrival</span>
+                                                    <h3>{{ reservation.group.flight_departure.arrival_date | timezone:"Asia/Amman" }}</h3>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
-                                        <div>
-                                            <span>Departure</span>
-                                            <h3>{{ reservation.flight.departure_date | timezone:"Asia/Amman" }}</h3>
+                                        <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
+                                            <div class="timeline-image">
+                                                <div>
+                                                    <img class="img-responsive destination-image-timeline"
+                                                         src="{% image_url reservation.group.flight_departure.airline.thumbnail %}"
+                                                         alt="destination thumb"
+                                                         onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
+                                                </div>
+                                            </div>
+                                            <span style="justify-self: center;">{{ reservation.group.flight_departure.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.group.flight_departure.to_airport.code }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -73,7 +95,53 @@
                         </div>
                     </div>
                 </div>
-            </div>
+
+            {% if   reservation.group.flight_return %}
+                <div class="row">
+                    <div class="apland-timeline-area">
+                        <div class="row single-timeline-area">
+                            <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                <h3>{{ reservation.group.flight_return.airline.code }}</h3>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
+                                         data-wow-delay="0.3s"
+                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                        <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
+                                            <div>
+                                                <span>{{ reservation.group.flight_return.code }}</span>
+                                                <h3>{{ reservation }}</h3>
+                                                <br>
+                                                <div>
+                                                    <span>Departure</span>
+                                                    <h3>{{ reservation.group.flight_return.departure_date | timezone:"Asia/Amman" }}</h3>
+                                                </div>
+                                                <div>
+                                                    <span>Arrival</span>
+                                                    <h3>{{ reservation.group.flight_return.arrival_date | timezone:"Asia/Amman" }}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
+                                            <div class="timeline-image">
+                                                <div>
+                                                    <img class="img-responsive destination-image-timeline"
+                                                         src="{% image_url reservation.group.flight_return.airline.thumbnail %}"
+                                                         alt="destination thumb"
+                                                         onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
+                                                </div>
+                                            </div>
+                                            <span style="justify-self: center;">{{ reservation.group.flight_return.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.group.flight_return.to_airport.code }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
             <div class="row footer">
                 <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
                     <img class="img-responsive destination-image-timeline"

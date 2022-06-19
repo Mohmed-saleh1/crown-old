@@ -2,7 +2,11 @@ import datetime
 
 import pytz as pytz
 from django.db import models
+from django.db.models import Q
 from phonenumber_field.modelfields import PhoneNumberField
+from pkg_resources import _
+
+from apps.blog.utils_image import validate_image
 
 STATUS_ENABLED = (
     (0, "Disabled"),
@@ -10,8 +14,8 @@ STATUS_ENABLED = (
 )
 
 STATUS_RESERVATION = (
+    (0, 'PENDING'),
     (1, "CONFIRMED"),
-    (0, 'CANCELLED')
 )
 
 Title = (
@@ -56,6 +60,8 @@ class Airline(models.Model):
 
     code = models.SlugField(max_length=200, unique=True)
 
+    thumbnail = models.ImageField(upload_to='media/uploads/images', blank=True, null=False, validators=[validate_image])
+
     status = models.IntegerField(choices=STATUS_ENABLED, default=1)
 
     created_on = models.DateTimeField(auto_now_add=True)
@@ -87,7 +93,9 @@ class Flight(models.Model):
     updated_on = models.DateTimeField(auto_now=True)
 
     def available(self):
-        reserved = Reservation.objects.filter(flight=self, status=1).exclude(title=4).count()
+        groups = ReservationGroup.objects.filter((Q(flight_departure=self) | Q(flight_return=self)))
+
+        reserved = Reservation.objects.filter(group__in=groups).exclude(title=4).count()
         return self.seats - reserved
 
     def departure_d(self):
@@ -103,8 +111,34 @@ class Flight(models.Model):
         return "{} ( {} >>> {} )".format(self.code, self.from_airport.code, self.to_airport.code)
 
 
+class ReservationGroup(models.Model):
+    flight_departure = models.ForeignKey(Flight, on_delete=models.CASCADE, related_name='flight_departure')
+    flight_return = models.ForeignKey(Flight, on_delete=models.CASCADE , related_name='flight_return', blank=True, null=True)
+
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
+
+    def reservation_name(self):
+        reservation = Reservation.objects.filter(group=self).first()
+        return reservation.get_full_name()
+
+    def infants(self):
+        return str(Reservation.objects.filter(group=self, title=4).count())
+
+    def persons(self):
+        return Reservation.objects.filter(group=self).exclude(title=4).count()
+
+    def __str__(self):
+        return str(f"{self.reservation_name()} . {self.flight_departure} ")
+
+    class Meta:
+        ordering = ['-created_on']
+        verbose_name = "Reservation"
+        verbose_name_plural = "Reservations"
+
+
 class Reservation(models.Model):
-    flight = models.ForeignKey(Flight, on_delete=models.CASCADE)
+    group = models.ForeignKey(ReservationGroup, on_delete=models.CASCADE)
 
     title = models.IntegerField(choices=Title, default=0)
 
@@ -119,10 +153,16 @@ class Reservation(models.Model):
 
     phone = PhoneNumberField(max_length=250)
 
-    status = models.IntegerField(choices=STATUS_RESERVATION, default=1)
-
     created_on = models.DateTimeField(auto_now_add=True)
     updated_on = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return str(f"{Title[self.title][1]}. {self.first_name} {self.last_name}")
+
+    def get_full_name(self):
+        return "{} {}".format(self.first_name, self.last_name)
+
+    class Meta:
+        ordering = ['-created_on']
+        verbose_name = "Record"
+        verbose_name_plural = "Records"

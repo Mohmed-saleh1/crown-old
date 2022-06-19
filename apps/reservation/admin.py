@@ -1,6 +1,8 @@
 from admin_auto_filters.filters import AutocompleteFilter
 from django.contrib import admin, messages
 from django.contrib.admin import display
+from django.core.exceptions import ValidationError
+from django.db.models import Q
 
 from django.forms import ModelChoiceField
 from django import forms
@@ -10,8 +12,9 @@ from django.utils.safestring import mark_safe
 from rangefilter.filters import DateRangeFilter
 
 from apps.reservation.forms import ReservationForm
-from apps.reservation.models import Airport, Airline, Flight, Reservation
+from apps.reservation.models import Airport, Airline, Flight, Reservation, ReservationGroup
 from apps.reservation.utils import ExcelExportAdmin, ExcelModelExportAdmin
+from apps.reservation.utils_pdf import html_to_pdf
 from apps.trip.models import Country, City
 
 
@@ -91,55 +94,163 @@ class AirlineAdmin(admin.ModelAdmin):
 admin.site.register(Airline, AirlineAdmin)
 
 
-class FlightFilter(AutocompleteFilter):
-    title = 'Flight'
-    field_name = 'flight'
+class DepartureFlightFilter(AutocompleteFilter):
+    title = 'Departure Flight'
+    field_name = 'flight_departure'
+
+
+class ReturnFlightFilter(AutocompleteFilter):
+    title = 'Return Flight'
+    field_name = 'flight_return'
 
 
 class ReservationAdmin(admin.ModelAdmin):
-    list_display = ('id', 'get_from', 'get_to', 'get_departure', 'first_name', 'last_name', 'passport_num')
-    list_filter = (FlightFilter, ('flight__departure_date', DateRangeFilter))
+    list_display = ('id', 'title', 'first_name', 'last_name', 'passport_num', 'get_departure_flight', 'get_return_flight', 'get_departure_date', 'get_return_date')
+    list_filter = []
     search_fields = ['first_name', 'last_name', 'passport_num']
-    autocomplete_fields = ['flight']
+    readonly_fields = ('group',)
 
-    @display(ordering='from', description='from')
-    def get_from(self, reservation):
-        return reservation.flight.from_airport.code
+    @display(ordering='departure_flight', description='departure_flight')
+    def get_departure_flight(self, reservation):
+        return reservation.group.flight_departure
 
-    @display(ordering='to', description='to')
-    def get_to(self, reservation):
-        return reservation.flight.to_airport.code
+    @display(ordering='return_flight', description='return_flight')
+    def get_return_flight(self, reservation):
+        return reservation.group.flight_return
 
-    @display(ordering='departure', description='departure')
-    def get_departure(self, reservation):
-        return reservation.flight.departure_d()
+    @display(ordering='departure_date', description='departure_date')
+    def get_departure_date(self, reservation):
+        return reservation.group.flight_departure.departure_d()
+
+    @display(ordering='return_date', description='return_date')
+    def get_return_date(self, reservation):
+        if reservation.group.flight_return:
+            return reservation.group.flight_return.departure_d()
+        else:
+            return "-"
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 admin.site.register(Reservation, ReservationAdmin)
+
+
+class ReservationInlineFormset(forms.models.BaseInlineFormSet):
+    def clean(self):
+        try:
+            count = len(self.forms)
+            if count <= 0 or not self.forms[0].cleaned_data:
+                raise ValidationError("")
+        except Exception as e:
+            msg = "Need to have at least 1 person reservation"
+            raise ValidationError(msg)
+
+
+class ReservationInline(admin.TabularInline):
+    model = Reservation
+    extra = 0
+    form = ReservationForm
+    formset = ReservationInlineFormset
+
+    readonly_fields = ("print",)
+
+    def print(self, obj):
+        return mark_safe(
+            '<a class="historylink print_reservation_ticket_button" href="/reservation/print/reservation/{}">Print</a>'.format(
+                obj.id if obj.id else 0))
+
+    class Media:
+        js = (
+            "//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "js/reservations.js"
+        )
+
+    print.short_description = 'print'
+    print.allow_tags = True
+
+
+class ReservationGroupAdmin(admin.ModelAdmin):
+    list_display = ('id', 'reservation_name', 'flight_departure', 'flight_return', 'get_departure_date', 'get_return_date', 'persons', 'infants', 'created_on')
+    search_fields = ['flight_departure__code', 'flight_return__code']
+    inlines = [ReservationInline]
+    list_filter = [DepartureFlightFilter, ReturnFlightFilter]
+    autocomplete_fields = ['flight_departure', 'flight_return']
+
+    @display(ordering='departure_date', description='departure_date')
+    def get_departure_date(self, group):
+        return group.flight_departure.departure_d()
+
+    @display(ordering='return_date', description='return_date')
+    def get_return_date(self, group):
+        if group.flight_return:
+            group.flight_return.departure_d()
+        else:
+            return "N/A"
+
+    def get_changeform_initial_data(self, request):
+        data = dict()
+
+        flight_departure = request.GET.get('flight_departure')
+        flight_return = request.GET.get('flight_return')
+
+        if flight_departure:
+            data.update({
+                'flight_departure': flight_departure
+            })
+
+        if flight_return:
+            data.update({
+                'flight_return': flight_return
+            })
+
+        return data
+
+    def response_change(self, request, group):
+        if "_print" in request.POST:
+            if group:
+                reservations = Reservation.objects.filter(group=group)
+                if reservations:
+                    data = {
+                        "filename": "{}_{}_ticket".format(group.reservation_name(),group.flight_departure.code),
+                        "reservations": reservations
+                    }
+                    response = html_to_pdf('reservation/pdf/group_ticket_en.html', data)
+                    if response:
+                        return response
+
+            self.message_user(request, "Something went wrong!", level=messages.ERROR)
+            return HttpResponseRedirect(".")
+        return super().response_change(request, group)
+
+
+admin.site.register(ReservationGroup, ReservationGroupAdmin)
 
 
 class FlightAdmin(ExcelModelExportAdmin):
     list_display = (
         'code', 'airline', 'from_airport', 'to_airport', 'departure_d', 'available')
     export_excel_fields = (
-        'code', 'departure_d', 'available')
+        'code', 'from_airport__code', 'to_airport__code', 'departure_d', 'available')
     list_filter = (('departure_date', DateRangeFilter), 'from_airport', 'to_airport')
     search_fields = ['code', 'from_airport__code', 'to_airport__code']
 
     def response_change(self, request, flight):
         if "_reservations" in request.POST:
             if flight:
-                reservations = Reservation.objects.filter(flight=flight)
+                groups = ReservationGroup.objects.filter((Q(flight_departure=flight) | Q(flight_return=flight)))
+                reservations = Reservation.objects.filter(group__in=groups)
                 if reservations:
                     ids = [reservation.id for reservation in list(reservations)]
                     response = self.export_model(Reservation, ids,
                                                  ['title', 'first_name', 'last_name', 'passport_num', 'date_of_birth',
-                                                  'phone', 'flight__from_airport__code', 'flight__to_airport__code',
-                                                  'flight__departure_d'],
+                                                  'phone'],
                                                  ['Title', 'First Name', 'Last Name', 'Passport', 'DOB',
-                                                  'Phone', 'FROM', 'TO', 'Departure'],
-                                                 '{}_reservations'.format(flight.code),
-                                                 [2000, 4000, 4000, 4000, 4000, 4000, 2000, 2000, 4000], )
+                                                  'Phone'],
+                                                 [flight.from_airport.code, flight.to_airport.code, flight.departure_d()],
+                                                 ['From', 'To', 'Departure Date'],
+                                                 '{}_{}_{}_reservations'.format(flight.code, flight.from_airport, flight.to_airport),
+                                                 [2000, 4000, 4000, 4000, 4000, 4000, 4000, 4000,4000, 4000, 4000, 4000, 4000], )
                     if response:
                         return response
             self.message_user(request, "Something went wrong!", level=messages.ERROR)

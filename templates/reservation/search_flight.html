@@ -1,0 +1,262 @@
+{% extends 'base_layout.html' %} {% load static %}
+{% block content %}
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        /* Resetting */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .wrapper {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .wrapper form {
+            padding: 30px 50px;
+        }
+
+        .wrapper form .form-group {
+            padding-bottom: .5rem;
+        }
+
+        .wrapper form .option {
+            position: relative;
+            padding-left: 25px;
+            cursor: pointer;
+            display: block;
+        }
+
+        .wrapper form .option input {
+            display: none;
+        }
+
+        .wrapper form .checkmark {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            height: 17px;
+            width: 17px;
+            background-color: #fff;
+            border: 1px solid #aaa;
+            border-radius: 50%;
+        }
+
+        .wrapper form .option input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .wrapper form .option .checkmark:after {
+            content: "";
+            width: 7px;
+            height: 7px;
+            display: block;
+            border-radius: 50%;
+            background-color: #333;
+            position: absolute;
+            top: 48%;
+            left: 52%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: 200ms ease-in-out 0s;
+        }
+
+        .wrapper form .option:hover input[type="radio"] ~ .checkmark {
+            background-color: #f4f4f4;
+        }
+
+        .wrapper form .option input[type="radio"]:checked ~ .checkmark {
+            background: #fff;
+            color: #fff;
+            transition: 300ms ease-in-out 0s;
+        }
+
+        .wrapper form .option input[type="radio"]:checked ~ .checkmark:after {
+            transform: translate(-50%, -50%) scale(1);
+            color: #fff;
+        }
+
+        .wrapper form a {
+            color: #333;
+        }
+
+        .wrapper form .form-control {
+            outline: none;
+            border: none;
+        }
+
+        .wrapper form .form-control:focus {
+            box-shadow: none;
+        }
+
+        .wrapper form input[type="text"]:focus::placeholder {
+            color: transparent
+        }
+
+        input[type="date"] {
+            cursor: pointer;
+        }
+
+        .wrapper form .label::after {
+            position: absolute;
+            /* background-color: #fff; */
+            top: 5px;
+            left: 0px;
+            font-size: 0.9rem;
+            margin: 0rem 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08rem;
+            font-weight: 600;
+            color: #999;
+            transition: all .2s ease-in-out;
+            transform: scale(0);
+        }
+
+        .wrapper form .label#from::after {
+            content: 'From';
+        }
+
+        .wrapper form .label#to::after {
+            content: 'To';
+        }
+
+        .wrapper form .label#depart::after {
+            content: 'Depart Date';
+        }
+
+        .wrapper form .label#return::after {
+            content: 'Return Date';
+        }
+
+        .wrapper form .label#psngr::after {
+            content: 'Traveller(s)';
+        }
+
+        .wrapper form input[type="text"]:focus ~ .label::after {
+            top: -15px;
+            left: 0px;
+            transform: scale(1);
+        }
+
+        .wrapper form input[type="date"]:focus ~ .label::after {
+            top: -15px;
+            left: 0px;
+            transform: scale(1);
+        }
+
+        /* Margin */
+        .margin {
+            margin: 2rem 0rem;
+        }
+
+        form {
+            border: 2px solid #59A0AD;
+        }
+
+        .select2-dropdown {
+            border: 2px solid #59A0AD !important;
+        }
+
+        .select2-search {
+            background: white !important;
+        }
+
+        .mb-3 {
+            margin-bottom: 20px;
+        }
+
+        .search-button {
+            background: #59A0AD;
+            border-color: #59A0AD;
+        }
+
+        .search-button:active, .search-button:hover, .search-button:focus {
+            background: #FFCB05;
+            border-color: #FFCB05;
+        }
+
+        /* Media Queries */
+        @media (max-width: 575.5px) {
+            .wrapper {
+                margin: 10px;
+            }
+
+            .wrapper form {
+                padding: 20px;
+            }
+
+            .margin {
+                margin: .2rem 0rem;
+            }
+        }
+    </style>
+    <div class="wrapper bg-white">
+        <form action="#" id="search-flight">
+            <div class="form-group border-bottom row">
+                <label class="option col-sm-6">
+                    <input type="radio" name="flight_type" value="1" checked>One Way
+                    <span class="checkmark"></span>
+                </label>
+                <label class="option col-sm-6">
+                    <input type="radio" name="flight_type" value="2">Round Trip
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+            <div class="col-sm-12 mb-3">
+                <label for="from_airport" class="control-label">From</label>
+                <select type="text" id="from_airport" name="from_airport"
+                        class="form-select form-select-sm rounded-0 select2" required>
+                    <option value="" disabled selected></option>
+                    {% for airport in airports %}
+                        <option value="{{ airport.id }}">{{ airport.code }}
+                            ({{ airport.city.country.name_en }}/{{ airport.city.name_en }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-12 mb-3">
+                <label for="to_airport" class="control-label">To</label>
+                <select type="text" id="to_airport" name="to_airport"
+                        class="form-select form-select-sm rounded-0 select2" required>
+                    <option value="" disabled selected></option>
+                    {% for airport in airports %}
+                        <option value="{{ airport.id }}">{{ airport.code }}
+                            ({{ airport.city.country.name_en }}/{{ airport.city.name_en }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label for="departure_date" class="control-label">Departure Date</label>
+                    <input type="date" id="departure_date" name="departure_date"
+                           class="form-control form-control-sm rounded-0"
+                           value="" required>
+                </div>
+                <div class="col-sm-6 mb-3 hidden" id="return_date_div">
+                    <label for="return_date" class="control-label">Return Date</label>
+                    <input type="date" id="return_date" name="return_date"
+                           class="form-control form-control-sm rounded-0"
+                           value="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label for="departure" class="control-label">Persons</label>
+                    <input type="number" id="persons" name="persons"
+                           class="form-control form-control-sm rounded-0"
+                           value="1" min="1" step="1" required>
+                </div>
+            </div>
+            <div class="text-center">
+                <button class="btn btn-primary bg-gradient-dark btn-lg rounded-pill search-button"><i
+                        class="fa fa-search"></i>
+                    Search Flight
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock content %}

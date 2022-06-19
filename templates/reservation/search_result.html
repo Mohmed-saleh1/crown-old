@@ -1,0 +1,173 @@
+{% extends 'base_layout.html' %} {% load static %}
+{% load tags %}
+{% load tz %}
+{% block content %}
+    <style>
+        .al-logo {
+            height: 5em;
+            width: 5em;
+            object-fit: scale-down;
+            object-position: center center;
+        }
+    </style>
+    <section class="py-4">
+        <div class="container">
+            <h3 class="fw-bolder text-center">Departure Result</h3>
+            <center>
+                <hr class="bg-primary opacity-100" style="height:3px" width="5%">
+            </center>
+
+            {% for flight in flights_departure %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-2 col-md-0 col-sm-0 col-xs-0">
+                        <input type="radio" name="departure_flight" value="1" checked>
+                    </div>
+                    <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12">
+                        <div class="card rounded-0 shadow">
+                            <div class="card-body">
+                                <div class="container-fluid">
+                                    <div class="list-group">
+                                        <div class="list-group-item row">
+                                            <div class="d-flex w-100 align-items-center">
+                                                <div class="col-auto col-sm-2 text-center px-3">
+                                                    <img class="img-thumbnail rounded-circle al-logo"
+                                                         src="{% image_url flight.airline.thumbnail %}"
+                                                         alt="trip thumb"
+                                                         onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
+                                                </div>
+                                                <div class="col-auto col-sm-10 flex-shrink-1 flex-grow-1">
+                                                    <h4 class="m-0"><b>Flight: {{ flight.code }}</b></h4>
+                                                    <hr>
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">From:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.from_airport.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">To:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.to_airport.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0" style="color: #1cbbb4">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Available Seats:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.available }}</dd>
+                                                            </dl>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Airline:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.airline.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Departure Date:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.departure_date | timezone:"Asia/Amman" }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Estimated Arrival
+                                                                    Time:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.arrival_date | timezone:"Asia/Amman" }}</dd>
+                                                            </dl>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <br>
+    <hr>
+    <br>
+    {% if two_way %}
+    <section class="py-4">
+        <div class="container">
+            <h3 class="fw-bolder text-center">Return Result</h3>
+            <center>
+                <hr class="bg-primary opacity-100" style="height:3px" width="5%">
+            </center>
+            {% for flight in flights_return %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-2 col-md-0 col-sm-0 col-xs-0">
+                        <input type="radio" name="return_flight" value="1" checked>
+                    </div>
+                    <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12">
+                        <div class="card rounded-0 shadow">
+                            <div class="card-body">
+                                <div class="container-fluid">
+                                    <div class="list-group">
+
+                                        <div class="list-group-item row">
+                                            <div class="d-flex w-100 align-items-center">
+                                                <div class="col-auto col-sm-2 text-center px-3">
+                                                    <img class="img-thumbnail rounded-circle al-logo"
+                                                         src="{% image_url flight.airline.thumbnail %}"
+                                                         alt="trip thumb"
+                                                         onerror="this.src='{% static "/images/crown/no-image.jpg" %}';this.onerror='';">
+                                                </div>
+                                                <div class="col-auto col-sm-10 flex-shrink-1 flex-grow-1">
+                                                    <h4 class="m-0"><b>Flight: {{ flight.code }}</b></h4>
+                                                    <hr>
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">From:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.from_airport.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">To:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.to_airport.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0" style="color: #1cbbb4">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Available Seats:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.available }}</dd>
+                                                            </dl>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Airline:</dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.airline.name_en }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Departure Date:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.departure_date|date:"F d, Y h:i A" }}</dd>
+                                                            </dl>
+                                                            <dl class="d-flex m-0">
+                                                                <dt class="m-0 fw-bold col-auto px-1">Estimated Arrival
+                                                                    Time:
+                                                                </dt>
+                                                                <dd class="m-0 col-auto flex-shrink-1 flex-grow-1">{{ flight.arrival_date|date:"F d, Y h:i A" }}</dd>
+                                                            </dl>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    <div class="text-center">
+                <button id="reserve-flights-button" class="btn btn-primary bg-gradient-dark btn-lg rounded-pill search-button"><i
+                        class="fa fa-search"></i>
+                    Reserve
+                </button>
+            </div>
+{% endblock content %}

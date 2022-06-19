@@ -332,10 +332,10 @@ $(document).ready(function () {
 
     // Select2.
     $('.select2').select2({
-        // containerCss: ".eeeeeee",
-        minimumResultsForSearch: Infinity,
-
-    });
+        placeholder: "Please Select Here",
+        width: "100%",
+        containerCssClass: 'form-control form-control-sm rounded-0'
+    })
 
     // datapicker
     $(".datepicker").datepicker({
@@ -461,7 +461,6 @@ $(document).ready(function () {
             $container.isotope('layout');
         }
     }
-
 
 }); //
 $(window).load(function () {

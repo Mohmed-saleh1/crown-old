@@ -160,6 +160,9 @@ class Reservation(models.Model):
     def get_full_name(self):
         return "{} {}".format(self.first_name, self.last_name)
 
+    def get_title_str(self):
+        return Title[self.title][1]
+
     class Meta:
         ordering = ['-created_on']
         verbose_name = "Record"

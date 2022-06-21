@@ -181,6 +181,7 @@ class ReservationGroupAdmin(admin.ModelAdmin):
     list_filter = [DepartureFlightFilter, ReturnFlightFilter]
     autocomplete_fields = ['flight_departure', 'flight_return']
 
+
     @display(ordering='departure_date', description='departure_date')
     def get_departure_date(self, group):
         return group.flight_departure.departure_d()
@@ -191,6 +192,11 @@ class ReservationGroupAdmin(admin.ModelAdmin):
             group.flight_return.departure_d()
         else:
             return "N/A"
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        self.inlines[0].extra = 0
+        return super().get_form(request, obj, change, **kwargs)
+
 
     def get_changeform_initial_data(self, request):
         data = dict()

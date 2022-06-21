@@ -162,9 +162,9 @@ $(document).ready(function () {
     $('#search-flight').submit(function (e) {
         e.preventDefault()
         if (flight_type == 1) {
-            location.href = "/reservation/search_result/" + $('#from_airport').val() + "/" + $('#to_airport').val() + "/" + $('#persons').val() + "/" + $('#departure_date').val();
+            location.href = "/reservation/search_result/" + $('#from_airport').val() + "/" + $('#to_airport').val() + "/" + $('#persons').val() + "/" + $('#infants').val() + "/" + $('#departure_date').val();
         } else {
-            location.href = "/reservation/search_result/" + $('#from_airport').val() + "/" + $('#to_airport').val() + "/" + $('#persons').val() + "/" + $('#departure_date').val() + "/" + $('#return_date').val();
+            location.href = "/reservation/search_result/" + $('#from_airport').val() + "/" + $('#to_airport').val() + "/" + $('#persons').val() + "/" + $('#infants').val() + "/" + $('#departure_date').val() + "/" + $('#return_date').val();
         }
 
     })
@@ -192,6 +192,8 @@ $(document).ready(function () {
 
         var departure_flight = $("input[name='departure_flight']:checked").val();
         var return_flight = $("input[name='return_flight']:checked").val();
+        var persons = $("input[name='persons']").val();
+        var infants = $("input[name='infants']").val();
 
         if (!departure_flight) {
             departure_flight = 0;
@@ -201,6 +203,14 @@ $(document).ready(function () {
             return_flight = 0;
         }
 
-        location.href = "/admin/reservation/reservationgroup/add/?flight_departure=" + departure_flight + "&flight_return=" + return_flight;
+        if (!persons) {
+            persons = 0;
+        }
+
+        if (!infants) {
+            infants = 0;
+        }
+
+        location.href = "/admin/reservation/reservationgroup/add/?flight_departure=" + departure_flight + "&flight_return=" + return_flight + "&persons=" + persons+ "&infants=" + infants;
     });
 });

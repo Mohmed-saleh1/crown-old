@@ -60,7 +60,8 @@ def search_flight(request):
 
 
 @login_required
-def search_result(request, from_airport=None, to_airport=None, persons=None, departure_date=None, return_date=None):
+def search_result(request, from_airport=None, to_airport=None, persons=None, infants=None, departure_date=None,
+                  return_date=None):
     context = context_data()
 
     departure_d = datetime.strptime(departure_date, "%Y-%m-%d")
@@ -99,10 +100,16 @@ def search_result(request, from_airport=None, to_airport=None, persons=None, dep
 
         flights_return = []
         for flight in flights:
-            if flight.available() > persons:
+            if flight.available() >= persons:
                 flights_return.append(flight)
 
         context['flights_return'] = flights_return
         context['two_way'] = True
+
+    context['persons'] = persons
+    context['infants'] = infants
+
+    request.session['persons'] = persons
+    request.session['infants'] = infants
 
     return render(request, 'reservation/search_result.html', context)

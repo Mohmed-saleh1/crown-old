@@ -9,7 +9,30 @@
     <h1 id="site-name">{% translate 'Crown' %}</h1>
 {% endblock %}
 
-{% block nav-global %}{% endblock %}
+{% block nav-global %}
+    <style>
+        .reserve-button-header {
+            background-color: var(--object-tools-bg);
+            color: var(--header-color);
+            padding: 1em 1.5em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .reserve-button-header:hover {
+            background-color: var(--object-tools-bg);
+        }
+
+        .reserve-button-header:active {
+            background-color: var(--object-tools-bg);
+        }
+
+        .reserve-button-header:visited {
+            background-color: var(--object-tools-bg);
+        }
+    </style>
+    <a class="btn btn-primary reserve-button-header" href="/reservation/reservation">Reserve</a>
+{% endblock %}
 
 {% block extrahead %}
     <script>window.CKEDITOR_BASEPATH = '/staticfiles/ckeditor/ckeditor/';</script>

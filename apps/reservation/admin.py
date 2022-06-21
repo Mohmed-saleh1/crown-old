@@ -197,6 +197,8 @@ class ReservationGroupAdmin(admin.ModelAdmin):
 
         flight_departure = request.GET.get('flight_departure')
         flight_return = request.GET.get('flight_return')
+        persons = request.GET.get('persons')
+        infants = request.GET.get('infants')
 
         if flight_departure:
             data.update({
@@ -207,6 +209,15 @@ class ReservationGroupAdmin(admin.ModelAdmin):
             data.update({
                 'flight_return': flight_return
             })
+
+        extra = 0
+        if persons:
+            extra = extra + int(persons)
+
+        if infants:
+            extra = extra + int(infants)
+
+        self.inlines[0].extra = extra
 
         return data
 

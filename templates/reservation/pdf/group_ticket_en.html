@@ -4,68 +4,144 @@
 {% load i18n %}
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-{% for reservation in reservations %}
-    <html>
-    <head>
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/font-awesome.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/animate.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/select2.css">
-        <link rel="stylesheet"
-              href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/smoothness/jquery-ui-1.10.0.custom.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_en.css">
-        <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
-        <style type="text/css">
-            .body {
-                height: 36cm !important;
-                page-break-after: always;
-            }
+<html>
+<head>
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/bootstrap.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/font-awesome.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/animate.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/select2.css">
+    <link rel="stylesheet"
+          href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/smoothness/jquery-ui-1.10.0.custom.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/style.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_en.css">
+    <link rel="stylesheet" href="{% value_from_settings "PROJECT_URL" %}/staticfiles/css/crown_pdf.css">
+    <style type="text/css">
+        .body {
+            height: 36cm !important;
+            page-break-after: always;
+        }
 
-            .body:not(:first-child) {
-                padding-top: 40px;
-            }
+        .body:not(:first-child) {
+            padding-top: 40px;
+        }
 
-            .single-timeline-content .destination-image-timeline  {
-                width: 150px;
-                height: 150px;
-                border: 0px solid #008794;
-                border-top-left-radius: 0%;
-                border-top-right-radius: 0%;
-                border-bottom-left-radius: 0%;
-                border-bottom-right-radius: 0%;
-            }
-        </style>
-    </head>
-    <body>
-    <div class="body">
-        <div class="row">
-            <div class="logo-element logo-element-en col-md-6 col-lg-6 col-sm-6">
-                <img class="img-responsive destination-image-timeline"
-                     src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_en.png"
-                     alt="destination thumb">
-            </div>
-            <div class="logo-element logo-element-ar col-md-6 col-lg-6 col-sm-6">
-                <img class="img-responsive destination-image-timeline"
-                     src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_ar.png"
-                     alt="destination thumb">
+        .single-timeline-content .destination-image-timeline {
+            width: 150px;
+            height: 150px;
+            border: 0px solid #008794;
+            border-top-left-radius: 0%;
+            border-top-right-radius: 0%;
+            border-bottom-left-radius: 0%;
+            border-bottom-right-radius: 0%;
+        }
+
+        .extra-section td, .extra-section th {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="body">
+    <div class="row">
+        <div class="logo-element logo-element-en col-md-6 col-lg-6 col-sm-6">
+            <img class="img-responsive destination-image-timeline"
+                 src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_en.png"
+                 alt="destination thumb">
+        </div>
+        <div class="logo-element logo-element-ar col-md-6 col-lg-6 col-sm-6">
+            <img class="img-responsive destination-image-timeline"
+                 src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/logo_ar.png"
+                 alt="destination thumb">
+        </div>
+    </div>
+
+    {% if reservations %}
+        <div class="row extra-section hotels-section">
+            <div class="col-12">
+                <table class="table-striped table-bordered trip-table">
+                    <tbody class="table-header">
+                        <tr>
+                            <th>Title</th>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>last Name</th>
+                        </tr>
+                    </tbody>
+                </table>
+                {% for reservation in reservations %}
+                    <table class="table-striped table-bordered rounded-table trip-table">
+                        <tbody class="content-table">
+                        <tr class="{% if trip_room.hotel_span <= 0 %}grouped-row{% else %}not-grouped-row{% endif %}">
+                            <td><span>{{ reservation.get_title_str }}</span></td>
+                            <td><span>{{ reservation.first_name }}</span></td>
+                            <td><span>{{ reservation.middle_name }}</span></td>
+                            <td><span>{{ reservation.last_name }}</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                {% endfor %}
             </div>
         </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="row timeline_area section_padding_130 timeline_trip">
-            <div class="container trip-container">
-                <div class="row justify-content-center">
+    {% endif %}
+
+    <div class="row timeline_area section_padding_130 timeline_trip">
+        <div class="container trip-container">
+            <div class="row justify-content-center">
+            </div>
+            <div class="row">
+                <div class="apland-timeline-area">
+                    <div class="row single-timeline-area">
+                        <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
+                             style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                            <h3>{{ reservations.0.group.flight_departure.airline.name_en }}</h3>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
+                                     data-wow-delay="0.3s"
+                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                    <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
+                                        <div>
+                                            <div>
+                                                <span>Code</span>
+                                                <h3>{{ reservations.0.group.flight_departure.code }}</h3>
+                                            </div>
+                                            <div>
+                                                <span>Departure</span>
+                                                <h3>{{ reservations.0.group.flight_departure.departure_date | timezone:"Asia/Amman" }}</h3>
+                                            </div>
+                                            <div>
+                                                <span>Arrival</span>
+                                                <h3>{{ reservations.0.group.flight_departure.arrival_date | timezone:"Asia/Amman" }}</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
+                                        <div class="timeline-image">
+                                            <div>
+                                                <img class="img-responsive destination-image-timeline"
+                                                     src="{% image_url reservations.0.group.flight_departure.airline.thumbnail %}"
+                                                     alt="destination thumb"
+                                                     onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
+                                            </div>
+                                        </div>
+                                        <span style="justify-self: center;">{{ reservations.0.group.flight_departure.from_airport.code }} &nbsp; >>> &nbsp;{{ reservations.0.group.flight_departure.to_airport.code }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            {% if   reservations.0.group.flight_return %}
                 <div class="row">
                     <div class="apland-timeline-area">
                         <div class="row single-timeline-area">
                             <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
                                  style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
-                                <h3>{{ reservation.group.flight_departure.airline.code }}</h3>
+                                <h3>{{ reservations.0.group.flight_return.airline.name_en }}</h3>
                             </div>
                             <div class="row">
                                 <div class="col-lg-12">
@@ -74,16 +150,17 @@
                                          style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
                                         <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
                                             <div>
-                                                <span>{{ reservation.group.flight_departure.code }}</span>
-                                                <h3>{{ reservation }}</h3>
-                                                <br>
+                                                <div>
+                                                    <span>Code</span>
+                                                    <h3>{{ reservations.0.group.flight_return.code }}</h3>
+                                                </div>
                                                 <div>
                                                     <span>Departure</span>
-                                                    <h3>{{ reservation.group.flight_departure.departure_date | timezone:"Asia/Amman" }}</h3>
+                                                    <h3>{{ reservations.0.group.flight_return.departure_date | timezone:"Asia/Amman" }}</h3>
                                                 </div>
                                                 <div>
                                                     <span>Arrival</span>
-                                                    <h3>{{ reservation.group.flight_departure.arrival_date | timezone:"Asia/Amman" }}</h3>
+                                                    <h3>{{ reservations.0.group.flight_return.arrival_date | timezone:"Asia/Amman" }}</h3>
                                                 </div>
                                             </div>
                                         </div>
@@ -91,12 +168,12 @@
                                             <div class="timeline-image">
                                                 <div>
                                                     <img class="img-responsive destination-image-timeline"
-                                                         src="{% image_url reservation.group.flight_departure.airline.thumbnail %}"
+                                                         src="{% image_url reservations.0.group.flight_return.airline.thumbnail %}"
                                                          alt="destination thumb"
                                                          onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
                                                 </div>
                                             </div>
-                                            <span style="justify-self: center;">{{ reservation.group.flight_departure.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.group.flight_departure.to_airport.code }}</span>
+                                            <span style="justify-self: center;">{{ reservations.0.group.flight_return.from_airport.code }} &nbsp; >>> &nbsp;{{ reservations.0.group.flight_return.to_airport.code }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -104,70 +181,23 @@
                         </div>
                     </div>
                 </div>
-
-                {% if   reservation.group.flight_return %}
-                    <div class="row">
-                        <div class="apland-timeline-area">
-                            <div class="row single-timeline-area">
-                                <div class="timeline-date wow fadeInLeft" data-wow-delay="0.1s"
-                                     style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
-                                    <h3>{{ reservation.group.flight_return.airline.code }}</h3>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-12">
-                                        <div class="grad row single-timeline-content d-flex wow fadeInLeft timeline-card"
-                                             data-wow-delay="0.3s"
-                                             style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
-                                            <div class="col-lg-7 col-md-7 col-sm-7 col-xs-7 timeline-text">
-                                                <div>
-                                                    <span>{{ reservation.group.flight_return.code }}</span>
-                                                    <h3>{{ reservation }}</h3>
-                                                    <br>
-                                                    <div>
-                                                        <span>Departure</span>
-                                                        <h3>{{ reservation.group.flight_return.departure_date | timezone:"Asia/Amman" }}</h3>
-                                                    </div>
-                                                    <div>
-                                                        <span>Arrival</span>
-                                                        <h3>{{ reservation.group.flight_return.arrival_date | timezone:"Asia/Amman" }}</h3>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 timeline-text">
-                                                <div class="timeline-image">
-                                                    <div>
-                                                        <img class="img-responsive destination-image-timeline"
-                                                             src="{% image_url reservation.group.flight_return.airline.thumbnail %}"
-                                                             alt="destination thumb"
-                                                             onerror="this.src='{% value_from_settings "PROJECT_URL" %}/staticfiles/images/no-image.png';this.onerror='';">
-                                                    </div>
-                                                </div>
-                                                <span style="justify-self: center;">{{ reservation.group.flight_return.from_airport.code }} &nbsp; >>> &nbsp;{{ reservation.group.flight_return.to_airport.code }}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                {% endif %}
-                <div class="row footer">
-                    <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
-                        <img class="img-responsive destination-image-timeline"
-                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer-crown.png"
-                             alt="destination thumb"
-                        >
-                    </div>
-                    <div class="extra-section row justify-content-center bottom-footer-section footer">
-                        <img class="img-responsive destination-image-timeline"
-                             src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer.png"
-                             alt="destination thumb"
-                        >
-                    </div>
+            {% endif %}
+            <div class="row footer">
+                <div class="extra-section row justify-content-center bottom-footer-section footer footer-crown">
+                    <img class="img-responsive destination-image-timeline"
+                         src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer-crown.png"
+                         alt="destination thumb"
+                    >
+                </div>
+                <div class="extra-section row justify-content-center bottom-footer-section footer">
+                    <img class="img-responsive destination-image-timeline"
+                         src="{% value_from_settings "PROJECT_URL" %}/staticfiles/images/trip/footer.png"
+                         alt="destination thumb"
+                    >
                 </div>
             </div>
         </div>
     </div>
-    </body>
-    </html>
-{% endfor %}
+</div>
+</body>
+</html>

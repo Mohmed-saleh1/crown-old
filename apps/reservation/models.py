@@ -118,7 +118,10 @@ class ReservationGroup(models.Model):
 
     def reservation_name(self):
         reservation = Reservation.objects.filter(group=self).first()
-        return reservation.get_full_name()
+        if reservation:
+            return reservation.get_full_name()
+        else:
+            return ""
 
     def infants(self):
         return str(Reservation.objects.filter(group=self, title=4).count())

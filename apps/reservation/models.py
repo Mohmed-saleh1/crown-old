@@ -144,7 +144,7 @@ class Reservation(models.Model):
     middle_name = models.CharField(max_length=250)
     last_name = models.CharField(max_length=250)
 
-    inv_num = models.CharField(max_length=250)
+    inv_num = models.CharField(max_length=250, blank=True)
     passport_num = models.CharField(max_length=250)
 
     date_of_birth = models.DateField()

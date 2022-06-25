@@ -25,3 +25,4 @@ xlwt
 django-autocompletefilter
 django-phonenumber-field[phonenumbers]
 pytz
+django-session-timeout

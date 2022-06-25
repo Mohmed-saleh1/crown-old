@@ -97,11 +97,11 @@
                         {% with request.resolver_match.url_name as url_name %}
                             <ul class="nav navbar-nav sf-menu clearfix" disabled="">
                             <li class="{% if url_name == 'Search Flight' %}active{% endif %}"><a
-                                        href="/{{ CURRENT_LANGUAGE }}/reservation/reservation">{% translate "Search Flight" %}</a></li>
+                                        href="/en/reservation/reservation">{% translate "Search Flight" %}</a></li>
                             <li class="{% if url_name == 'Reservations' %}active{% endif %}"><a
-                                        href="/{{ CURRENT_LANGUAGE }}/admin/reservation/reservationgroup/">{% translate "Reservations" %}</a></li>
+                                        href="/en/admin/reservation/reservationgroup/">{% translate "Reservations" %}</a></li>
                             <li class="{% if url_name == 'Records' %}active{% endif %}"><a
-                                        href="/{{ CURRENT_LANGUAGE }}/admin/reservation/reservation/">{% translate "Records" %}</a></li>
+                                        href="/en/admin/reservation/reservation/">{% translate "Records" %}</a></li>
 
                             </ul>
                         {% endwith %}

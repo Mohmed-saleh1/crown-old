@@ -159,7 +159,7 @@ class ReservationInline(admin.TabularInline):
 
     def print(self, obj):
         return mark_safe(
-            '<a class="historylink print_reservation_ticket_button" href="/reservation/print/reservation/{}">Print</a>'.format(
+            '<a class="historylink print_reservation_ticket_button" href="/en/reservation/print/reservation/{}">Print</a>'.format(
                 obj.id if obj.id else 0))
 
     class Media:

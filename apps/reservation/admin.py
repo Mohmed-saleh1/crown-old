@@ -189,9 +189,7 @@ class ReservationGroupAdmin(admin.ModelAdmin):
     @display(ordering='return_date', description='return_date')
     def get_return_date(self, group):
         if group.flight_return:
-            group.flight_return.departure_d()
-        else:
-            return "N/A"
+            return group.flight_return.departure_d()
 
     def get_form(self, request, obj=None, change=False, **kwargs):
         self.inlines[0].extra = 0

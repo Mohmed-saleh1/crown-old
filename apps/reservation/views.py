@@ -78,7 +78,7 @@ def search_result(request, from_airport=None, to_airport=None, persons=None, inf
 
     flights_departure = []
     for flight in flights:
-        if flight.available() > persons:
+        if flight.available() >= persons:
             flights_departure.append(flight)
 
     context['flights_departure'] = flights_departure

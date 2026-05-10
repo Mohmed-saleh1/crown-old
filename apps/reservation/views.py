@@ -6,7 +6,7 @@ from django.shortcuts import render
 
 from apps.reservation import models
 from apps.reservation.models import Reservation
-from apps.reservation.utils_pdf import html_to_pdf
+from apps.reservation.utils_pdf import html_to_docx, html_to_pdf
 
 
 def context_data():
@@ -26,11 +26,19 @@ def print_reservation_ticket(request, reservation_id):
     reservations = Reservation.objects.filter(id=int(reservation_id))
     if reservations:
         reservation = reservations[0]
-        response = html_to_pdf('reservation/pdf/ticket_en.html', {
-            "filename": "{}_{}_{}_ticket".format(reservation.first_name, reservation.last_name,
-                                                 reservation.group.flight_departure.code),
-            "reservation": reservation
-        })
+        ctx = {
+            "filename": "{}_{}_{}_ticket".format(
+                reservation.first_name,
+                reservation.last_name,
+                reservation.group.flight_departure.code,
+            ),
+            "reservation": reservation,
+        }
+        fmt = (request.GET.get('format') or 'pdf').lower()
+        if fmt in ('docx', 'word'):
+            response = html_to_docx('reservation/pdf/ticket_en.html', ctx)
+        else:
+            response = html_to_pdf('reservation/pdf/ticket_en.html', ctx)
         if response:
             return response
     return HttpResponseRedirect(".")

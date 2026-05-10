@@ -13,7 +13,7 @@ from nested_admin.nested import NestedModelAdmin, NestedTabularInline
 from apps.hotel.models import Hotel, RoomCategory, RoomType
 from apps.trip.models import Country, City, Place, Destination, Trip, TripHotel, TripIncluded, \
     TripNotIncluded, Included, TripType, TripHotelGroup, Area, TripHotelRate
-from apps.trip.utils import html_to_pdf
+from apps.trip.utils import html_to_docx, html_to_pdf
 from django_admin_listfilter_dropdown.filters import RelatedDropdownFilter, ChoiceDropdownFilter, DropdownFilter
 
 
@@ -505,6 +505,30 @@ class TripAdmin(DynamicRawIDMixin, NestedModelAdmin):
                         return response
             self.message_user(request, "Something went wrong!", level=messages.ERROR)
             return HttpResponseRedirect(".")
+        elif "_download_en_docx" in request.POST:
+            slug = request.POST.get('slug', None)
+            if slug:
+                trip = Trip.objects.get(slug=slug)
+
+                days_count = len(trip.destinations.all())
+                days = list()
+                for i in range(days_count + 1):
+                    days.append("Day {}".format(i))
+
+                if trip:
+                    rooms, room_types = self.get_hotels_list(trip)
+                    data = {
+                        'filename': trip.slug + '-en',
+                        'trip': trip,
+                        'days_en': days,
+                        'room_types': room_types,
+                        'rooms': rooms
+                    }
+                    response = html_to_docx('trip/pdf/trip_en.html', data)
+                    if response:
+                        return response
+            self.message_user(request, "Something went wrong!", level=messages.ERROR)
+            return HttpResponseRedirect(".")
         elif "_download_ar" in request.POST:
             slug = request.POST.get('slug', None)
             if slug:
@@ -525,6 +549,30 @@ class TripAdmin(DynamicRawIDMixin, NestedModelAdmin):
                         'rooms': rooms
                     }
                     response = html_to_pdf('trip/pdf/trip_ar.html', data)
+                    if response:
+                        return response
+            self.message_user(request, "Something went wrong!")
+            return HttpResponseRedirect(".")
+        elif "_download_ar_docx" in request.POST:
+            slug = request.POST.get('slug', None)
+            if slug:
+                trip = Trip.objects.get(slug=slug)
+
+                days_count = len(trip.destinations.all())
+                days = list()
+                for i in range(days_count + 1):
+                    days.append("اليوم {}".format(i))
+
+                if trip:
+                    rooms, room_types = self.get_hotels_list(trip)
+                    data = {
+                        'filename': trip.slug + '-ar',
+                        'trip': trip,
+                        'days_ar': days,
+                        'room_types': room_types,
+                        'rooms': rooms
+                    }
+                    response = html_to_docx('trip/pdf/trip_ar.html', data)
                     if response:
                         return response
             self.message_user(request, "Something went wrong!")

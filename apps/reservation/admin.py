@@ -14,7 +14,7 @@ from rangefilter.filters import DateRangeFilter
 from apps.reservation.forms import ReservationForm
 from apps.reservation.models import Airport, Airline, Flight, Reservation, ReservationGroup
 from apps.reservation.utils import ExcelExportAdmin, ExcelModelExportAdmin
-from apps.reservation.utils_pdf import html_to_pdf
+from apps.reservation.utils_pdf import html_to_docx, html_to_pdf
 from apps.trip.models import Country, City
 
 
@@ -159,8 +159,9 @@ class ReservationInline(admin.TabularInline):
 
     def print(self, obj):
         return mark_safe(
-            '<a class="historylink print_reservation_ticket_button" href="/en/reservation/print/reservation/{}">Print</a>'.format(
-                obj.id if obj.id else 0))
+            '<a class="historylink print_reservation_ticket_button" href="/en/reservation/print/reservation/{}">PDF</a> '
+            '<a class="historylink print_reservation_ticket_button" href="/en/reservation/print/reservation/{}?format=docx">Word</a>'.format(
+                obj.id if obj.id else 0, obj.id if obj.id else 0))
 
     class Media:
         js = (
@@ -235,6 +236,20 @@ class ReservationGroupAdmin(admin.ModelAdmin):
                         "reservations": reservations
                     }
                     response = html_to_pdf('reservation/pdf/group_ticket_en.html', data)
+                    if response:
+                        return response
+
+            self.message_user(request, "Something went wrong!", level=messages.ERROR)
+            return HttpResponseRedirect(".")
+        if "_print_docx" in request.POST:
+            if group:
+                reservations = Reservation.objects.filter(group=group)
+                if reservations:
+                    data = {
+                        "filename": "{}_{}_ticket".format(group.reservation_name(), group.flight_departure.code),
+                        "reservations": reservations
+                    }
+                    response = html_to_docx('reservation/pdf/group_ticket_en.html', data)
                     if response:
                         return response
 

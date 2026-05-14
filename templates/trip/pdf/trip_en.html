@@ -38,9 +38,9 @@
                 <div class="col-12">
                     <div class="section_heading trip-section_heading text-center">
                         <br/>
-                        <h2>{{ trip.title_en | safe }}</h2>
+                        <h2 style="text-align:center;color:#007D8C">{{ trip.title_en | safe }}</h2>
                         {% if trip.description_en %}
-                            <h3 style="text-align: center">{{ trip.description_en | safe }}</h3>
+                            <h3 style="text-align:center;color:#007D8C">{{ trip.description_en | safe }}</h3>
                         {% endif %}
                     </div>
                 </div>
@@ -149,7 +149,6 @@
                                 </tbody>
                             </table>
                         {% endfor %}
-                        </table>
                     </div>
                 </div>
             {% endif %}
@@ -211,7 +210,7 @@
             <div class="extra-section">
                 <div class="row extra-section note-section">
                     <div class="col-12">
-                        <h3>Note</h3>
+                        <h3 style="color:#007D8C">Note</h3>
                         <div class="note-text">{{ trip.note_en | safe }}</div>
                     </div>
                 </div>

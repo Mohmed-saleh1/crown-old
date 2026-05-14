@@ -48,8 +48,8 @@
                 <div class="col-12">
                     <div class="section_heading trip-section_heading text-center">
                         <br/>
-                        <h2>{{ trip.title_ar | safe }}</h2>
-                        <h3 style="text-align: center" dir="rtl" lang="ar">{{ trip.description_ar | safe }}</h3>
+                        <h2 style="text-align:center;color:#007D8C">{{ trip.title_ar | safe }}</h2>
+                        <h3 style="text-align:center;color:#007D8C" dir="rtl" lang="ar">{{ trip.description_ar | safe }}</h3>
                         <div class="line"></div>
                     </div>
                 </div>
@@ -139,7 +139,7 @@
                                                     <span>{{ trip_room.area_ar }}</span></td>
                                             {% endif %}
                                             <td style="width: 50px" rowspan={{ trip_room.hotel_span }}><span
-                                                    dir="ltr">{{ trip_room.rate }}</span>
+                                                    dir="ltr">{{ trip_room.rate }}</span></td>
                                             <td style="width: 70px" rowspan={{ trip_room.hotel_span }}>
                                                 <span>{{ trip_room.meals_ar | safe }}</span></td>
                                         {% endif %}
@@ -222,7 +222,7 @@
                 <div class="extra-section">
                     <div class="row extra-section note-section">
                         <div class="col-12">
-                            <h3>ملحوظة</h3>
+                            <h3 style="color:#007D8C">ملحوظة</h3>
                             <div class="note-text" dir="rtl" lang="ar">{{ trip.note_ar | safe }}</div>
                         </div>
                     </div>

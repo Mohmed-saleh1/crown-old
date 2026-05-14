@@ -27,3 +27,4 @@ django-phonenumber-field[phonenumbers]
 pytz
 django-session-timeout
 htmldocx
+python-docx>=0.8.10
